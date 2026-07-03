@@ -1415,6 +1415,12 @@ function StaticSessionPicker({ sessions, selectedId, onSelect }) {
   );
 }
 
+function isEditableKeyTarget(target) {
+  if (!(target instanceof Element)) return false;
+  if (target.isContentEditable) return true;
+  return Boolean(target.closest("input, textarea, select, button, [contenteditable='true']"));
+}
+
 function VideoStage({ videoSrc, duration, currentTime, onSeek, videoRef, onMediaError, onPlayStart }) {
   const [playing, setPlaying] = useState(false);
 
@@ -1430,9 +1436,7 @@ function VideoStage({ videoSrc, duration, currentTime, onSeek, videoRef, onMedia
     };
   }, [videoRef, videoSrc]);
 
-  if (!videoSrc) return null;
-
-  const toggle = async () => {
+  const toggle = useCallback(async () => {
     const video = videoRef.current;
     if (!video) return;
     if (video.paused) {
@@ -1445,7 +1449,22 @@ function VideoStage({ videoSrc, duration, currentTime, onSeek, videoRef, onMedia
     } else {
       video.pause();
     }
-  };
+  }, [onPlayStart, videoRef]);
+
+  useEffect(() => {
+    if (!videoSrc) return undefined;
+    const onKeyDown = (event) => {
+      if (event.repeat) return;
+      if (event.code !== "Space" && event.key !== " ") return;
+      if (isEditableKeyTarget(event.target)) return;
+      event.preventDefault();
+      void toggle();
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [toggle, videoSrc]);
+
+  if (!videoSrc) return null;
 
   return h(
     "div",
