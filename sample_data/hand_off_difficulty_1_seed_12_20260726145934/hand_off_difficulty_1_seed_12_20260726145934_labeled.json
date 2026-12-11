@@ -1,0 +1,730 @@
+{
+  "metadata": {
+    "schema_version": 3,
+    "source": "hand_off_difficulty_1_seed_12_20260726145934",
+    "trajectory_path": "hand_off_difficulty_1_seed_12_20260726145934.json",
+    "audio_path": "hand_off_difficulty_1_seed_12_20260726145934.wav",
+    "duration_s": 34.75,
+    "total_steps": 349,
+    "speakers": {
+      "Speaker 1": "blue_agent",
+      "Speaker 2": "red_agent"
+    },
+    "asr_model": "whisper-large-v3",
+    "response_merge_window_s": 3.0,
+    "default_action_window_tail_s": 5.0,
+    "action_episodes_source": "manual"
+  },
+  "conversations": [
+    {
+      "conversation_id": "conv_000",
+      "time_range": [
+        0.0,
+        0.12
+      ],
+      "action_window": [
+        0.0,
+        5.12
+      ],
+      "follow_label": "unclear",
+      "collapsed": false,
+      "sentences": [
+        {
+          "speaker": "red_agent",
+          "text": "Red.",
+          "time_range": [
+            0.0,
+            0.12
+          ],
+          "communication_category": "confirmation",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "acknowledge",
+          "conversation_confidence": 0,
+          "success": "unknown",
+          "is_filler_like": true,
+          "conversation_id": "conv_000",
+          "speech_id": "conv_000_speech_000",
+          "sentence_index": 0
+        }
+      ]
+    },
+    {
+      "conversation_id": "conv_001",
+      "time_range": [
+        0.3,
+        0.92
+      ],
+      "action_window": [
+        0.3,
+        5.92
+      ],
+      "follow_label": "unclear",
+      "collapsed": false,
+      "sentences": [
+        {
+          "speaker": "blue_agent",
+          "text": "And blue.",
+          "time_range": [
+            0.3,
+            0.92
+          ],
+          "communication_category": "confirmation",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "acknowledge",
+          "conversation_confidence": 0,
+          "success": "unknown",
+          "is_filler_like": true,
+          "conversation_id": "conv_001",
+          "speech_id": "conv_001_speech_000",
+          "sentence_index": 0
+        }
+      ]
+    },
+    {
+      "conversation_id": "conv_002",
+      "time_range": [
+        2.28,
+        4.22
+      ],
+      "action_window": [
+        1.84,
+        9.22
+      ],
+      "follow_label": "unclear",
+      "collapsed": false,
+      "sentences": [
+        {
+          "speaker": "blue_agent",
+          "text": "You go first.",
+          "time_range": [
+            2.28,
+            3.34
+          ],
+          "communication_category": "confirmation",
+          "conversation_role": "response",
+          "communication_function": "refuse",
+          "conversation_confidence": 0,
+          "success": "unknown",
+          "is_filler_like": true,
+          "conversation_id": "conv_002",
+          "speech_id": "conv_002_speech_001",
+          "sentence_index": 0
+        },
+        {
+          "speaker": "red_agent",
+          "text": "I go first?",
+          "time_range": [
+            3.62,
+            4.22
+          ],
+          "communication_category": "confirmation",
+          "conversation_role": "response",
+          "communication_function": "refuse",
+          "conversation_confidence": 0,
+          "success": "unknown",
+          "is_filler_like": true,
+          "conversation_id": "conv_002",
+          "speech_id": "conv_002_speech_002",
+          "sentence_index": 1
+        }
+      ]
+    },
+    {
+      "conversation_id": "conv_003",
+      "time_range": [
+        4.58,
+        5.76
+      ],
+      "action_window": [
+        4.58,
+        10.76
+      ],
+      "follow_label": "unclear",
+      "collapsed": false,
+      "sentences": [
+        {
+          "speaker": "blue_agent",
+          "text": "I will pick up at middle.",
+          "time_range": [
+            4.58,
+            5.76
+          ],
+          "communication_category": "confirmation",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "acknowledge",
+          "conversation_confidence": 0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_003",
+          "speech_id": "conv_004_speech_000",
+          "sentence_index": 0
+        }
+      ]
+    },
+    {
+      "conversation_id": "conv_004",
+      "time_range": [
+        26.5,
+        27.38
+      ],
+      "action_window": [
+        26.5,
+        32.38
+      ],
+      "follow_label": "unclear",
+      "collapsed": true,
+      "sentences": [
+        {
+          "speaker": "red_agent",
+          "text": "Last one.",
+          "time_range": [
+            26.5,
+            27.38
+          ],
+          "communication_category": "confirmation",
+          "conversation_role": "response",
+          "communication_function": "ask_information",
+          "conversation_confidence": 0,
+          "success": "unknown",
+          "is_filler_like": true,
+          "conversation_id": "conv_004",
+          "speech_id": "conv_005_speech_000",
+          "sentence_index": 0
+        }
+      ]
+    }
+  ],
+  "paragraphs": [
+    {
+      "time_range": [
+        0.0,
+        0.12
+      ],
+      "communication_category": "confirmation",
+      "follow_label": "unclear",
+      "action_window": [
+        0.0,
+        5.12
+      ],
+      "sentences": [
+        {
+          "speaker": "red_agent",
+          "text": "Red.",
+          "time_range": [
+            0.0,
+            0.12
+          ],
+          "communication_category": "confirmation",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "acknowledge",
+          "conversation_confidence": 0,
+          "success": "unknown",
+          "is_filler_like": true,
+          "conversation_id": "conv_000",
+          "speech_id": "conv_000_speech_000",
+          "sentence_index": 0
+        }
+      ]
+    },
+    {
+      "time_range": [
+        0.3,
+        0.92
+      ],
+      "communication_category": "confirmation",
+      "follow_label": "unclear",
+      "action_window": [
+        0.3,
+        5.92
+      ],
+      "sentences": [
+        {
+          "speaker": "blue_agent",
+          "text": "And blue.",
+          "time_range": [
+            0.3,
+            0.92
+          ],
+          "communication_category": "confirmation",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "acknowledge",
+          "conversation_confidence": 0,
+          "success": "unknown",
+          "is_filler_like": true,
+          "conversation_id": "conv_001",
+          "speech_id": "conv_001_speech_000",
+          "sentence_index": 0
+        }
+      ]
+    },
+    {
+      "time_range": [
+        2.28,
+        4.22
+      ],
+      "communication_category": "confirmation",
+      "follow_label": "unclear",
+      "action_window": [
+        1.84,
+        9.22
+      ],
+      "sentences": [
+        {
+          "speaker": "blue_agent",
+          "text": "You go first.",
+          "time_range": [
+            2.28,
+            3.34
+          ],
+          "communication_category": "confirmation",
+          "conversation_role": "response",
+          "communication_function": "refuse",
+          "conversation_confidence": 0,
+          "success": "unknown",
+          "is_filler_like": true,
+          "conversation_id": "conv_002",
+          "speech_id": "conv_002_speech_001",
+          "sentence_index": 0
+        },
+        {
+          "speaker": "red_agent",
+          "text": "I go first?",
+          "time_range": [
+            3.62,
+            4.22
+          ],
+          "communication_category": "confirmation",
+          "conversation_role": "response",
+          "communication_function": "refuse",
+          "conversation_confidence": 0,
+          "success": "unknown",
+          "is_filler_like": true,
+          "conversation_id": "conv_002",
+          "speech_id": "conv_002_speech_002",
+          "sentence_index": 1
+        }
+      ]
+    },
+    {
+      "time_range": [
+        4.58,
+        5.76
+      ],
+      "communication_category": "confirmation",
+      "follow_label": "unclear",
+      "action_window": [
+        4.58,
+        10.76
+      ],
+      "sentences": [
+        {
+          "speaker": "blue_agent",
+          "text": "I will pick up at middle.",
+          "time_range": [
+            4.58,
+            5.76
+          ],
+          "communication_category": "confirmation",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "acknowledge",
+          "conversation_confidence": 0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_003",
+          "speech_id": "conv_004_speech_000",
+          "sentence_index": 0
+        }
+      ]
+    },
+    {
+      "time_range": [
+        26.5,
+        27.38
+      ],
+      "communication_category": "confirmation",
+      "follow_label": "unclear",
+      "action_window": [
+        26.5,
+        32.38
+      ],
+      "sentences": [
+        {
+          "speaker": "red_agent",
+          "text": "Last one.",
+          "time_range": [
+            26.5,
+            27.38
+          ],
+          "communication_category": "confirmation",
+          "conversation_role": "response",
+          "communication_function": "ask_information",
+          "conversation_confidence": 0,
+          "success": "unknown",
+          "is_filler_like": true,
+          "conversation_id": "conv_004",
+          "speech_id": "conv_005_speech_000",
+          "sentence_index": 0
+        }
+      ]
+    }
+  ],
+  "action_episodes": [
+    {
+      "action_episode_id": "blue_agent_action_episode_001",
+      "agent": "blue_agent",
+      "time_range": [
+        0.0,
+        2.92
+      ],
+      "step_range": [
+        1,
+        31
+      ],
+      "title": "Moves in the map"
+    },
+    {
+      "action_episode_id": "blue_agent_action_episode_002",
+      "agent": "blue_agent",
+      "time_range": [
+        3.42,
+        6.02
+      ],
+      "step_range": [
+        36,
+        62
+      ],
+      "title": "Moves in the map"
+    },
+    {
+      "action_episode_id": "blue_agent_action_episode_003",
+      "agent": "blue_agent",
+      "time_range": [
+        8.32,
+        8.82
+      ],
+      "step_range": [
+        85,
+        90
+      ],
+      "title": "Goes to grab the small red rectangle"
+    },
+    {
+      "action_episode_id": "blue_agent_action_episode_004",
+      "agent": "blue_agent",
+      "time_range": [
+        10.23,
+        11.33
+      ],
+      "step_range": [
+        104,
+        115
+      ],
+      "title": "Goes to grab the small red rectangle"
+    },
+    {
+      "action_episode_id": "blue_agent_action_episode_005",
+      "agent": "blue_agent",
+      "time_range": [
+        11.33,
+        16.63
+      ],
+      "step_range": [
+        115,
+        168
+      ],
+      "title": "Moves the small red rectangle"
+    },
+    {
+      "action_episode_id": "blue_agent_action_episode_006",
+      "agent": "blue_agent",
+      "time_range": [
+        16.63,
+        20.14
+      ],
+      "step_range": [
+        168,
+        203
+      ],
+      "title": "Goes to grab the small red hexagon"
+    },
+    {
+      "action_episode_id": "blue_agent_action_episode_007",
+      "agent": "blue_agent",
+      "time_range": [
+        20.14,
+        23.34
+      ],
+      "step_range": [
+        203,
+        235
+      ],
+      "title": "Moves the small red hexagon"
+    },
+    {
+      "action_episode_id": "blue_agent_action_episode_008",
+      "agent": "blue_agent",
+      "time_range": [
+        23.34,
+        26.34
+      ],
+      "step_range": [
+        235,
+        264
+      ],
+      "title": "Moves in the map"
+    },
+    {
+      "action_episode_id": "blue_agent_action_episode_009",
+      "agent": "blue_agent",
+      "time_range": [
+        29.64,
+        31.45
+      ],
+      "step_range": [
+        298,
+        316
+      ],
+      "title": "Goes to grab the small blue pentagon"
+    },
+    {
+      "action_episode_id": "blue_agent_action_episode_010",
+      "agent": "blue_agent",
+      "time_range": [
+        31.45,
+        34.85
+      ],
+      "step_range": [
+        316,
+        349
+      ],
+      "title": "Moves the small blue pentagon"
+    },
+    {
+      "action_episode_id": "red_agent_action_episode_001",
+      "agent": "red_agent",
+      "time_range": [
+        0.11,
+        2.12
+      ],
+      "step_range": [
+        3,
+        22
+      ],
+      "title": "Moves in the map"
+    },
+    {
+      "action_episode_id": "red_agent_action_episode_002",
+      "agent": "red_agent",
+      "time_range": [
+        2.62,
+        9.22
+      ],
+      "step_range": [
+        28,
+        94
+      ],
+      "title": "Goes to grab the small red rectangle"
+    },
+    {
+      "action_episode_id": "red_agent_action_episode_003",
+      "agent": "red_agent",
+      "time_range": [
+        9.22,
+        10.73
+      ],
+      "step_range": [
+        94,
+        109
+      ],
+      "title": "Moves the small red rectangle"
+    },
+    {
+      "action_episode_id": "red_agent_action_episode_004",
+      "agent": "red_agent",
+      "time_range": [
+        10.73,
+        14.63
+      ],
+      "step_range": [
+        109,
+        148
+      ],
+      "title": "Goes to grab the small red hexagon"
+    },
+    {
+      "action_episode_id": "red_agent_action_episode_005",
+      "agent": "red_agent",
+      "time_range": [
+        14.63,
+        19.94
+      ],
+      "step_range": [
+        148,
+        201
+      ],
+      "title": "Moves the small red hexagon"
+    },
+    {
+      "action_episode_id": "red_agent_action_episode_006",
+      "agent": "red_agent",
+      "time_range": [
+        19.94,
+        25.24
+      ],
+      "step_range": [
+        201,
+        254
+      ],
+      "title": "Goes to grab the small blue pentagon"
+    },
+    {
+      "action_episode_id": "red_agent_action_episode_007",
+      "agent": "red_agent",
+      "time_range": [
+        25.24,
+        30.75
+      ],
+      "step_range": [
+        254,
+        309
+      ],
+      "title": "Moves the small blue pentagon"
+    },
+    {
+      "action_episode_id": "red_agent_action_episode_008",
+      "agent": "red_agent",
+      "time_range": [
+        31.45,
+        32.35
+      ],
+      "step_range": [
+        316,
+        324
+      ],
+      "title": "Moves in the map"
+    }
+  ],
+  "dependency_relations": [],
+  "agent_holding_intervals": [
+    {
+      "agent": "blue_agent",
+      "time_range": [
+        0.0,
+        1.414e-06
+      ],
+      "state": "unknown"
+    },
+    {
+      "agent": "blue_agent",
+      "time_range": [
+        1.414e-06,
+        11.326505829
+      ],
+      "state": "empty"
+    },
+    {
+      "agent": "blue_agent",
+      "time_range": [
+        11.326505829,
+        16.63185328
+      ],
+      "state": "holding"
+    },
+    {
+      "agent": "blue_agent",
+      "time_range": [
+        16.63185328,
+        20.135309359
+      ],
+      "state": "empty"
+    },
+    {
+      "agent": "blue_agent",
+      "time_range": [
+        20.135309359,
+        23.338456709
+      ],
+      "state": "holding"
+    },
+    {
+      "agent": "blue_agent",
+      "time_range": [
+        23.338456709,
+        31.446659092
+      ],
+      "state": "empty"
+    },
+    {
+      "agent": "blue_agent",
+      "time_range": [
+        31.446659092,
+        34.850247212
+      ],
+      "state": "holding"
+    },
+    {
+      "agent": "red_agent",
+      "time_range": [
+        0.0,
+        1.414e-06
+      ],
+      "state": "unknown"
+    },
+    {
+      "agent": "red_agent",
+      "time_range": [
+        1.414e-06,
+        9.224408993
+      ],
+      "state": "empty"
+    },
+    {
+      "agent": "red_agent",
+      "time_range": [
+        9.224408993,
+        10.725866733
+      ],
+      "state": "holding"
+    },
+    {
+      "agent": "red_agent",
+      "time_range": [
+        10.725866733,
+        14.629833858
+      ],
+      "state": "empty"
+    },
+    {
+      "agent": "red_agent",
+      "time_range": [
+        14.629833858,
+        19.935106468
+      ],
+      "state": "holding"
+    },
+    {
+      "agent": "red_agent",
+      "time_range": [
+        19.935106468,
+        25.240304333
+      ],
+      "state": "empty"
+    },
+    {
+      "agent": "red_agent",
+      "time_range": [
+        25.240304333,
+        30.745911917
+      ],
+      "state": "holding"
+    },
+    {
+      "agent": "red_agent",
+      "time_range": [
+        30.745911917,
+        34.850247212
+      ],
+      "state": "empty"
+    }
+  ]
+}

@@ -1,0 +1,550 @@
+{
+  "metadata": {
+    "schema_version": 3,
+    "source": "unknown_object_difficulty_1_seed_7_20261018201407",
+    "trajectory_path": "unknown_object_difficulty_1_seed_7_20261018201407.json",
+    "audio_path": "unknown_object_difficulty_1_seed_7_20261018201407.wav",
+    "duration_s": 37.08,
+    "total_steps": 368,
+    "speakers": {
+      "Speaker 1": "blue_agent",
+      "Speaker 2": "red_agent"
+    },
+    "asr_model": "whisper-medium",
+    "response_merge_window_s": 3.0,
+    "default_action_window_tail_s": 5.0,
+    "audio_sources": [
+      "unknown_object_difficulty_1_seed_7_20261018201407_red.wav",
+      "unknown_object_difficulty_1_seed_7_20261018201407_blue.wav"
+    ],
+    "action_level": "high",
+    "action_episodes_source": "auto_high_level_v1",
+    "action_episodes_initialized": true
+  },
+  "conversations": [
+    {
+      "conversation_id": "conv_000",
+      "time_range": [
+        1.86,
+        13.62
+      ],
+      "action_window": [
+        1.86,
+        18.62
+      ],
+      "follow_label": "unclear",
+      "collapsed": true,
+      "sentences": [
+        {
+          "speaker": "red_agent",
+          "text": "I want to grab the object like at the bottom left and then yeah no yeah",
+          "time_range": [
+            1.86,
+            10.52
+          ],
+          "communication_category": "Synchronize high-level plan",
+          "conversation_role": "response",
+          "communication_function": "refuse",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_000"
+        },
+        {
+          "speaker": "blue_agent",
+          "text": "I thought I'm always blue.",
+          "time_range": [
+            8.1,
+            11.8
+          ],
+          "communication_category": "knowledge share",
+          "conversation_role": "response",
+          "communication_function": "share_information",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "recovered": true,
+          "alt_text": "I want to grab the object like at the bottom left and then yeah no yeah I'm always blue.",
+          "conversation_id": "conv_000"
+        },
+        {
+          "speaker": "blue_agent",
+          "text": "I'm blue agent always.",
+          "time_range": [
+            11.8,
+            13.62
+          ],
+          "communication_category": "knowledge share",
+          "conversation_role": "response",
+          "communication_function": "share_information",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_000"
+        }
+      ]
+    },
+    {
+      "conversation_id": "conv_001",
+      "time_range": [
+        21.46,
+        22.36
+      ],
+      "action_window": [
+        21.46,
+        27.36
+      ],
+      "follow_label": "unclear",
+      "collapsed": false,
+      "sentences": [
+        {
+          "speaker": "red_agent",
+          "text": "I'm gonna grab it.",
+          "time_range": [
+            21.46,
+            22.36
+          ],
+          "communication_category": "Synchronize low-level plan",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "request_action",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_001"
+        }
+      ]
+    }
+  ],
+  "paragraphs": [
+    {
+      "time_range": [
+        1.86,
+        13.62
+      ],
+      "communication_category": "Synchronize high-level plan",
+      "follow_label": "unclear",
+      "action_window": [
+        1.86,
+        18.62
+      ],
+      "sentences": [
+        {
+          "speaker": "red_agent",
+          "text": "I want to grab the object like at the bottom left and then yeah no yeah",
+          "time_range": [
+            1.86,
+            10.52
+          ],
+          "communication_category": "Synchronize high-level plan",
+          "conversation_role": "response",
+          "communication_function": "refuse",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_000"
+        },
+        {
+          "speaker": "blue_agent",
+          "text": "I thought I'm always blue.",
+          "time_range": [
+            8.1,
+            11.8
+          ],
+          "communication_category": "knowledge share",
+          "conversation_role": "response",
+          "communication_function": "share_information",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "recovered": true,
+          "alt_text": "I want to grab the object like at the bottom left and then yeah no yeah I'm always blue.",
+          "conversation_id": "conv_000"
+        },
+        {
+          "speaker": "blue_agent",
+          "text": "I'm blue agent always.",
+          "time_range": [
+            11.8,
+            13.62
+          ],
+          "communication_category": "knowledge share",
+          "conversation_role": "response",
+          "communication_function": "share_information",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_000"
+        }
+      ]
+    },
+    {
+      "time_range": [
+        21.46,
+        22.36
+      ],
+      "communication_category": "Synchronize low-level plan",
+      "follow_label": "unclear",
+      "action_window": [
+        21.46,
+        27.36
+      ],
+      "sentences": [
+        {
+          "speaker": "red_agent",
+          "text": "I'm gonna grab it.",
+          "time_range": [
+            21.46,
+            22.36
+          ],
+          "communication_category": "Synchronize low-level plan",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "request_action",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_001"
+        }
+      ]
+    }
+  ],
+  "action_episodes": [
+    {
+      "action_episode_id": "blue_agent_action_episode_001",
+      "agent": "blue_agent",
+      "time_range": [
+        0.0,
+        19.5
+      ],
+      "step_range": [
+        1,
+        194
+      ],
+      "title": "Goes to grab the small blue circle"
+    },
+    {
+      "action_episode_id": "blue_agent_action_episode_002",
+      "agent": "blue_agent",
+      "time_range": [
+        19.5,
+        21.72
+      ],
+      "step_range": [
+        194,
+        216
+      ],
+      "title": "Moves the small blue circle"
+    },
+    {
+      "action_episode_id": "blue_agent_action_episode_003",
+      "agent": "blue_agent",
+      "time_range": [
+        22.43,
+        24.96
+      ],
+      "step_range": [
+        223,
+        248
+      ],
+      "title": "Moves the small blue circle"
+    },
+    {
+      "action_episode_id": "blue_agent_action_episode_004",
+      "agent": "blue_agent",
+      "time_range": [
+        24.96,
+        25.76
+      ],
+      "step_range": [
+        248,
+        255
+      ],
+      "title": "Moves in the map"
+    },
+    {
+      "action_episode_id": "blue_agent_action_episode_005",
+      "agent": "blue_agent",
+      "time_range": [
+        26.57,
+        27.79
+      ],
+      "step_range": [
+        264,
+        276
+      ],
+      "title": "Moves in the map"
+    },
+    {
+      "action_episode_id": "blue_agent_action_episode_006",
+      "agent": "blue_agent",
+      "time_range": [
+        28.19,
+        29.91
+      ],
+      "step_range": [
+        280,
+        297
+      ],
+      "title": "Goes to grab the small blue circle"
+    },
+    {
+      "action_episode_id": "blue_agent_action_episode_007",
+      "agent": "blue_agent",
+      "time_range": [
+        30.72,
+        32.74
+      ],
+      "step_range": [
+        305,
+        325
+      ],
+      "title": "Goes to grab the small blue circle"
+    },
+    {
+      "action_episode_id": "blue_agent_action_episode_008",
+      "agent": "blue_agent",
+      "time_range": [
+        32.74,
+        34.45
+      ],
+      "step_range": [
+        325,
+        342
+      ],
+      "title": "Moves the small blue circle"
+    },
+    {
+      "action_episode_id": "blue_agent_action_episode_009",
+      "agent": "blue_agent",
+      "time_range": [
+        34.45,
+        36.68
+      ],
+      "step_range": [
+        342,
+        364
+      ],
+      "title": "Moves in the map"
+    },
+    {
+      "action_episode_id": "red_agent_action_episode_001",
+      "agent": "red_agent",
+      "time_range": [
+        0.0,
+        5.05
+      ],
+      "step_range": [
+        1,
+        51
+      ],
+      "title": "Moves in the map"
+    },
+    {
+      "action_episode_id": "red_agent_action_episode_002",
+      "agent": "red_agent",
+      "time_range": [
+        5.56,
+        7.78
+      ],
+      "step_range": [
+        56,
+        78
+      ],
+      "title": "Moves in the map"
+    },
+    {
+      "action_episode_id": "red_agent_action_episode_003",
+      "agent": "red_agent",
+      "time_range": [
+        14.04,
+        19.8
+      ],
+      "step_range": [
+        140,
+        196
+      ],
+      "title": "Goes to grab the small red square"
+    },
+    {
+      "action_episode_id": "red_agent_action_episode_004",
+      "agent": "red_agent",
+      "time_range": [
+        20.31,
+        21.72
+      ],
+      "step_range": [
+        202,
+        216
+      ],
+      "title": "Goes to grab the small red square"
+    },
+    {
+      "action_episode_id": "red_agent_action_episode_005",
+      "agent": "red_agent",
+      "time_range": [
+        22.23,
+        23.44
+      ],
+      "step_range": [
+        221,
+        233
+      ],
+      "title": "Moves the small red square"
+    },
+    {
+      "action_episode_id": "red_agent_action_episode_006",
+      "agent": "red_agent",
+      "time_range": [
+        23.95,
+        25.16
+      ],
+      "step_range": [
+        238,
+        249
+      ],
+      "title": "Moves the small red square"
+    },
+    {
+      "action_episode_id": "red_agent_action_episode_007",
+      "agent": "red_agent",
+      "time_range": [
+        25.66,
+        26.88
+      ],
+      "step_range": [
+        255,
+        266
+      ],
+      "title": "Moves the small red square"
+    },
+    {
+      "action_episode_id": "red_agent_action_episode_008",
+      "agent": "red_agent",
+      "time_range": [
+        27.38,
+        31.12
+      ],
+      "step_range": [
+        272,
+        308
+      ],
+      "title": "Moves the small red square"
+    },
+    {
+      "action_episode_id": "red_agent_action_episode_009",
+      "agent": "red_agent",
+      "time_range": [
+        31.62,
+        35.36
+      ],
+      "step_range": [
+        314,
+        351
+      ],
+      "title": "Goes to grab the small blue octagon"
+    },
+    {
+      "action_episode_id": "red_agent_action_episode_010",
+      "agent": "red_agent",
+      "time_range": [
+        35.36,
+        37.18
+      ],
+      "step_range": [
+        351,
+        368
+      ],
+      "title": "Moves the small blue octagon"
+    }
+  ],
+  "dependency_relations": [],
+  "agent_holding_intervals": [
+    {
+      "agent": "blue_agent",
+      "time_range": [
+        0.0,
+        0.00072275
+      ],
+      "state": "unknown"
+    },
+    {
+      "agent": "blue_agent",
+      "time_range": [
+        0.00072275,
+        19.500383167
+      ],
+      "state": "empty"
+    },
+    {
+      "agent": "blue_agent",
+      "time_range": [
+        19.500383167,
+        24.956366542
+      ],
+      "state": "holding"
+    },
+    {
+      "agent": "blue_agent",
+      "time_range": [
+        24.956366542,
+        32.736214292
+      ],
+      "state": "empty"
+    },
+    {
+      "agent": "blue_agent",
+      "time_range": [
+        32.736214292,
+        34.453838458
+      ],
+      "state": "holding"
+    },
+    {
+      "agent": "blue_agent",
+      "time_range": [
+        34.453838458,
+        37.181830333
+      ],
+      "state": "empty"
+    },
+    {
+      "agent": "red_agent",
+      "time_range": [
+        0.0,
+        0.00072275
+      ],
+      "state": "unknown"
+    },
+    {
+      "agent": "red_agent",
+      "time_range": [
+        0.00072275,
+        21.723185125
+      ],
+      "state": "empty"
+    },
+    {
+      "agent": "red_agent",
+      "time_range": [
+        21.723185125,
+        31.624839542
+      ],
+      "state": "holding"
+    },
+    {
+      "agent": "red_agent",
+      "time_range": [
+        31.624839542,
+        35.363162917
+      ],
+      "state": "empty"
+    },
+    {
+      "agent": "red_agent",
+      "time_range": [
+        35.363162917,
+        37.181830333
+      ],
+      "state": "holding"
+    }
+  ]
+}

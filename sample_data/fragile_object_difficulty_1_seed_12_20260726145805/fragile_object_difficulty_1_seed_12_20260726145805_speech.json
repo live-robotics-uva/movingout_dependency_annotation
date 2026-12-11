@@ -1,0 +1,1771 @@
+{
+  "metadata": {
+    "schema_version": 3,
+    "source": "fragile_object_difficulty_1_seed_12_20260726145805",
+    "trajectory_path": "fragile_object_difficulty_1_seed_12_20260726145805.json",
+    "audio_path": "fragile_object_difficulty_1_seed_12_20260726145805.wav",
+    "duration_s": 67.28,
+    "total_steps": 674,
+    "speakers": {
+      "Speaker 1": "blue_agent",
+      "Speaker 2": "red_agent"
+    },
+    "asr_model": "whisper-large-v3",
+    "response_merge_window_s": 3.0,
+    "default_action_window_tail_s": 5.0
+  },
+  "conversations": [
+    {
+      "conversation_id": "conv_000",
+      "time_range": [
+        0.48,
+        1.72
+      ],
+      "action_window": [
+        0.48,
+        6.72
+      ],
+      "follow_label": "unclear",
+      "collapsed": false,
+      "sentences": [
+        {
+          "speaker": "red_agent",
+          "text": "I'm red.",
+          "time_range": [
+            0.48,
+            1.04
+          ],
+          "communication_category": "confirmation",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "acknowledge",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": true,
+          "conversation_id": "conv_000"
+        },
+        {
+          "speaker": "red_agent",
+          "text": "I'm blue.",
+          "time_range": [
+            1.2,
+            1.72
+          ],
+          "communication_category": "confirmation",
+          "conversation_role": "response",
+          "communication_function": "acknowledge",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": true,
+          "conversation_id": "conv_000"
+        }
+      ]
+    },
+    {
+      "conversation_id": "conv_001",
+      "time_range": [
+        5.06,
+        7.62
+      ],
+      "action_window": [
+        5.06,
+        12.62
+      ],
+      "follow_label": "unclear",
+      "collapsed": true,
+      "sentences": [
+        {
+          "speaker": "blue_agent",
+          "text": "Polygon first.",
+          "time_range": [
+            5.06,
+            5.7
+          ],
+          "communication_category": "confirmation",
+          "conversation_role": "response",
+          "communication_function": "acknowledge",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": true,
+          "conversation_id": "conv_001"
+        },
+        {
+          "speaker": "blue_agent",
+          "text": "Okay, you mean the pink one?",
+          "time_range": [
+            6.18,
+            7.62
+          ],
+          "communication_category": "confirmation",
+          "conversation_role": "response",
+          "communication_function": "clarify",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": true,
+          "conversation_id": "conv_001"
+        }
+      ]
+    },
+    {
+      "conversation_id": "conv_002",
+      "time_range": [
+        7.94,
+        8.74
+      ],
+      "action_window": [
+        7.94,
+        13.74
+      ],
+      "follow_label": "unclear",
+      "collapsed": false,
+      "sentences": [
+        {
+          "speaker": "blue_agent",
+          "text": "Yeah, the pink one first.",
+          "time_range": [
+            7.94,
+            8.74
+          ],
+          "communication_category": "confirmation",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "acknowledge",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": true,
+          "conversation_id": "conv_002"
+        }
+      ]
+    },
+    {
+      "conversation_id": "conv_003",
+      "time_range": [
+        9.02,
+        12.2
+      ],
+      "action_window": [
+        9.02,
+        17.2
+      ],
+      "follow_label": "unclear",
+      "collapsed": false,
+      "sentences": [
+        {
+          "speaker": "red_agent",
+          "text": "Okay.",
+          "time_range": [
+            9.02,
+            9.44
+          ],
+          "communication_category": "confirmation",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "acknowledge",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": true,
+          "conversation_id": "conv_003"
+        },
+        {
+          "speaker": "red_agent",
+          "text": "You go?",
+          "time_range": [
+            11.66,
+            12.2
+          ],
+          "communication_category": "confirmation",
+          "conversation_role": "response",
+          "communication_function": "refuse",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": true,
+          "conversation_id": "conv_003"
+        }
+      ]
+    },
+    {
+      "conversation_id": "conv_004",
+      "time_range": [
+        12.52,
+        13.88
+      ],
+      "action_window": [
+        12.52,
+        18.88
+      ],
+      "follow_label": "unclear",
+      "collapsed": true,
+      "sentences": [
+        {
+          "speaker": "blue_agent",
+          "text": "No, I think this small one.",
+          "time_range": [
+            12.52,
+            13.88
+          ],
+          "communication_category": "confirmation",
+          "conversation_role": "response",
+          "communication_function": "acknowledge",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": true,
+          "conversation_id": "conv_004"
+        }
+      ]
+    },
+    {
+      "conversation_id": "conv_005",
+      "time_range": [
+        14.92,
+        15.62
+      ],
+      "action_window": [
+        14.92,
+        20.62
+      ],
+      "follow_label": "unclear",
+      "collapsed": false,
+      "sentences": [
+        {
+          "speaker": "red_agent",
+          "text": "Oh, yeah.",
+          "time_range": [
+            14.92,
+            15.62
+          ],
+          "communication_category": "confirmation",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "acknowledge",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": true,
+          "conversation_id": "conv_005"
+        }
+      ]
+    },
+    {
+      "conversation_id": "conv_006",
+      "time_range": [
+        15.86,
+        16.1
+      ],
+      "action_window": [
+        15.86,
+        21.1
+      ],
+      "follow_label": "unclear",
+      "collapsed": false,
+      "sentences": [
+        {
+          "speaker": "red_agent",
+          "text": "Okay.",
+          "time_range": [
+            15.86,
+            16.1
+          ],
+          "communication_category": "confirmation",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "acknowledge",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": true,
+          "conversation_id": "conv_006"
+        }
+      ]
+    },
+    {
+      "conversation_id": "conv_007",
+      "time_range": [
+        17.04,
+        19.1
+      ],
+      "action_window": [
+        17.04,
+        24.1
+      ],
+      "follow_label": "unclear",
+      "collapsed": false,
+      "sentences": [
+        {
+          "speaker": "blue_agent",
+          "text": "No, it's...",
+          "time_range": [
+            17.04,
+            17.88
+          ],
+          "communication_category": "confirmation",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "acknowledge",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": true,
+          "conversation_id": "conv_007"
+        },
+        {
+          "speaker": "blue_agent",
+          "text": "Oh, it's the heavy one.",
+          "time_range": [
+            17.88,
+            19.1
+          ],
+          "communication_category": "confirmation",
+          "conversation_role": "response",
+          "communication_function": "refuse",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_007"
+        }
+      ]
+    },
+    {
+      "conversation_id": "conv_008",
+      "time_range": [
+        19.26,
+        22.86
+      ],
+      "action_window": [
+        19.26,
+        27.86
+      ],
+      "follow_label": "unclear",
+      "collapsed": false,
+      "sentences": [
+        {
+          "speaker": "blue_agent",
+          "text": "Okay.",
+          "time_range": [
+            19.26,
+            19.58
+          ],
+          "communication_category": "confirmation",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "acknowledge",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": true,
+          "conversation_id": "conv_008"
+        },
+        {
+          "speaker": "blue_agent",
+          "text": "Yeah, this one is middle.",
+          "time_range": [
+            19.62,
+            20.44
+          ],
+          "communication_category": "confirmation",
+          "conversation_role": "response",
+          "communication_function": "clarify",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": true,
+          "conversation_id": "conv_008"
+        },
+        {
+          "speaker": "red_agent",
+          "text": "It's really hard to distinguish.",
+          "time_range": [
+            21.66,
+            22.86
+          ],
+          "communication_category": "confirmation",
+          "conversation_role": "response",
+          "communication_function": "clarify",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": true,
+          "conversation_id": "conv_008"
+        }
+      ]
+    },
+    {
+      "conversation_id": "conv_009",
+      "time_range": [
+        22.86,
+        27.42
+      ],
+      "action_window": [
+        22.86,
+        32.42
+      ],
+      "follow_label": "unclear",
+      "collapsed": false,
+      "sentences": [
+        {
+          "speaker": "red_agent",
+          "text": "Okay. Yeah.",
+          "time_range": [
+            22.86,
+            23.86
+          ],
+          "communication_category": "confirmation",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "acknowledge",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": true,
+          "conversation_id": "conv_009"
+        },
+        {
+          "speaker": "red_agent",
+          "text": "Wait, you...",
+          "time_range": [
+            26.58,
+            27.42
+          ],
+          "communication_category": "confirmation",
+          "conversation_role": "response",
+          "communication_function": "refuse",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": true,
+          "conversation_id": "conv_009"
+        }
+      ]
+    },
+    {
+      "conversation_id": "conv_010",
+      "time_range": [
+        27.42,
+        28.72
+      ],
+      "action_window": [
+        27.42,
+        33.72
+      ],
+      "follow_label": "unclear",
+      "collapsed": false,
+      "sentences": [
+        {
+          "speaker": "red_agent",
+          "text": "Oh.",
+          "time_range": [
+            27.42,
+            27.58
+          ],
+          "communication_category": "confirmation",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "ask_information",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": true,
+          "conversation_id": "conv_010"
+        },
+        {
+          "speaker": "blue_agent",
+          "text": "Could you do the bottom?",
+          "time_range": [
+            27.58,
+            28.72
+          ],
+          "communication_category": "confirmation",
+          "conversation_role": "response",
+          "communication_function": "refuse",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_010"
+        }
+      ]
+    },
+    {
+      "conversation_id": "conv_011",
+      "time_range": [
+        28.8,
+        29.04
+      ],
+      "action_window": [
+        28.8,
+        34.04
+      ],
+      "follow_label": "unclear",
+      "collapsed": false,
+      "sentences": [
+        {
+          "speaker": "red_agent",
+          "text": "Yeah.",
+          "time_range": [
+            28.8,
+            29.04
+          ],
+          "communication_category": "confirmation",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "acknowledge",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": true,
+          "conversation_id": "conv_011"
+        }
+      ]
+    },
+    {
+      "conversation_id": "conv_012",
+      "time_range": [
+        29.54,
+        29.98
+      ],
+      "action_window": [
+        29.54,
+        34.98
+      ],
+      "follow_label": "unclear",
+      "collapsed": false,
+      "sentences": [
+        {
+          "speaker": "red_agent",
+          "text": "Okay.",
+          "time_range": [
+            29.54,
+            29.98
+          ],
+          "communication_category": "confirmation",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "acknowledge",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": true,
+          "conversation_id": "conv_012"
+        }
+      ]
+    },
+    {
+      "conversation_id": "conv_013",
+      "time_range": [
+        36.1,
+        37.12
+      ],
+      "action_window": [
+        36.1,
+        42.12
+      ],
+      "follow_label": "unclear",
+      "collapsed": false,
+      "sentences": [
+        {
+          "speaker": "red_agent",
+          "text": "The pink one?",
+          "time_range": [
+            36.1,
+            37.12
+          ],
+          "communication_category": "confirmation",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "acknowledge",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": true,
+          "conversation_id": "conv_013"
+        }
+      ]
+    },
+    {
+      "conversation_id": "conv_014",
+      "time_range": [
+        37.44,
+        37.64
+      ],
+      "action_window": [
+        37.44,
+        42.64
+      ],
+      "follow_label": "unclear",
+      "collapsed": false,
+      "sentences": [
+        {
+          "speaker": "red_agent",
+          "text": "Yeah.",
+          "time_range": [
+            37.44,
+            37.64
+          ],
+          "communication_category": "confirmation",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "acknowledge",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": true,
+          "conversation_id": "conv_014"
+        }
+      ]
+    },
+    {
+      "conversation_id": "conv_015",
+      "time_range": [
+        43.98,
+        45.94
+      ],
+      "action_window": [
+        43.98,
+        50.94
+      ],
+      "follow_label": "unclear",
+      "collapsed": true,
+      "sentences": [
+        {
+          "speaker": "red_agent",
+          "text": "Can we move it down a little bit?",
+          "time_range": [
+            43.98,
+            45.94
+          ],
+          "communication_category": "confirmation",
+          "conversation_role": "response",
+          "communication_function": "clarify",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": true,
+          "conversation_id": "conv_015"
+        }
+      ]
+    },
+    {
+      "conversation_id": "conv_016",
+      "time_range": [
+        46.3,
+        47.52
+      ],
+      "action_window": [
+        46.3,
+        52.52
+      ],
+      "follow_label": "unclear",
+      "collapsed": false,
+      "sentences": [
+        {
+          "speaker": "red_agent",
+          "text": "Okay.",
+          "time_range": [
+            46.3,
+            46.68
+          ],
+          "communication_category": "confirmation",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "acknowledge",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": true,
+          "conversation_id": "conv_016"
+        },
+        {
+          "speaker": "red_agent",
+          "text": "Oh, it's close.",
+          "time_range": [
+            46.76,
+            47.52
+          ],
+          "communication_category": "confirmation",
+          "conversation_role": "response",
+          "communication_function": "acknowledge",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": true,
+          "conversation_id": "conv_016"
+        }
+      ]
+    },
+    {
+      "conversation_id": "conv_017",
+      "time_range": [
+        47.76,
+        50.98
+      ],
+      "action_window": [
+        47.76,
+        55.98
+      ],
+      "follow_label": "unclear",
+      "collapsed": false,
+      "sentences": [
+        {
+          "speaker": "red_agent",
+          "text": "Yeah.",
+          "time_range": [
+            47.76,
+            48.18
+          ],
+          "communication_category": "confirmation",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "acknowledge",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": true,
+          "conversation_id": "conv_017"
+        },
+        {
+          "speaker": "red_agent",
+          "text": "Last one.",
+          "time_range": [
+            50.38,
+            50.98
+          ],
+          "communication_category": "confirmation",
+          "conversation_role": "response",
+          "communication_function": "ask_information",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": true,
+          "conversation_id": "conv_017"
+        }
+      ]
+    },
+    {
+      "conversation_id": "conv_018",
+      "time_range": [
+        51.84,
+        55.92
+      ],
+      "action_window": [
+        51.84,
+        60.92
+      ],
+      "follow_label": "unclear",
+      "collapsed": true,
+      "sentences": [
+        {
+          "speaker": "blue_agent",
+          "text": "I will go from top.",
+          "time_range": [
+            51.84,
+            53.3
+          ],
+          "communication_category": "Synchronize high-level plan",
+          "conversation_role": "response",
+          "communication_function": "refuse",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_018"
+        },
+        {
+          "speaker": "blue_agent",
+          "text": "Okay, I will be bottom.",
+          "time_range": [
+            53.48,
+            54.52
+          ],
+          "communication_category": "Synchronize low-level plan",
+          "conversation_role": "response",
+          "communication_function": "refuse",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_018"
+        },
+        {
+          "speaker": "red_agent",
+          "text": "Wait, wait, wait.",
+          "time_range": [
+            55.2,
+            55.92
+          ],
+          "communication_category": "Announce error & replan",
+          "conversation_role": "response",
+          "communication_function": "refuse",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_018"
+        }
+      ]
+    },
+    {
+      "conversation_id": "conv_019",
+      "time_range": [
+        55.92,
+        56.24
+      ],
+      "action_window": [
+        55.92,
+        61.24
+      ],
+      "follow_label": "unclear",
+      "collapsed": false,
+      "sentences": [
+        {
+          "speaker": "red_agent",
+          "text": "Okay.",
+          "time_range": [
+            55.92,
+            56.24
+          ],
+          "communication_category": "confirmation",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "acknowledge",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": true,
+          "conversation_id": "conv_019"
+        }
+      ]
+    },
+    {
+      "conversation_id": "conv_020",
+      "time_range": [
+        58.32,
+        61.8
+      ],
+      "action_window": [
+        58.32,
+        66.8
+      ],
+      "follow_label": "unclear",
+      "collapsed": false,
+      "sentences": [
+        {
+          "speaker": "blue_agent",
+          "text": "Okay.",
+          "time_range": [
+            58.32,
+            59.02
+          ],
+          "communication_category": "confirmation",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "acknowledge",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": true,
+          "conversation_id": "conv_020"
+        },
+        {
+          "speaker": "red_agent",
+          "text": "So let me try to인가il this one.",
+          "time_range": [
+            59.72,
+            60.22
+          ],
+          "communication_category": "confirmation",
+          "conversation_role": "response",
+          "communication_function": "clarify",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": true,
+          "conversation_id": "conv_020"
+        },
+        {
+          "speaker": "red_agent",
+          "text": "Let me see if you can.",
+          "time_range": [
+            60.22,
+            61.8
+          ],
+          "communication_category": "confirmation",
+          "conversation_role": "response",
+          "communication_function": "acknowledge",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": true,
+          "conversation_id": "conv_020"
+        }
+      ]
+    },
+    {
+      "conversation_id": "conv_021",
+      "time_range": [
+        62.0,
+        67.16
+      ],
+      "action_window": [
+        62.0,
+        72.16
+      ],
+      "follow_label": "unclear",
+      "collapsed": false,
+      "sentences": [
+        {
+          "speaker": "red_agent",
+          "text": "Uh... Okay.",
+          "time_range": [
+            62.0,
+            64.46
+          ],
+          "communication_category": "confirmation",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "acknowledge",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": true,
+          "conversation_id": "conv_021"
+        },
+        {
+          "speaker": "red_agent",
+          "text": "Do we know?",
+          "time_range": [
+            65.68,
+            67.16
+          ],
+          "communication_category": "confirmation",
+          "conversation_role": "response",
+          "communication_function": "acknowledge",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": true,
+          "conversation_id": "conv_021"
+        }
+      ]
+    }
+  ],
+  "paragraphs": [
+    {
+      "time_range": [
+        0.48,
+        1.72
+      ],
+      "communication_category": "confirmation",
+      "follow_label": "unclear",
+      "action_window": [
+        0.48,
+        6.72
+      ],
+      "sentences": [
+        {
+          "speaker": "red_agent",
+          "text": "I'm red.",
+          "time_range": [
+            0.48,
+            1.04
+          ],
+          "communication_category": "confirmation",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "acknowledge",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": true,
+          "conversation_id": "conv_000"
+        },
+        {
+          "speaker": "red_agent",
+          "text": "I'm blue.",
+          "time_range": [
+            1.2,
+            1.72
+          ],
+          "communication_category": "confirmation",
+          "conversation_role": "response",
+          "communication_function": "acknowledge",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": true,
+          "conversation_id": "conv_000"
+        }
+      ]
+    },
+    {
+      "time_range": [
+        5.06,
+        7.62
+      ],
+      "communication_category": "confirmation",
+      "follow_label": "unclear",
+      "action_window": [
+        5.06,
+        12.62
+      ],
+      "sentences": [
+        {
+          "speaker": "blue_agent",
+          "text": "Polygon first.",
+          "time_range": [
+            5.06,
+            5.7
+          ],
+          "communication_category": "confirmation",
+          "conversation_role": "response",
+          "communication_function": "acknowledge",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": true,
+          "conversation_id": "conv_001"
+        },
+        {
+          "speaker": "blue_agent",
+          "text": "Okay, you mean the pink one?",
+          "time_range": [
+            6.18,
+            7.62
+          ],
+          "communication_category": "confirmation",
+          "conversation_role": "response",
+          "communication_function": "clarify",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": true,
+          "conversation_id": "conv_001"
+        }
+      ]
+    },
+    {
+      "time_range": [
+        7.94,
+        8.74
+      ],
+      "communication_category": "confirmation",
+      "follow_label": "unclear",
+      "action_window": [
+        7.94,
+        13.74
+      ],
+      "sentences": [
+        {
+          "speaker": "blue_agent",
+          "text": "Yeah, the pink one first.",
+          "time_range": [
+            7.94,
+            8.74
+          ],
+          "communication_category": "confirmation",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "acknowledge",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": true,
+          "conversation_id": "conv_002"
+        }
+      ]
+    },
+    {
+      "time_range": [
+        9.02,
+        12.2
+      ],
+      "communication_category": "confirmation",
+      "follow_label": "unclear",
+      "action_window": [
+        9.02,
+        17.2
+      ],
+      "sentences": [
+        {
+          "speaker": "red_agent",
+          "text": "Okay.",
+          "time_range": [
+            9.02,
+            9.44
+          ],
+          "communication_category": "confirmation",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "acknowledge",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": true,
+          "conversation_id": "conv_003"
+        },
+        {
+          "speaker": "red_agent",
+          "text": "You go?",
+          "time_range": [
+            11.66,
+            12.2
+          ],
+          "communication_category": "confirmation",
+          "conversation_role": "response",
+          "communication_function": "refuse",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": true,
+          "conversation_id": "conv_003"
+        }
+      ]
+    },
+    {
+      "time_range": [
+        12.52,
+        13.88
+      ],
+      "communication_category": "confirmation",
+      "follow_label": "unclear",
+      "action_window": [
+        12.52,
+        18.88
+      ],
+      "sentences": [
+        {
+          "speaker": "blue_agent",
+          "text": "No, I think this small one.",
+          "time_range": [
+            12.52,
+            13.88
+          ],
+          "communication_category": "confirmation",
+          "conversation_role": "response",
+          "communication_function": "acknowledge",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": true,
+          "conversation_id": "conv_004"
+        }
+      ]
+    },
+    {
+      "time_range": [
+        14.92,
+        15.62
+      ],
+      "communication_category": "confirmation",
+      "follow_label": "unclear",
+      "action_window": [
+        14.92,
+        20.62
+      ],
+      "sentences": [
+        {
+          "speaker": "red_agent",
+          "text": "Oh, yeah.",
+          "time_range": [
+            14.92,
+            15.62
+          ],
+          "communication_category": "confirmation",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "acknowledge",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": true,
+          "conversation_id": "conv_005"
+        }
+      ]
+    },
+    {
+      "time_range": [
+        15.86,
+        16.1
+      ],
+      "communication_category": "confirmation",
+      "follow_label": "unclear",
+      "action_window": [
+        15.86,
+        21.1
+      ],
+      "sentences": [
+        {
+          "speaker": "red_agent",
+          "text": "Okay.",
+          "time_range": [
+            15.86,
+            16.1
+          ],
+          "communication_category": "confirmation",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "acknowledge",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": true,
+          "conversation_id": "conv_006"
+        }
+      ]
+    },
+    {
+      "time_range": [
+        17.04,
+        19.1
+      ],
+      "communication_category": "confirmation",
+      "follow_label": "unclear",
+      "action_window": [
+        17.04,
+        24.1
+      ],
+      "sentences": [
+        {
+          "speaker": "blue_agent",
+          "text": "No, it's...",
+          "time_range": [
+            17.04,
+            17.88
+          ],
+          "communication_category": "confirmation",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "acknowledge",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": true,
+          "conversation_id": "conv_007"
+        },
+        {
+          "speaker": "blue_agent",
+          "text": "Oh, it's the heavy one.",
+          "time_range": [
+            17.88,
+            19.1
+          ],
+          "communication_category": "confirmation",
+          "conversation_role": "response",
+          "communication_function": "refuse",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_007"
+        }
+      ]
+    },
+    {
+      "time_range": [
+        19.26,
+        22.86
+      ],
+      "communication_category": "confirmation",
+      "follow_label": "unclear",
+      "action_window": [
+        19.26,
+        27.86
+      ],
+      "sentences": [
+        {
+          "speaker": "blue_agent",
+          "text": "Okay.",
+          "time_range": [
+            19.26,
+            19.58
+          ],
+          "communication_category": "confirmation",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "acknowledge",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": true,
+          "conversation_id": "conv_008"
+        },
+        {
+          "speaker": "blue_agent",
+          "text": "Yeah, this one is middle.",
+          "time_range": [
+            19.62,
+            20.44
+          ],
+          "communication_category": "confirmation",
+          "conversation_role": "response",
+          "communication_function": "clarify",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": true,
+          "conversation_id": "conv_008"
+        },
+        {
+          "speaker": "red_agent",
+          "text": "It's really hard to distinguish.",
+          "time_range": [
+            21.66,
+            22.86
+          ],
+          "communication_category": "confirmation",
+          "conversation_role": "response",
+          "communication_function": "clarify",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": true,
+          "conversation_id": "conv_008"
+        }
+      ]
+    },
+    {
+      "time_range": [
+        22.86,
+        27.42
+      ],
+      "communication_category": "confirmation",
+      "follow_label": "unclear",
+      "action_window": [
+        22.86,
+        32.42
+      ],
+      "sentences": [
+        {
+          "speaker": "red_agent",
+          "text": "Okay. Yeah.",
+          "time_range": [
+            22.86,
+            23.86
+          ],
+          "communication_category": "confirmation",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "acknowledge",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": true,
+          "conversation_id": "conv_009"
+        },
+        {
+          "speaker": "red_agent",
+          "text": "Wait, you...",
+          "time_range": [
+            26.58,
+            27.42
+          ],
+          "communication_category": "confirmation",
+          "conversation_role": "response",
+          "communication_function": "refuse",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": true,
+          "conversation_id": "conv_009"
+        }
+      ]
+    },
+    {
+      "time_range": [
+        27.42,
+        28.72
+      ],
+      "communication_category": "confirmation",
+      "follow_label": "unclear",
+      "action_window": [
+        27.42,
+        33.72
+      ],
+      "sentences": [
+        {
+          "speaker": "red_agent",
+          "text": "Oh.",
+          "time_range": [
+            27.42,
+            27.58
+          ],
+          "communication_category": "confirmation",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "ask_information",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": true,
+          "conversation_id": "conv_010"
+        },
+        {
+          "speaker": "blue_agent",
+          "text": "Could you do the bottom?",
+          "time_range": [
+            27.58,
+            28.72
+          ],
+          "communication_category": "confirmation",
+          "conversation_role": "response",
+          "communication_function": "refuse",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_010"
+        }
+      ]
+    },
+    {
+      "time_range": [
+        28.8,
+        29.04
+      ],
+      "communication_category": "confirmation",
+      "follow_label": "unclear",
+      "action_window": [
+        28.8,
+        34.04
+      ],
+      "sentences": [
+        {
+          "speaker": "red_agent",
+          "text": "Yeah.",
+          "time_range": [
+            28.8,
+            29.04
+          ],
+          "communication_category": "confirmation",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "acknowledge",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": true,
+          "conversation_id": "conv_011"
+        }
+      ]
+    },
+    {
+      "time_range": [
+        29.54,
+        29.98
+      ],
+      "communication_category": "confirmation",
+      "follow_label": "unclear",
+      "action_window": [
+        29.54,
+        34.98
+      ],
+      "sentences": [
+        {
+          "speaker": "red_agent",
+          "text": "Okay.",
+          "time_range": [
+            29.54,
+            29.98
+          ],
+          "communication_category": "confirmation",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "acknowledge",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": true,
+          "conversation_id": "conv_012"
+        }
+      ]
+    },
+    {
+      "time_range": [
+        36.1,
+        37.12
+      ],
+      "communication_category": "confirmation",
+      "follow_label": "unclear",
+      "action_window": [
+        36.1,
+        42.12
+      ],
+      "sentences": [
+        {
+          "speaker": "red_agent",
+          "text": "The pink one?",
+          "time_range": [
+            36.1,
+            37.12
+          ],
+          "communication_category": "confirmation",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "acknowledge",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": true,
+          "conversation_id": "conv_013"
+        }
+      ]
+    },
+    {
+      "time_range": [
+        37.44,
+        37.64
+      ],
+      "communication_category": "confirmation",
+      "follow_label": "unclear",
+      "action_window": [
+        37.44,
+        42.64
+      ],
+      "sentences": [
+        {
+          "speaker": "red_agent",
+          "text": "Yeah.",
+          "time_range": [
+            37.44,
+            37.64
+          ],
+          "communication_category": "confirmation",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "acknowledge",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": true,
+          "conversation_id": "conv_014"
+        }
+      ]
+    },
+    {
+      "time_range": [
+        43.98,
+        45.94
+      ],
+      "communication_category": "confirmation",
+      "follow_label": "unclear",
+      "action_window": [
+        43.98,
+        50.94
+      ],
+      "sentences": [
+        {
+          "speaker": "red_agent",
+          "text": "Can we move it down a little bit?",
+          "time_range": [
+            43.98,
+            45.94
+          ],
+          "communication_category": "confirmation",
+          "conversation_role": "response",
+          "communication_function": "clarify",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": true,
+          "conversation_id": "conv_015"
+        }
+      ]
+    },
+    {
+      "time_range": [
+        46.3,
+        47.52
+      ],
+      "communication_category": "confirmation",
+      "follow_label": "unclear",
+      "action_window": [
+        46.3,
+        52.52
+      ],
+      "sentences": [
+        {
+          "speaker": "red_agent",
+          "text": "Okay.",
+          "time_range": [
+            46.3,
+            46.68
+          ],
+          "communication_category": "confirmation",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "acknowledge",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": true,
+          "conversation_id": "conv_016"
+        },
+        {
+          "speaker": "red_agent",
+          "text": "Oh, it's close.",
+          "time_range": [
+            46.76,
+            47.52
+          ],
+          "communication_category": "confirmation",
+          "conversation_role": "response",
+          "communication_function": "acknowledge",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": true,
+          "conversation_id": "conv_016"
+        }
+      ]
+    },
+    {
+      "time_range": [
+        47.76,
+        50.98
+      ],
+      "communication_category": "confirmation",
+      "follow_label": "unclear",
+      "action_window": [
+        47.76,
+        55.98
+      ],
+      "sentences": [
+        {
+          "speaker": "red_agent",
+          "text": "Yeah.",
+          "time_range": [
+            47.76,
+            48.18
+          ],
+          "communication_category": "confirmation",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "acknowledge",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": true,
+          "conversation_id": "conv_017"
+        },
+        {
+          "speaker": "red_agent",
+          "text": "Last one.",
+          "time_range": [
+            50.38,
+            50.98
+          ],
+          "communication_category": "confirmation",
+          "conversation_role": "response",
+          "communication_function": "ask_information",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": true,
+          "conversation_id": "conv_017"
+        }
+      ]
+    },
+    {
+      "time_range": [
+        51.84,
+        55.92
+      ],
+      "communication_category": "Synchronize high-level plan",
+      "follow_label": "unclear",
+      "action_window": [
+        51.84,
+        60.92
+      ],
+      "sentences": [
+        {
+          "speaker": "blue_agent",
+          "text": "I will go from top.",
+          "time_range": [
+            51.84,
+            53.3
+          ],
+          "communication_category": "Synchronize high-level plan",
+          "conversation_role": "response",
+          "communication_function": "refuse",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_018"
+        },
+        {
+          "speaker": "blue_agent",
+          "text": "Okay, I will be bottom.",
+          "time_range": [
+            53.48,
+            54.52
+          ],
+          "communication_category": "Synchronize low-level plan",
+          "conversation_role": "response",
+          "communication_function": "refuse",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_018"
+        },
+        {
+          "speaker": "red_agent",
+          "text": "Wait, wait, wait.",
+          "time_range": [
+            55.2,
+            55.92
+          ],
+          "communication_category": "Announce error & replan",
+          "conversation_role": "response",
+          "communication_function": "refuse",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_018"
+        }
+      ]
+    },
+    {
+      "time_range": [
+        55.92,
+        56.24
+      ],
+      "communication_category": "confirmation",
+      "follow_label": "unclear",
+      "action_window": [
+        55.92,
+        61.24
+      ],
+      "sentences": [
+        {
+          "speaker": "red_agent",
+          "text": "Okay.",
+          "time_range": [
+            55.92,
+            56.24
+          ],
+          "communication_category": "confirmation",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "acknowledge",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": true,
+          "conversation_id": "conv_019"
+        }
+      ]
+    },
+    {
+      "time_range": [
+        58.32,
+        61.8
+      ],
+      "communication_category": "confirmation",
+      "follow_label": "unclear",
+      "action_window": [
+        58.32,
+        66.8
+      ],
+      "sentences": [
+        {
+          "speaker": "blue_agent",
+          "text": "Okay.",
+          "time_range": [
+            58.32,
+            59.02
+          ],
+          "communication_category": "confirmation",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "acknowledge",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": true,
+          "conversation_id": "conv_020"
+        },
+        {
+          "speaker": "red_agent",
+          "text": "So let me try to인가il this one.",
+          "time_range": [
+            59.72,
+            60.22
+          ],
+          "communication_category": "confirmation",
+          "conversation_role": "response",
+          "communication_function": "clarify",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": true,
+          "conversation_id": "conv_020"
+        },
+        {
+          "speaker": "red_agent",
+          "text": "Let me see if you can.",
+          "time_range": [
+            60.22,
+            61.8
+          ],
+          "communication_category": "confirmation",
+          "conversation_role": "response",
+          "communication_function": "acknowledge",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": true,
+          "conversation_id": "conv_020"
+        }
+      ]
+    },
+    {
+      "time_range": [
+        62.0,
+        67.16
+      ],
+      "communication_category": "confirmation",
+      "follow_label": "unclear",
+      "action_window": [
+        62.0,
+        72.16
+      ],
+      "sentences": [
+        {
+          "speaker": "red_agent",
+          "text": "Uh... Okay.",
+          "time_range": [
+            62.0,
+            64.46
+          ],
+          "communication_category": "confirmation",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "acknowledge",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": true,
+          "conversation_id": "conv_021"
+        },
+        {
+          "speaker": "red_agent",
+          "text": "Do we know?",
+          "time_range": [
+            65.68,
+            67.16
+          ],
+          "communication_category": "confirmation",
+          "conversation_role": "response",
+          "communication_function": "acknowledge",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": true,
+          "conversation_id": "conv_021"
+        }
+      ]
+    }
+  ],
+  "action_episodes": [],
+  "dependency_relations": []
+}

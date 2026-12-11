@@ -8,6 +8,7 @@ import {
   Fragment,
 } from "react";
 import { createRoot } from "react-dom/client";
+import { PreparedSessionPicker, usePreparedOnly } from "../prepared_sessions.js";
 
 const PX_PER_SECOND = 152 * (2 / 3);
 const LABEL_W = 136;
@@ -16,15 +17,25 @@ const MIN_NODE_W = 132;
 const FRAME_STEP_S = 1;
 const THUMB_W = 152;
 const THUMB_H = 88;
+const MAX_UNSEEKABLE_VIDEO_BYTES = 256 * 1024 * 1024;
+const WORKSPACE_SIDEBAR_MIN_W = 436;
+const WORKSPACE_GAP = 12;
+const VIDEO_BORDER_W = 2;
+const FULL_VIDEO_MIN_EDGE = 256;
+const FULL_VIDEO_MAX_EDGE = 512;
+const PARTIAL_VIDEO_EDGE = 400;
 const PLAYHEAD_SCROLL_ANCHOR = 0.4;
 const AUTO_SCROLL_CATCH_UP_MULTIPLIER = 2;
 const AUTO_SCROLL_SETTLE_PX = 2;
 const SPEECH_MIN_W = 110;
 const ACTION_NODE_H = 70;
 const SPEECH_NODE_H = 62;
-const ACTION_ROW_H = 82;
-const SPEECH_ROW_H = ACTION_ROW_H;
+const ACTION_ROW_H = 112;
+const SPEECH_ROW_H = 82;
 const ROW_NODE_TOP_OFFSET = 5;
+const ACTION_STATUS_TOP_OFFSET = 5;
+const ACTION_STATUS_H = 24;
+const ACTION_NODE_TOP_OFFSET = 36;
 const ROWS = {
   timeline: { top: 0, height: 120, label: "Timeline" },
   redAction: { top: 70, height: ACTION_ROW_H, label: "Red Agent Action" },
@@ -132,14 +143,18 @@ function canonicalSessionStem(name) {
 
 function detectSessionStem(files) {
   const trajectories = Array.from(files || [])
-    .map((f) => f.name || "")
-    .filter((name) => /\.json$/i.test(name))
-    .filter((name) => {
-      const stem = name.replace(/\.json$/i, "");
-      return !stem.endsWith("_speech") && !stem.endsWith("_labeled");
+    .filter((file) => /\.json$/i.test(file.name || ""))
+    .filter((file) => {
+      const stem = file.name.replace(/\.json$/i, "");
+      return !/_(?:speech|labeled|(?:audio_)?config)$/i.test(stem);
     });
-  if (trajectories.length !== 1) return "";
-  return trajectories[0].replace(/\.json$/i, "");
+  const matchingFolder = trajectories.filter((file) => {
+    const parts = String(file.webkitRelativePath || "").replace(/\\/g, "/").split("/");
+    return parts.length === 2 && parts[0] === file.name.replace(/\.json$/i, "");
+  });
+  const candidates = matchingFolder.length ? matchingFolder : trajectories;
+  if (candidates.length !== 1) return "";
+  return candidates[0].name.replace(/\.json$/i, "");
 }
 
 function readManifestObject(raw) {
@@ -226,7 +241,41 @@ function manifestDuration(manifest, conversations, actionEpisodes) {
   const metadataDuration = Number(manifest?.metadata?.duration_s || 0);
   const convMax = Math.max(0, ...conversations.map((c) => rangeEnd(c.time_range || [])));
   const actionMax = Math.max(0, ...actionEpisodes.map((a) => rangeEnd(a.time_range || [])));
-  return Math.max(metadataDuration, convMax, actionMax, 1);
+  const holdingMax = (Array.isArray(manifest?.agent_holding_intervals)
+    ? manifest.agent_holding_intervals
+    : []
+  ).reduce((max, row) => {
+    const end = Number(row?.time_range?.[1]);
+    return Number.isFinite(end) ? Math.max(max, end) : max;
+  }, 0);
+  return Math.max(metadataDuration, convMax, actionMax, holdingMax, 1);
+}
+
+function holdingSegmentsForAgent(intervals, agent, duration) {
+  if (!Array.isArray(intervals) || !intervals.length) {
+    return [{ state: "unavailable", time_range: [0, duration] }];
+  }
+  const rows = intervals
+    .filter((row) =>
+      row?.agent === agent &&
+      ["empty", "holding", "unknown"].includes(row?.state) &&
+      Array.isArray(row?.time_range) && row.time_range.length >= 2 &&
+      Number.isFinite(Number(row?.time_range?.[0])) &&
+      Number.isFinite(Number(row?.time_range?.[1]))
+    )
+    .sort((a, b) => rangeStart(a.time_range) - rangeStart(b.time_range));
+  if (!rows.length) return [{ state: "unavailable", time_range: [0, duration] }];
+  const segments = [];
+  let cursor = 0;
+  for (const row of rows) {
+    const start = clamp(Math.max(cursor, rangeStart(row.time_range)), 0, duration);
+    const end = clamp(rangeEnd(row.time_range), start, duration);
+    if (start > cursor) segments.push({ state: "unknown", time_range: [cursor, start] });
+    if (end > start) segments.push({ state: row.state, time_range: [start, end] });
+    cursor = Math.max(cursor, end);
+  }
+  if (cursor < duration) segments.push({ state: "unknown", time_range: [cursor, duration] });
+  return segments;
 }
 
 function relationType(sourceType, targetType) {
@@ -338,6 +387,66 @@ function waitForEvent(target, eventName) {
   });
 }
 
+function useSeekableVideoSource(videoSrc) {
+  const [state, setState] = useState({ sourceUrl: null, src: null, loading: false, error: "" });
+
+  useEffect(() => {
+    if (!videoSrc) {
+      setState({ sourceUrl: null, src: null, loading: false, error: "" });
+      return undefined;
+    }
+    const controller = new AbortController();
+    let objectUrl = null;
+    setState({ sourceUrl: videoSrc, src: null, loading: true, error: "" });
+
+    const prepare = async () => {
+      try {
+        const response = await fetch(videoSrc, {
+          headers: { Range: "bytes=0-0" },
+          signal: controller.signal,
+        });
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        if (response.status === 206) {
+          await response.body?.cancel();
+          if (!controller.signal.aborted) {
+            setState({ sourceUrl: videoSrc, src: videoSrc, loading: false, error: "" });
+          }
+          return;
+        }
+        const size = Number(response.headers.get("Content-Length") || 0);
+        if (size > MAX_UNSEEKABLE_VIDEO_BYTES) {
+          throw new Error("Replay is too large to buffer; use the range-enabled visualization server.");
+        }
+        const blob = await response.blob();
+        if (blob.size > MAX_UNSEEKABLE_VIDEO_BYTES) {
+          throw new Error("Replay is too large to buffer; use the range-enabled visualization server.");
+        }
+        if (controller.signal.aborted) return;
+        objectUrl = URL.createObjectURL(blob);
+        setState({ sourceUrl: videoSrc, src: objectUrl, loading: false, error: "" });
+      } catch (error) {
+        if (!controller.signal.aborted) {
+          setState({
+            sourceUrl: videoSrc,
+            src: videoSrc,
+            loading: false,
+            error: `Could not prepare seekable replay: ${error instanceof Error ? error.message : String(error)}`,
+          });
+        }
+      }
+    };
+    void prepare();
+    return () => {
+      controller.abort();
+      if (objectUrl) URL.revokeObjectURL(objectUrl);
+    };
+  }, [videoSrc]);
+
+  return state.sourceUrl === videoSrc
+    ? state
+    : { sourceUrl: videoSrc, src: null, loading: Boolean(videoSrc), error: "" };
+}
+
 function useVideoFrames(videoSrc, duration, frameStep = FRAME_STEP_S) {
   const [state, setState] = useState({ frames: [], loading: false, error: "" });
 
@@ -361,6 +470,9 @@ function useVideoFrames(videoSrc, duration, frameStep = FRAME_STEP_S) {
       setState({ frames: [], loading: true, error: "" });
       try {
         await waitForEvent(video, "loadedmetadata");
+        // Metadata can arrive before the first picture has been decoded.
+        // Wait for picture data so the zero-second thumbnail is not black.
+        if (video.readyState < 2) await waitForEvent(video, "loadeddata");
         const maxT = Math.max(0, Math.min(duration, Number(video.duration || duration)));
         const nextFrames = [];
         for (let t = 0; t <= maxT + 0.001; t += frameStep) {
@@ -1130,7 +1242,7 @@ function buildGraphGeometry({ rows, actionEpisodes, conversations, timeToX, widt
     const agent = normalizeSpeaker(action.agent);
     const row = agent === "red_agent" ? rows.redAction : rows.blueAction;
     const left = timeToX(rangeStart(range));
-    const top = row.top + ROW_NODE_TOP_OFFSET;
+    const top = row.top + ACTION_NODE_TOP_OFFSET;
     const widthPx = widthForRange(range);
     layout.set(action.action_episode_id, {
       left,
@@ -1286,7 +1398,102 @@ function routeRelation(rel, src, dst, routeIndex, laneIndex = 0, bounds = null, 
   };
 }
 
-function SessionUpload({ onSubmitFiles, onError, disabled }) {
+function ObservationControl({ value, onChange, disabled }) {
+  return h(
+    "div",
+    { className: "observation-control", role: "group", "aria-label": "Replay observation" },
+    ["full", "partial"].map((mode) =>
+      h(
+        "button",
+        {
+          key: mode,
+          type: "button",
+          className: `observation-option${value === mode ? " is-active" : ""}`,
+          disabled,
+          "aria-pressed": value === mode,
+          onClick: () => onChange(mode),
+        },
+        mode === "full" ? "Full" : "Partial"
+      )
+    )
+  );
+}
+
+function PipelineRunControls({ optionId, disabled, runningRequest, onRun }) {
+  const running = runningRequest?.optionId === optionId;
+  return h(
+    "div",
+    {
+      className: "pipeline-run-controls",
+      role: "group",
+      "aria-label": `Run pipeline for ${optionId}`,
+    },
+    h(
+      "button",
+      {
+        type: "button",
+        disabled,
+        "aria-label": `Run pipeline, ${optionId}`,
+        onClick: () => onRun(),
+      },
+      running ? "Running..." : "Run pipeline"
+    )
+  );
+}
+
+function pipelineCompletionStatus(data, manifest) {
+  const level = [data?.effective_action_level, manifest?.metadata?.action_level, data?.action_level]
+    .find((value) => value === "low" || value === "high");
+  if (data?.preserved_existing) {
+    return level
+      ? `done | existing ${level}-level action annotations preserved`
+      : "done | existing action annotations preserved";
+  }
+  const result = data?.action_episode_initialization;
+  return level && result ? `done | ${level}-level actions ${result}` : "done";
+}
+
+function replayObservationFromPath(path) {
+  return /_partial_(?:auto_)?replay\.mp4(?:[?#]|$)/i.test(String(path || ""))
+    ? "partial"
+    : "full";
+}
+
+function pipelineReplay(data, request = {}) {
+  const observation = data?.observation === "partial" || data?.observation === "full"
+    ? data.observation
+    : request.observation || "full";
+  const videoPath = data?.video_paths?.[observation] ||
+    data?.[`${observation}_video_path`] || data?.video_path;
+  return { observation, videoPath };
+}
+
+function workspaceVideoLayout(availableWidth, observation) {
+  const sideSpace = 2 * WORKSPACE_SIDEBAR_MIN_W + 2 * WORKSPACE_GAP;
+  const fullEdge = clamp(availableWidth - sideSpace - VIDEO_BORDER_W, FULL_VIDEO_MIN_EDGE, FULL_VIDEO_MAX_EDGE);
+  const columnWidth = (observation === "partial" ? 2 * PARTIAL_VIDEO_EDGE : fullEdge) + VIDEO_BORDER_W;
+  return { fullEdge, columnWidth, minWidth: sideSpace + columnWidth };
+}
+
+function videoDisplayDimensions(width, height, observation, fullEdge) {
+  const sourceWidth = Math.max(1, Number(width) || (observation === "partial" ? 2 : 1));
+  const sourceHeight = Math.max(1, Number(height) || 1);
+  const scale = observation === "partial"
+    ? PARTIAL_VIDEO_EDGE / Math.max(sourceWidth / 2, sourceHeight)
+    : fullEdge / Math.max(sourceWidth, sourceHeight);
+  return { width: sourceWidth * scale, height: sourceHeight * scale };
+}
+
+function SessionUpload({
+  onSubmitFiles,
+  onError,
+  disabled,
+  observation,
+  onObservationChange,
+  runningRequest,
+  collapsed,
+  onToggleCollapsed,
+}) {
   const folderRef = useRef(null);
   const datasetRef = useRef(null);
   const speechRef = useRef(null);
@@ -1300,80 +1507,109 @@ function SessionUpload({ onSubmitFiles, onError, disabled }) {
     if (!stem) throw new Error("Could not find <map>_<timestamp>.json in the selected folder.");
     const speechStem = canonicalSessionStem(speechFile.name);
     if (speechStem !== stem) throw new Error(`speech_path basename (${speechStem}) must match ${stem}.`);
-    onSubmitFiles(datasetFiles, speechFile);
+    onSubmitFiles(datasetFiles, speechFile, "Option 2");
   };
 
   return h(
     "section",
-    { className: "pipeline-panel" },
-    h("h2", null, "Run pipeline"),
+    { className: "pipeline-panel dependency-pipeline-panel" },
     h(
       "div",
-      { className: "pipeline-row" },
+      { className: "dependency-pipeline-header" },
+      h("h2", null, "Run pipeline"),
       h(
-        "div",
-        { className: "pipeline-option-info" },
-        h("div", { className: "pipeline-option-title" }, "Option 1"),
-        h("p", null, "Upload a folder containing trajectory file and audio file.")
-      ),
-      h(
-        "div",
-        { className: "pipeline-option-controls" },
+        "button",
+        {
+          type: "button",
+          className: "pipeline-collapse-button",
+          "aria-expanded": !collapsed,
+          "aria-controls": "dependency-pipeline-body",
+          "aria-label": collapsed ? "Expand Run pipeline" : "Collapse Run pipeline",
+          title: collapsed ? "Expand Run pipeline" : "Collapse Run pipeline",
+          onClick: onToggleCollapsed,
+        },
         h(
-          "label",
-          { className: "file-picker" },
-          h("span", null, "map_timestamp folder"),
-          h("input", { type: "file", ref: folderRef, disabled, multiple: true, webkitdirectory: "" })
-        ),
-        h(
-          "button",
-          {
-            type: "button",
-            disabled,
-            onClick: () => onSubmitFiles(Array.from(folderRef.current?.files || []), null),
-          },
-          disabled ? "Running..." : "Run pipeline"
+          "svg",
+          { viewBox: "0 0 24 24", width: 20, height: 20, "aria-hidden": true },
+          h("path", { d: collapsed ? "M19 12H5m6-6-6 6 6 6" : "M12 5v14m-6-6 6 6 6-6" })
         )
       )
     ),
     h(
       "div",
-      { className: "pipeline-row pipeline-row-secondary" },
+      { id: "dependency-pipeline-body", hidden: collapsed, className: "dependency-pipeline-body" },
+      h(ObservationControl, {
+        value: observation,
+        onChange: onObservationChange,
+        disabled,
+      }),
       h(
         "div",
-        { className: "pipeline-option-info" },
-        h("div", { className: "pipeline-option-title" }, "Option 2"),
-        h("p", null, "Upload a dataset folder plus an external speech file.")
+        { className: "pipeline-row" },
+        h(
+          "div",
+          { className: "pipeline-option-info" },
+          h("div", { className: "pipeline-option-title" }, "Option 1"),
+          h("p", null, "Upload a session folder with trajectory, audio, and any prepared annotations or replays.")
+        ),
+        h(
+          "div",
+          { className: "pipeline-option-controls" },
+          h(
+            "label",
+            { className: "file-picker" },
+            h("span", null, "map_timestamp folder"),
+            h("input", { type: "file", ref: folderRef, disabled, multiple: true, webkitdirectory: "" })
+          ),
+          h(PipelineRunControls, {
+            optionId: "Option 1",
+            disabled,
+            runningRequest,
+            onRun: () =>
+              onSubmitFiles(
+                Array.from(folderRef.current?.files || []),
+                null,
+                "Option 1"
+              ),
+          })
+        )
       ),
       h(
         "div",
-        { className: "pipeline-option-controls" },
+        { className: "pipeline-row pipeline-row-secondary" },
         h(
-          "label",
-          { className: "file-picker" },
-          h("span", null, "map_timestamp folder"),
-          h("input", { type: "file", ref: datasetRef, disabled, multiple: true, webkitdirectory: "" })
+          "div",
+          { className: "pipeline-option-info" },
+          h("div", { className: "pipeline-option-title" }, "Option 2"),
+          h("p", null, "Upload a dataset folder plus an external speech file.")
         ),
         h(
-          "label",
-          { className: "file-picker" },
-          h("span", null, "speech_path (.json)"),
-          h("input", { type: "file", accept: ".json,application/json", ref: speechRef, disabled })
-        ),
-        h(
-          "button",
-          {
-            type: "button",
+          "div",
+          { className: "pipeline-option-controls" },
+          h(
+            "label",
+            { className: "file-picker" },
+            h("span", null, "map_timestamp folder"),
+            h("input", { type: "file", ref: datasetRef, disabled, multiple: true, webkitdirectory: "" })
+          ),
+          h(
+            "label",
+            { className: "file-picker" },
+            h("span", null, "speech_path (.json)"),
+            h("input", { type: "file", accept: ".json,application/json", ref: speechRef, disabled })
+          ),
+          h(PipelineRunControls, {
+            optionId: "Option 2",
             disabled,
-            onClick: () => {
+            runningRequest,
+            onRun: () => {
               try {
                 submitDatasetWithSpeech();
               } catch (e) {
                 onError(e instanceof Error ? e.message : String(e));
               }
             },
-          },
-          disabled ? "Running..." : "Run pipeline"
+          })
         )
       )
     )
@@ -1421,8 +1657,15 @@ function isEditableKeyTarget(target) {
   return Boolean(target.closest("input, textarea, select, button, [contenteditable='true']"));
 }
 
-function VideoStage({ videoSrc, duration, currentTime, onSeek, videoRef, onMediaError, onPlayStart }) {
+function VideoStage({ videoSrc, observation, fullEdge, duration, currentTime, onSeek, videoRef, onMediaError, onPlayStart }) {
   const [playing, setPlaying] = useState(false);
+  const [metadata, setMetadata] = useState(null);
+  const dimensions = videoDisplayDimensions(
+    metadata?.source === videoSrc ? metadata.width : 0,
+    metadata?.source === videoSrc ? metadata.height : 0,
+    observation,
+    fullEdge
+  );
 
   useEffect(() => {
     const video = videoRef.current;
@@ -1477,11 +1720,15 @@ function VideoStage({ videoSrc, duration, currentTime, onSeek, videoRef, onMedia
         ref: videoRef,
         src: videoSrc,
         type: "video/mp4",
-        preload: "metadata",
+        preload: "auto",
         playsInline: true,
         className: "dependency-video",
+        style: dimensions,
         onTimeUpdate: (e) => onSeek(e.currentTarget.currentTime, false),
-        onLoadedMetadata: (e) => onSeek(e.currentTarget.currentTime, false),
+        onLoadedMetadata: (e) => {
+          setMetadata({ source: videoSrc, width: e.currentTarget.videoWidth, height: e.currentTarget.videoHeight });
+          onSeek(e.currentTarget.currentTime, false);
+        },
         onError: () => onMediaError("Could not load replay video."),
       })
     ),
@@ -1491,6 +1738,79 @@ function VideoStage({ videoSrc, duration, currentTime, onSeek, videoRef, onMedia
       h("button", { type: "button", className: "btn-primary", onClick: toggle }, playing ? "Pause" : "Play"),
       h("span", { className: "playback-time" }, `${fmtTime(currentTime)} / ${fmtTime(duration)}`)
     )
+  );
+}
+
+function DependencyWorkspace({ statusPanel, editPanel, observation, videoSrc, ...videoProps }) {
+  const workspaceRef = useRef(null);
+  const [availableWidth, setAvailableWidth] = useState(0);
+  const [scrollState, setScrollState] = useState({ left: 0, max: 0, scrollWidth: 0, clientWidth: 0 });
+  const layout = workspaceVideoLayout(availableWidth, observation);
+  const updateScrollState = useCallback(() => {
+    const el = workspaceRef.current;
+    if (!el) return;
+    setScrollState({
+      left: el.scrollLeft,
+      max: Math.max(0, el.scrollWidth - el.clientWidth),
+      scrollWidth: el.scrollWidth,
+      clientWidth: el.clientWidth,
+    });
+  }, []);
+
+  useEffect(() => {
+    const el = workspaceRef.current;
+    if (!el) return undefined;
+    const measure = () => setAvailableWidth(el.clientWidth);
+    measure();
+    const observer = typeof ResizeObserver === "function" ? new ResizeObserver(measure) : null;
+    observer?.observe(el);
+    window.addEventListener("resize", measure);
+    return () => {
+      observer?.disconnect();
+      window.removeEventListener("resize", measure);
+    };
+  }, []);
+
+  useEffect(() => {
+    const raf = requestAnimationFrame(() => {
+      const el = workspaceRef.current;
+      if (!el) return;
+      el.scrollLeft = Math.max(0, (el.scrollWidth - el.clientWidth) / 2);
+      updateScrollState();
+    });
+    return () => cancelAnimationFrame(raf);
+  }, [availableWidth, layout.columnWidth, layout.minWidth, observation, updateScrollState, videoSrc]);
+
+  return h(
+    "div",
+    { className: "dependency-workspace" },
+    h(
+      "div",
+      {
+        className: "dependency-workspace-scroll",
+        ref: workspaceRef,
+        role: "region",
+        "aria-label": "Annotation workspace",
+        tabIndex: 0,
+        onScroll: updateScrollState,
+      },
+      h(
+        "div",
+        {
+          className: "dependency-top-workspace",
+          style: { "--workspace-video-width": `${layout.columnWidth}px`, minWidth: layout.minWidth },
+        },
+        statusPanel,
+        h(VideoStage, { ...videoProps, videoSrc, observation, fullEdge: layout.fullEdge }),
+        h("div", { className: "dependency-edit-slot" }, editPanel)
+      )
+    ),
+    scrollState.max > 0 && h(HorizontalScrollbar, {
+      scrollState,
+      scrollRef: workspaceRef,
+      variant: "workspace-scrollbar",
+      label: "Annotation workspace horizontal scroll",
+    })
   );
 }
 
@@ -1527,7 +1847,7 @@ function FrameStrip({ frames, range, timeToX, mode = "range", onSeek, loading })
   );
 }
 
-function HorizontalScrollbar({ scrollState, scrollRef, variant = "", onUserScrollStart }) {
+function HorizontalScrollbar({ scrollState, scrollRef, variant = "", label = "Timeline horizontal scroll", onUserScrollStart }) {
   const trackRef = useRef(null);
   const max = Math.max(0, Number(scrollState.max || 0));
   const scrollWidth = Math.max(1, Number(scrollState.scrollWidth || 1));
@@ -1570,7 +1890,7 @@ function HorizontalScrollbar({ scrollState, scrollRef, variant = "", onUserScrol
 
   return h(
     "div",
-    { className: `timeline-scrollbar ${variant} ${disabled ? "is-disabled" : ""}` },
+    { className: `timeline-scrollbar ${variant} ${disabled ? "is-disabled" : ""}`, role: "group", "aria-label": label },
     h(
       "div",
       {
@@ -1590,7 +1910,7 @@ function HorizontalScrollbar({ scrollState, scrollRef, variant = "", onUserScrol
   );
 }
 
-function RelationLayer({ relations, layout, rows, canvasHeight, dragLink, onDelete }) {
+function RelationLayer({ relations, layout, rows, canvasHeight, dragLink, onDelete, onSelect }) {
   const [hoveredRelationId, setHoveredRelationId] = useState(null);
   const [selectedRelationId, setSelectedRelationId] = useState(null);
   const routeById = useMemo(
@@ -1653,7 +1973,7 @@ function RelationLayer({ relations, layout, rows, canvasHeight, dragLink, onDele
         if (!src || !dst) return null;
         const route = routeById.get(rel.relation_id);
         if (!route) return null;
-        const highlighted = rel.relation_id === hoveredRelationId;
+        const highlighted = rel.relation_id === hoveredRelationId || rel.relation_id === selectedRelationId;
         return h(
           Fragment,
           { key: rel.relation_id },
@@ -1692,6 +2012,7 @@ function RelationLayer({ relations, layout, rows, canvasHeight, dragLink, onDele
               e.preventDefault();
               e.stopPropagation();
               setSelectedRelationId(rel.relation_id);
+              onSelect();
             },
             onClick: (e) => {
               e.preventDefault();
@@ -1945,6 +2266,34 @@ function EditPanel({
       "section",
       { className: "dependency-edit-panel" },
       h("div", { className: "dependency-edit-header" }, h("strong", null, "Edit speech"), h("button", { type: "button", onClick: onClose }, "Close")),
+      speech.overlap || speech.recovered
+        ? h(
+            "div",
+            { className: "overlap-review" },
+            speech.overlap ? h("strong", null, "Both agents were talking here") : null,
+            speech.overlap
+              ? h("p", null, "This line may contain the other agent's words. Remove them from Text, then mark it reviewed.")
+              : null,
+            speech.recovered ? h("strong", null, "Recovered from the other mic") : null,
+            speech.recovered
+              ? h(
+                  "p",
+                  null,
+                  "Only the other agent's mic transcribed this, so it was credited to whoever's mic was louder. Check who said it (change Speaker if needed), then mark it reviewed."
+                )
+              : null,
+            h("p", { className: "overlap-alt" }, "Other mic heard: ", h("em", null, speech.alt_text || "(nothing)")),
+            h(
+              "button",
+              {
+                type: "button",
+                onClick: () =>
+                  onSpeechPatch(conversation.conversation_id, speech.speech_id, { overlap: false, recovered: false }),
+              },
+              "Mark reviewed"
+            )
+          )
+        : null,
       h(
         "div",
         { className: "edit-grid speech-primary-grid" },
@@ -2108,6 +2457,8 @@ function EditPanel({
 
 function DependencyGraph({
   manifest,
+  statusPanel,
+  observation,
   actionEpisodes,
   relations,
   videoSrc,
@@ -2131,12 +2482,17 @@ function DependencyGraph({
   const autoFollowRafRef = useRef(null);
   const autoFollowLastTsRef = useRef(null);
   const dragLinkRef = useRef(null);
+  const scrubCleanupRef = useRef(null);
   const programmaticScrollUntilRef = useRef(0);
   const conversations = useMemo(() => conversationsFromManifest(manifest), [manifest]);
   const duration = useMemo(
     () => manifestDuration(manifest, conversations, actionEpisodes),
     [manifest, conversations, actionEpisodes]
   );
+  const holdingStatusRows = useMemo(() => ({
+    red_agent: holdingSegmentsForAgent(manifest?.agent_holding_intervals, "red_agent", duration),
+    blue_agent: holdingSegmentsForAgent(manifest?.agent_holding_intervals, "blue_agent", duration),
+  }), [duration, manifest?.agent_holding_intervals]);
   const timelineTicks = useMemo(() => {
     const maxT = Math.max(0, Number(duration || 0));
     const step = 5;
@@ -2293,6 +2649,7 @@ function DependencyGraph({
 
   useEffect(
     () => () => {
+      scrubCleanupRef.current?.();
       if (autoFollowRafRef.current != null) {
         cancelAnimationFrame(autoFollowRafRef.current);
       }
@@ -2312,10 +2669,14 @@ function DependencyGraph({
 
   const seekWithAutoFollow = useCallback(
     (time, updateVideo = true) => {
-      restoreAutoFollow();
+      if (videoRef.current && !videoRef.current.paused && !videoRef.current.ended) {
+        restoreAutoFollow();
+      } else {
+        pauseAutoFollow();
+      }
       onSeek(time, updateVideo);
     },
-    [onSeek, restoreAutoFollow]
+    [onSeek, pauseAutoFollow, restoreAutoFollow, videoRef]
   );
 
   const scrubToClientX = useCallback(
@@ -2324,26 +2685,51 @@ function DependencyGraph({
       if (!rect) return;
       const x = clientX - rect.left;
       const t = (x - LABEL_W - GRAPH_PAD) / PX_PER_SECOND;
-      seekWithAutoFollow(Math.max(0, Math.min(duration, t)), true);
+      onSeek(Math.max(0, Math.min(duration, t)), true);
     },
-    [duration, seekWithAutoFollow]
+    [duration, onSeek]
   );
 
   const startTimelineScrub = useCallback(
     (e) => {
-      if (["BUTTON", "SELECT", "INPUT"].includes(safeTagName(e.target))) return;
+      if (e.button !== 0 || e.target.closest?.(".timeline-tick")) return;
       e.preventDefault();
       e.stopPropagation();
+      scrubCleanupRef.current?.();
+      pauseAutoFollow();
+      const pointerId = e.pointerId;
+      const target = e.currentTarget;
+      try {
+        target.setPointerCapture(pointerId);
+      } catch {
+        // Window listeners still handle browsers without pointer capture.
+      }
       scrubToClientX(e.clientX);
-      const onMove = (ev) => scrubToClientX(ev.clientX);
+      const onMove = (ev) => {
+        if (ev.pointerId === pointerId) scrubToClientX(ev.clientX);
+      };
+      const cleanup = () => {
+        window.removeEventListener("pointermove", onMove);
+        window.removeEventListener("pointerup", finish);
+        window.removeEventListener("pointercancel", finish);
+        window.removeEventListener("blur", finish);
+        if (target.hasPointerCapture?.(pointerId)) target.releasePointerCapture(pointerId);
+        scrubCleanupRef.current = null;
+      };
+      const finish = (ev) => {
+        if (ev.pointerId != null && ev.pointerId !== pointerId) return;
+        cleanup();
+        if (videoRef.current && !videoRef.current.paused && !videoRef.current.ended) {
+          restoreAutoFollow();
+        }
+      };
+      scrubCleanupRef.current = cleanup;
       window.addEventListener("pointermove", onMove);
-      window.addEventListener(
-        "pointerup",
-        () => window.removeEventListener("pointermove", onMove),
-        { once: true }
-      );
+      window.addEventListener("pointerup", finish);
+      window.addEventListener("pointercancel", finish);
+      window.addEventListener("blur", finish);
     },
-    [scrubToClientX]
+    [pauseAutoFollow, restoreAutoFollow, scrubToClientX, videoRef]
   );
 
   const selectedAction =
@@ -2648,6 +3034,12 @@ function DependencyGraph({
           Math.max(rangeEnd(first.time_range), rangeEnd(second.time_range)),
         ],
       };
+      // A merge must not hide an unreviewed half.
+      if (first.overlap || second.overlap) merged.overlap = true;
+      if (first.recovered || second.recovered) merged.recovered = true;
+      if (merged.overlap || merged.recovered) {
+        merged.alt_text = [...new Set([first.alt_text, second.alt_text].map((t) => String(t || "").trim()).filter(Boolean))].join(" ");
+      }
       speechRemap.set(first.speech_id, merged.speech_id);
       speechRemap.set(second.speech_id, merged.speech_id);
       const nextConv = {
@@ -2881,20 +3273,18 @@ function DependencyGraph({
       { className: "dependency-panel-header" },
       h("h2", null, "Dependency graph")
     ),
-    h(
-      "div",
-      { className: "dependency-top-workspace" },
-      h(VideoStage, {
-        videoSrc,
-        duration,
-        currentTime,
-        onSeek,
-        videoRef,
-        onMediaError,
-        onPlayStart: restoreAutoFollow,
-      }),
-      h("div", { className: "dependency-edit-slot" }, editPanel)
-    ),
+    h(DependencyWorkspace, {
+      statusPanel,
+      editPanel,
+      observation,
+      videoSrc,
+      duration,
+      currentTime,
+      onSeek,
+      videoRef,
+      onMediaError,
+      onPlayStart: restoreAutoFollow,
+    }),
     h(HorizontalScrollbar, {
       scrollState,
       scrollRef,
@@ -2921,6 +3311,13 @@ function DependencyGraph({
           className: "dependency-canvas",
           ref: canvasRef,
           style: { width: `${width}px`, height: `${canvasHeight}px` },
+          onClick: (e) => {
+            const target = e.target;
+            if (
+              target instanceof Element &&
+              !target.closest("[data-node-id], .relation-hit-path, .timeline-ruler, .timeline-filmstrip, .playhead, .relation-delete-button")
+            ) setEditor(null);
+          },
         },
         Object.entries(rows).map(([key, row]) =>
           h(
@@ -2935,6 +3332,45 @@ function DependencyGraph({
               { className: `row-label row-label-${key}`, style: { top: `${row.top}px`, height: `${row.height}px` } },
               row.label
             )
+          )
+        ),
+        [
+          ["red_agent", rows.redAction],
+          ["blue_agent", rows.blueAction],
+        ].map(([agent, row]) =>
+          h(
+            "div",
+            {
+              key: `${agent}_holding_status`,
+              className: `holding-status-track ${agent === "red_agent" ? "red-holding-status" : "blue-holding-status"}`,
+              role: "group",
+              "aria-label": `${agent === "red_agent" ? "Red" : "Blue"} agent holding state`,
+              style: {
+                left: `${timeToX(0)}px`,
+                top: `${row.top + ACTION_STATUS_TOP_OFFSET}px`,
+                width: `${Math.max(1, duration * PX_PER_SECOND)}px`,
+                height: `${ACTION_STATUS_H}px`,
+              },
+            },
+            holdingStatusRows[agent].map((segment, idx) => {
+              const start = rangeStart(segment.time_range);
+              const end = rangeEnd(segment.time_range);
+              const label = {
+                empty: "Empty",
+                holding: "Holding",
+                unknown: "Unknown",
+                unavailable: "State unavailable",
+              }[segment.state];
+              return h("span", {
+                key: `${agent}_${idx}`,
+                className: `holding-status-segment state-${segment.state}`,
+                style: {
+                  left: `${start * PX_PER_SECOND}px`,
+                  width: `${Math.max(0, end - start) * PX_PER_SECOND}px`,
+                },
+                title: `${label}: ${rangeText(segment.time_range)}`,
+              }, label);
+            })
           )
         ),
         h(
@@ -2993,6 +3429,7 @@ function DependencyGraph({
           canvasHeight,
           dragLink,
           onDelete: deleteRelation,
+          onSelect: () => setEditor(null),
         }),
         actionEpisodes.map((action, idx) => {
           const range = action.time_range || [0, 0];
@@ -3002,12 +3439,12 @@ function DependencyGraph({
             "article",
             {
               key: action.action_episode_id,
-              className: `graph-node action-node ${agent === "red_agent" ? "red-node" : "blue-node"}`,
+              className: `graph-node action-node ${agent === "red_agent" ? "red-node" : "blue-node"}${editor?.type === "action" && editor.id === action.action_episode_id ? " is-selected" : ""}`,
               "data-node-id": action.action_episode_id,
               "data-node-type": "action",
               style: {
                 left: `${timeToX(rangeStart(range))}px`,
-                top: `${row.top + ROW_NODE_TOP_OFFSET}px`,
+                top: `${row.top + ACTION_NODE_TOP_OFFSET}px`,
                 width: `${widthForRange(range)}px`,
                 minHeight: `${ACTION_NODE_H}px`,
               },
@@ -3036,7 +3473,7 @@ function DependencyGraph({
             "article",
             {
               key: conv.conversation_id,
-              className: "graph-node conversation-node",
+              className: `graph-node conversation-node${editor?.type === "conversation" && editor.id === conv.conversation_id ? " is-selected" : ""}`,
               "data-node-id": conv.conversation_id,
               "data-node-type": "conversation",
               style: {
@@ -3063,7 +3500,7 @@ function DependencyGraph({
               "div",
               {
                 key: `${conv.conversation_id}_${sentIdx}`,
-                className: `speech-box ${speaker === "red_agent" ? "red-speech" : "blue-speech"}`,
+                className: `speech-box ${speaker === "red_agent" ? "red-speech" : "blue-speech"}${sent.overlap || sent.recovered ? " needs-review" : ""}${editor?.type === "speech" && editor.id === sent.speech_id ? " is-selected" : ""}`,
                 "data-node-id": sent.speech_id,
                 "data-node-type": "speech",
                 style: {
@@ -3078,7 +3515,13 @@ function DependencyGraph({
                   setEditor({ type: "speech", id: sent.speech_id });
                 },
               },
-              h("strong", null, String(sent.speaker || speaker)),
+              h(
+                "strong",
+                null,
+                String(sent.speaker || speaker),
+                sent.overlap ? h("span", { className: "review-badge" }, "overlap – check") : null,
+                sent.recovered ? h("span", { className: "review-badge" }, "recovered – check speaker") : null
+              ),
               h("span", null, String(sent.text || "")),
               h("em", null, rangeText(range))
             );
@@ -3090,12 +3533,17 @@ function DependencyGraph({
 }
 
 function App() {
+  const preparedOnly = usePreparedOnly(IS_STATIC_MODE);
   const videoRef = useRef(null);
   const [status, setStatus] = useState("");
+  const [observation, setObservation] = useState("full");
+  const [loadedObservation, setLoadedObservation] = useState("full");
+  const [pipelineCollapsed, setPipelineCollapsed] = useState(false);
   const [pipelineStep, setPipelineStep] = useState("");
   const [error, setError] = useState("");
   const [saveStatus, setSaveStatus] = useState("");
   const [jobId, setJobId] = useState(null);
+  const [runningRequest, setRunningRequest] = useState(null);
   const [videoUrl, setVideoUrl] = useState(null);
   const [manifestPath, setManifestPath] = useState(null);
   const [manifest, setManifest] = useState(null);
@@ -3110,6 +3558,9 @@ function App() {
   const lastSavedDirtyVersionRef = useRef(0);
   const saveInFlightRef = useRef(false);
   const pendingSaveRef = useRef(false);
+  const completedPipelineJobsRef = useRef(new Set());
+  const pipelineRequestCounterRef = useRef(0);
+  const activePipelineRequestRef = useRef(null);
   const selectedStaticSession = useMemo(
     () => staticSessions.find((session) => session.id === selectedStaticSessionId) || null,
     [selectedStaticSessionId, staticSessions]
@@ -3121,10 +3572,15 @@ function App() {
     [manifest, conversations, actionEpisodes]
   );
   const {
+    src: seekableVideoUrl,
+    loading: videoPreparing,
+    error: videoPrepareError,
+  } = useSeekableVideoSource(videoUrl);
+  const {
     frames: videoFrames,
     loading: framesLoading,
     error: framesError,
-  } = useVideoFrames(videoUrl, duration, FRAME_STEP_S);
+  } = useVideoFrames(seekableVideoUrl, duration, FRAME_STEP_S);
 
   useEffect(() => {
     if (framesError) {
@@ -3161,33 +3617,30 @@ function App() {
   );
 
   const loadManifestAndGraph = useCallback(async (nextManifestPath) => {
-    const graphResp = await fetch(`/api/dependency/graph?manifest_path=${encodeURIComponent(nextManifestPath)}`);
+    const graphParams = new URLSearchParams({
+      manifest_path: nextManifestPath,
+    });
+    const graphResp = await fetch(`/api/dependency/graph?${graphParams.toString()}`);
     const graphData = await readResponseJson(graphResp, "/api/dependency/graph");
     if (!graphResp.ok) {
-      setError((graphData && graphData.error) || "Dependency graph request failed.");
-      return false;
+      throw new Error((graphData && graphData.error) || "Dependency graph request failed.");
     }
     const labeledManifestPath = graphData.manifest_path || nextManifestPath;
-    const manifestResp = await fetch(repoAssetUrl(labeledManifestPath, Date.now()), { cache: "no-store" });
-    if (!manifestResp.ok) {
-      setError("Could not load labeled manifest.");
-      return false;
-    }
-    const rawManifest = await manifestResp.json();
-    const nextManifest = readManifestObject(rawManifest);
+    let nextManifest = readManifestObject(graphData.manifest);
     if (!nextManifest) {
-      setError("Invalid manifest format.");
-      return false;
+      const manifestResp = await fetch(repoAssetUrl(labeledManifestPath, Date.now()), { cache: "no-store" });
+      if (!manifestResp.ok) throw new Error("Could not load labeled manifest.");
+      nextManifest = readManifestObject(await manifestResp.json());
     }
-    setManifest(nextManifest);
-    setManifestPath(labeledManifestPath);
-    setActionEpisodes(graphData.action_episodes || nextManifest.action_episodes || []);
-    setRelations(filterAllowedRelations(graphData.dependency_relations || nextManifest.dependency_relations || []));
-    dirtyVersionRef.current = 0;
-    lastSavedDirtyVersionRef.current = 0;
-    setDirtyVersion(0);
-    setSaveStatus("");
-    return true;
+    if (!nextManifest) throw new Error("Invalid manifest format.");
+    return {
+      manifest: {
+        ...nextManifest,
+        action_episodes: graphData.action_episodes || nextManifest.action_episodes || [],
+        dependency_relations: graphData.dependency_relations || nextManifest.dependency_relations || [],
+      },
+      manifestPath: labeledManifestPath,
+    };
   }, []);
 
   const applyDependencyManifest = useCallback((nextManifest, nextManifestPath = null) => {
@@ -3200,6 +3653,46 @@ function App() {
     setDirtyVersion(0);
     setSaveStatus("");
   }, []);
+
+  const applyPipelineResult = useCallback(async (data, request, completionToken) => {
+    if (activePipelineRequestRef.current !== request || completedPipelineJobsRef.current.has(completionToken)) return;
+    // Reserve before fetching a legacy manifest so overlapping status responses
+    // cannot reload the video and start another thumbnail extraction.
+    completedPipelineJobsRef.current.add(completionToken);
+    setJobId(null);
+    setPipelineStep("");
+    try {
+      const replay = pipelineReplay(data, request);
+      if (!data.manifest_path || !replay.videoPath) throw new Error("Pipeline completed without a manifest or replay path.");
+      let nextManifest = readManifestObject(data.manifest);
+      let nextManifestPath = data.manifest_path;
+      if (!nextManifest) {
+        const loaded = await loadManifestAndGraph(nextManifestPath);
+        nextManifest = loaded.manifest;
+        nextManifestPath = loaded.manifestPath;
+      }
+      if (activePipelineRequestRef.current !== request) return;
+      applyDependencyManifest(nextManifest, nextManifestPath);
+      setLoadedObservation(replay.observation);
+      setVideoUrl(repoAssetUrl(replay.videoPath, Date.now()));
+      setCurrentTime(0);
+      setStatus(pipelineCompletionStatus(data, nextManifest));
+      setError("");
+      setPipelineCollapsed(true);
+    } catch (e) {
+      if (activePipelineRequestRef.current !== request) return;
+      setError(e instanceof Error ? e.message : String(e));
+      setPipelineCollapsed(false);
+    } finally {
+      if (activePipelineRequestRef.current === request) setRunningRequest(null);
+    }
+  }, [applyDependencyManifest, loadManifestAndGraph]);
+
+  const openPreparedSession = (data) => {
+    const request = { observation: data.observation, requestId: ++pipelineRequestCounterRef.current };
+    activePipelineRequestRef.current = request;
+    return applyPipelineResult(data, request, `prepared:${request.requestId}`);
+  };
 
   const loadStaticSession = useCallback(
     async (session, indexBaseUrl = staticIndexBaseUrl) => {
@@ -3219,6 +3712,7 @@ function App() {
         return false;
       }
       applyDependencyManifest(nextManifest, session.manifest || `${session.id}_labeled.json`);
+      setLoadedObservation(replayObservationFromPath(session.video));
       setVideoUrl(staticAssetUrl(session.video, indexBaseUrl, Date.now()));
       setStatus(`sample: ${session.label || session.id}`);
       const url = new URL(window.location.href);
@@ -3264,7 +3758,11 @@ function App() {
     };
   }, [loadStaticSession]);
 
-  const submitFiles = useCallback(async (sessionFiles, speechFile = null) => {
+  const submitFiles = useCallback(async (
+    sessionFiles,
+    speechFile = null,
+    optionId = "Option 1"
+  ) => {
     setError("");
     setPipelineStep("");
     setSaveStatus("");
@@ -3281,36 +3779,54 @@ function App() {
       setError("Folder must contain exactly one <map>_<timestamp>.json trajectory file.");
       return;
     }
-    const audioFile = files.find((file) => file.name === `${stem}.wav`);
-    if (!audioFile) {
-      setError(`Folder must contain ${stem}.wav.`);
-      return;
-    }
     if (speechFile && canonicalSessionStem(speechFile.name) !== stem) {
       setError(`speech_path basename (${canonicalSessionStem(speechFile.name)}) must match ${stem}.`);
       return;
     }
+    setPipelineCollapsed(false);
+    const request = { optionId, observation, requestId: ++pipelineRequestCounterRef.current };
+    activePipelineRequestRef.current = request;
+    setJobId(null);
+    setRunningRequest(request);
     try {
       const fd = new FormData();
       files.forEach((file, idx) => {
         fd.append(`session_file_${idx}`, file, file.webkitRelativePath || file.name);
       });
       if (speechFile) fd.append("speech", speechFile);
+      fd.append("observation", observation);
+      fd.append("action_level", "auto");
       const resp = await fetch("/api/pipeline/run", { method: "POST", body: fd });
+      if (resp.status === 413) {
+        throw new Error("The selected folder exceeds the server upload size limit (413). Upload a smaller session folder or increase the server upload limit.");
+      }
       const data = await readResponseJson(resp, "/api/pipeline/run");
+      if (activePipelineRequestRef.current !== request) return;
       if (!resp.ok) {
         setError((data && data.error) || `Pipeline request failed (${resp.status}).`);
+        setRunningRequest(null);
         return;
       }
+      if (data?.status === "error") throw new Error(data.error || "Pipeline failed.");
+      if (data?.status === "done") {
+        await applyPipelineResult(data, request, data.job_id || `request:${request.requestId}`);
+        return;
+      }
+      if (!data?.job_id) throw new Error("Pipeline response did not include a job ID.");
+      completedPipelineJobsRef.current.delete(data.job_id);
       setJobId(data.job_id);
-      setStatus("queued");
+      setStatus(data.status || "queued");
       setManifest(null);
+      setManifestPath(null);
+      setVideoUrl(null);
       setActionEpisodes([]);
       setRelations([]);
     } catch (e) {
+      if (activePipelineRequestRef.current !== request) return;
       setError(e instanceof Error ? e.message : String(e));
+      setRunningRequest(null);
     }
-  }, []);
+  }, [applyPipelineResult, observation]);
 
   const updateConversations = useCallback((nextConversations) => {
     setManifest((prev) => {
@@ -3324,38 +3840,49 @@ function App() {
   }, [markDirty]);
 
   useEffect(() => {
-    if (!jobId) return undefined;
+    if (!jobId || !runningRequest) return undefined;
+    const request = runningRequest;
+    let polling = false;
     const tick = async () => {
+      if (polling || activePipelineRequestRef.current !== request || completedPipelineJobsRef.current.has(jobId)) return;
+      polling = true;
       try {
         const resp = await fetch(`/api/pipeline/status?job_id=${encodeURIComponent(jobId)}`);
         const data = await readResponseJson(resp, "/api/pipeline/status");
+        if (activePipelineRequestRef.current !== request || completedPipelineJobsRef.current.has(jobId)) return;
         if (!resp.ok) {
           setError((data && data.error) || "Status request failed.");
+          setPipelineCollapsed(false);
           setJobId(null);
+          setRunningRequest(null);
           return;
         }
         setStatus(String(data.status || ""));
         setPipelineStep(data.step != null && data.step !== "" ? String(data.step) : "");
         if (data.status === "error") {
           setError(String(data.error || "Pipeline failed."));
+          setPipelineCollapsed(false);
           setJobId(null);
+          setRunningRequest(null);
           return;
         }
         if (!data.error) setError("");
-        if (data.status === "done" && data.manifest_path && data.video_path) {
-          setJobId(null);
-          setPipelineStep("");
-          setVideoUrl(repoAssetUrl(data.video_path, Date.now()));
-          await loadManifestAndGraph(data.manifest_path);
+        if (data.status === "done") {
+          await applyPipelineResult(data, request, jobId);
         }
       } catch (e) {
+        if (activePipelineRequestRef.current !== request) return;
         setError(e instanceof Error ? e.message : String(e));
+        setPipelineCollapsed(false);
         setJobId(null);
+        setRunningRequest(null);
+      } finally {
+        polling = false;
       }
     };
     const id = setInterval(tick, 1500);
     return () => clearInterval(id);
-  }, [jobId, loadManifestAndGraph]);
+  }, [applyPipelineResult, jobId, runningRequest]);
 
   const saveGraph = useCallback(async (options = {}) => {
     if (!manifestPath) {
@@ -3458,6 +3985,24 @@ function App() {
   );
 
   const isSaving = !IS_STATIC_MODE && (saveStatus === "saving" || saveStatus === "auto-saving");
+  const hasWorkspace = Boolean(manifest && seekableVideoUrl);
+  const statusPanel = h(
+    "section",
+    { className: "status dependency-status" },
+    status && h("div", null, pipelineStep ? `status: ${status} | step: ${pipelineStep}` : `status: ${status}`),
+    manifestPath && h("div", { className: "manifest-line" }, `manifest: ${manifestPath}`),
+    error && h("div", { className: "status-error" }, error),
+    videoPrepareError && h("div", { className: "status-error" }, videoPrepareError),
+    h(
+      "div",
+      { className: "dependency-actions" },
+      h("button", { type: "button", className: "btn-primary", disabled: !manifestPath || isSaving, onClick: () => saveGraph() }, IS_STATIC_MODE ? "Download JSON" : (isSaving ? "Saving..." : "Save graph")),
+      saveStatus === "unsaved" && h("span", null, "unsaved changes"),
+      !IS_STATIC_MODE && saveStatus === "auto-saving" && h("span", null, "auto-saving..."),
+      saveStatus === "saved" && h("span", null, IS_STATIC_MODE ? "downloaded" : "saved"),
+      h("span", null, `${actionEpisodes.length} action episodes | ${relations.length} relations`)
+    )
+  );
 
   return h(
     "main",
@@ -3473,33 +4018,31 @@ function App() {
           selectedId: selectedStaticSessionId,
           onSelect: selectStaticSession,
         })
+      : preparedOnly
+      ? h(PreparedSessionPicker, {
+          onOpen: openPreparedSession,
+          disabled: dirtyVersion !== lastSavedDirtyVersionRef.current,
+        })
+      : preparedOnly === null ? null
       : h(SessionUpload, {
           onSubmitFiles: submitFiles,
           onError: (msg) => setError(msg),
-          disabled: Boolean(jobId),
+          disabled: Boolean(jobId || runningRequest),
+          observation,
+          onObservationChange: setObservation,
+          runningRequest,
+          collapsed: pipelineCollapsed,
+          onToggleCollapsed: () => setPipelineCollapsed((value) => !value),
         }),
-    h(
-      "section",
-      { className: "status dependency-status" },
-      status && h("div", null, pipelineStep ? `status: ${status} | step: ${pipelineStep}` : `status: ${status}`),
-      manifestPath && h("div", { className: "manifest-line" }, `manifest: ${manifestPath}`),
-      error && h("div", { className: "status-error" }, error),
-      h(
-        "div",
-        { className: "dependency-actions" },
-        h("button", { type: "button", className: "btn-primary", disabled: !manifestPath || isSaving, onClick: () => saveGraph() }, IS_STATIC_MODE ? "Download JSON" : (isSaving ? "Saving..." : "Save graph")),
-        saveStatus === "unsaved" && h("span", null, "unsaved changes"),
-        !IS_STATIC_MODE && saveStatus === "auto-saving" && h("span", null, "auto-saving..."),
-        saveStatus === "saved" && h("span", null, IS_STATIC_MODE ? "downloaded" : "saved"),
-        h("span", null, `${actionEpisodes.length} action episodes | ${relations.length} relations`)
-      )
-    ),
-    manifest && videoUrl
+    !hasWorkspace && statusPanel,
+    hasWorkspace
       ? h(DependencyGraph, {
           manifest,
+          statusPanel,
+          observation: loadedObservation,
           actionEpisodes,
           relations,
-          videoSrc: videoUrl,
+          videoSrc: seekableVideoUrl,
           videoRef,
           videoFrames,
           framesLoading,
@@ -3516,7 +4059,7 @@ function App() {
             markDirty();
           },
         })
-      : h("section", { className: "dependency-panel empty-panel" }, h("p", { className: "empty" }, "Run a pipeline or saved dataset to build the dependency graph."))
+      : h("section", { className: "dependency-panel empty-panel" }, h("p", { className: "empty" }, videoPreparing ? "Preparing seekable replay..." : preparedOnly ? "Open or import a prepared session." : "Run a pipeline or saved dataset to build the dependency graph."))
   );
 }
 

@@ -1,0 +1,3980 @@
+{
+  "metadata": {
+    "schema_version": 3,
+    "source": "target_area_rearrange_difficulty_2_seed_327_20261008180205",
+    "trajectory_path": "target_area_rearrange_difficulty_2_seed_327_20261008180205.json",
+    "audio_path": "target_area_rearrange_difficulty_2_seed_327_20261008180205.wav",
+    "duration_s": 255.34,
+    "total_steps": 2529,
+    "speakers": {
+      "Speaker 1": "blue_agent",
+      "Speaker 2": "red_agent"
+    },
+    "asr_model": "whisper-medium",
+    "response_merge_window_s": 3.0,
+    "default_action_window_tail_s": 5.0,
+    "audio_sources": [
+      "target_area_rearrange_difficulty_2_seed_327_20261008180205_red.wav",
+      "target_area_rearrange_difficulty_2_seed_327_20261008180205_blue.wav"
+    ]
+  },
+  "conversations": [
+    {
+      "conversation_id": "conv_000",
+      "time_range": [
+        3.04,
+        5.06
+      ],
+      "action_window": [
+        3.04,
+        10.06
+      ],
+      "follow_label": "unclear",
+      "collapsed": false,
+      "sentences": [
+        {
+          "speaker": "red_agent",
+          "text": "Okay, you help me open the door.",
+          "time_range": [
+            3.04,
+            5.06
+          ],
+          "communication_category": "knowledge share",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "request_action",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_000"
+        }
+      ]
+    },
+    {
+      "conversation_id": "conv_001",
+      "time_range": [
+        9.02,
+        14.32
+      ],
+      "action_window": [
+        9.02,
+        19.32
+      ],
+      "follow_label": "unclear",
+      "collapsed": true,
+      "sentences": [
+        {
+          "speaker": "blue_agent",
+          "text": "Wait, the target's down.",
+          "time_range": [
+            9.02,
+            10.36
+          ],
+          "communication_category": "Announce error & replan",
+          "conversation_role": "response",
+          "communication_function": "revise_plan",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_001"
+        },
+        {
+          "speaker": "red_agent",
+          "text": "No, I'll use it to keep the door open, yeah.",
+          "time_range": [
+            10.44,
+            14.32
+          ],
+          "communication_category": "knowledge share",
+          "conversation_role": "response",
+          "communication_function": "refuse",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_001"
+        }
+      ]
+    },
+    {
+      "conversation_id": "conv_002",
+      "time_range": [
+        14.86,
+        16.38
+      ],
+      "action_window": [
+        14.86,
+        21.38
+      ],
+      "follow_label": "unclear",
+      "collapsed": false,
+      "sentences": [
+        {
+          "speaker": "red_agent",
+          "text": "Then we can move the objects.",
+          "time_range": [
+            14.86,
+            16.38
+          ],
+          "communication_category": "Synchronize high-level plan",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "request_action",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_002"
+        }
+      ]
+    },
+    {
+      "conversation_id": "conv_003",
+      "time_range": [
+        18.68,
+        21.08
+      ],
+      "action_window": [
+        18.68,
+        26.08
+      ],
+      "follow_label": "unclear",
+      "collapsed": false,
+      "sentences": [
+        {
+          "speaker": "blue_agent",
+          "text": "Nice, let's move this to the blue box.",
+          "time_range": [
+            18.68,
+            21.08
+          ],
+          "communication_category": "Synchronize high-level plan",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "request_action",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_003"
+        }
+      ]
+    },
+    {
+      "conversation_id": "conv_004",
+      "time_range": [
+        24.42,
+        25.54
+      ],
+      "action_window": [
+        24.42,
+        30.54
+      ],
+      "follow_label": "unclear",
+      "collapsed": false,
+      "sentences": [
+        {
+          "speaker": "blue_agent",
+          "text": "Let's move it up top.",
+          "time_range": [
+            24.42,
+            25.54
+          ],
+          "communication_category": "Synchronize high-level plan",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "request_action",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "overlap": true,
+          "alt_text": "Top left?",
+          "conversation_id": "conv_004"
+        }
+      ]
+    },
+    {
+      "conversation_id": "conv_005",
+      "time_range": [
+        25.5,
+        26.64
+      ],
+      "action_window": [
+        25.5,
+        31.64
+      ],
+      "follow_label": "unclear",
+      "collapsed": false,
+      "sentences": [
+        {
+          "speaker": "red_agent",
+          "text": "Top left?",
+          "time_range": [
+            25.5,
+            26.12
+          ],
+          "communication_category": "Synchronize low-level plan",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "ask_information",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "overlap": true,
+          "alt_text": "Let's move it up top. Top left?",
+          "conversation_id": "conv_005"
+        },
+        {
+          "speaker": "blue_agent",
+          "text": "Yep.",
+          "time_range": [
+            26.24,
+            26.64
+          ],
+          "communication_category": "confirmation",
+          "conversation_role": "response",
+          "communication_function": "acknowledge",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": true,
+          "conversation_id": "conv_005"
+        }
+      ]
+    },
+    {
+      "conversation_id": "conv_006",
+      "time_range": [
+        29.24,
+        31.54
+      ],
+      "action_window": [
+        29.24,
+        36.54
+      ],
+      "follow_label": "unclear",
+      "collapsed": true,
+      "sentences": [
+        {
+          "speaker": "red_agent",
+          "text": "Nope, okay.",
+          "time_range": [
+            29.24,
+            31.54
+          ],
+          "communication_category": "confirmation",
+          "conversation_role": "response",
+          "communication_function": "acknowledge",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": true,
+          "conversation_id": "conv_006"
+        }
+      ]
+    },
+    {
+      "conversation_id": "conv_007",
+      "time_range": [
+        33.08,
+        34.76
+      ],
+      "action_window": [
+        33.08,
+        39.76
+      ],
+      "follow_label": "unclear",
+      "collapsed": false,
+      "sentences": [
+        {
+          "speaker": "red_agent",
+          "text": "Maybe the triangle one?",
+          "time_range": [
+            33.08,
+            34.76
+          ],
+          "communication_category": "knowledge share",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "ask_information",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_007"
+        }
+      ]
+    },
+    {
+      "conversation_id": "conv_008",
+      "time_range": [
+        35.46,
+        36.68
+      ],
+      "action_window": [
+        35.46,
+        41.68
+      ],
+      "follow_label": "unclear",
+      "collapsed": false,
+      "sentences": [
+        {
+          "speaker": "blue_agent",
+          "text": "Let's do star.",
+          "time_range": [
+            35.46,
+            36.68
+          ],
+          "communication_category": "Synchronize high-level plan",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "suggest_plan",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_008"
+        }
+      ]
+    },
+    {
+      "conversation_id": "conv_009",
+      "time_range": [
+        41.92,
+        45.52
+      ],
+      "action_window": [
+        41.92,
+        50.52
+      ],
+      "follow_label": "unclear",
+      "collapsed": false,
+      "sentences": [
+        {
+          "speaker": "red_agent",
+          "text": "Let me go first.",
+          "time_range": [
+            41.92,
+            43.02
+          ],
+          "communication_category": "Synchronize high-level plan",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "promise",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_009"
+        },
+        {
+          "speaker": "red_agent",
+          "text": "The bottom left.",
+          "time_range": [
+            44.16,
+            45.52
+          ],
+          "communication_category": "Synchronize low-level plan",
+          "conversation_role": "response",
+          "communication_function": "share_information",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_009"
+        }
+      ]
+    },
+    {
+      "conversation_id": "conv_010",
+      "time_range": [
+        50.96,
+        55.04
+      ],
+      "action_window": [
+        50.96,
+        60.04
+      ],
+      "follow_label": "unclear",
+      "collapsed": false,
+      "sentences": [
+        {
+          "speaker": "red_agent",
+          "text": "We need to change the position of the green one later.",
+          "time_range": [
+            50.96,
+            55.04
+          ],
+          "communication_category": "knowledge share",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "revise_plan",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_010"
+        }
+      ]
+    },
+    {
+      "conversation_id": "conv_011",
+      "time_range": [
+        54.46,
+        59.26
+      ],
+      "action_window": [
+        54.46,
+        64.26
+      ],
+      "follow_label": "unclear",
+      "collapsed": false,
+      "sentences": [
+        {
+          "speaker": "blue_agent",
+          "text": "Yeah, let's just bring down the triangle first.",
+          "time_range": [
+            54.46,
+            59.26
+          ],
+          "communication_category": "Synchronize high-level plan",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "suggest_plan",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_011"
+        }
+      ]
+    },
+    {
+      "conversation_id": "conv_012",
+      "time_range": [
+        68.1,
+        69.58
+      ],
+      "action_window": [
+        68.1,
+        74.58
+      ],
+      "follow_label": "unclear",
+      "collapsed": true,
+      "sentences": [
+        {
+          "speaker": "blue_agent",
+          "text": "Let's put it top right for now.",
+          "time_range": [
+            68.1,
+            69.58
+          ],
+          "communication_category": "Synchronize high-level plan",
+          "conversation_role": "response",
+          "communication_function": "refuse",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_012"
+        }
+      ]
+    },
+    {
+      "conversation_id": "conv_013",
+      "time_range": [
+        70.36,
+        72.74
+      ],
+      "action_window": [
+        70.36,
+        77.74
+      ],
+      "follow_label": "unclear",
+      "collapsed": false,
+      "sentences": [
+        {
+          "speaker": "red_agent",
+          "text": "Yeah, we need to change the position of the green one.",
+          "time_range": [
+            70.36,
+            72.74
+          ],
+          "communication_category": "Synchronize high-level plan",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "revise_plan",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_013"
+        }
+      ]
+    },
+    {
+      "conversation_id": "conv_014",
+      "time_range": [
+        72.92,
+        79.46
+      ],
+      "action_window": [
+        72.92,
+        84.46
+      ],
+      "follow_label": "unclear",
+      "collapsed": false,
+      "sentences": [
+        {
+          "speaker": "red_agent",
+          "text": "Let's just move it away at first.",
+          "time_range": [
+            72.92,
+            75.44
+          ],
+          "communication_category": "Synchronize high-level plan",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "request_action",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_014"
+        },
+        {
+          "speaker": "red_agent",
+          "text": "And put the triangle back.",
+          "time_range": [
+            77.48,
+            79.46
+          ],
+          "communication_category": "knowledge share",
+          "conversation_role": "response",
+          "communication_function": "share_information",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_014"
+        }
+      ]
+    },
+    {
+      "conversation_id": "conv_015",
+      "time_range": [
+        85.18,
+        89.88
+      ],
+      "action_window": [
+        85.18,
+        94.88
+      ],
+      "follow_label": "unclear",
+      "collapsed": false,
+      "sentences": [
+        {
+          "speaker": "red_agent",
+          "text": "Maybe move it up a little bit.",
+          "time_range": [
+            85.18,
+            89.16
+          ],
+          "communication_category": "Synchronize low-level plan",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "request_action",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_015"
+        },
+        {
+          "speaker": "blue_agent",
+          "text": "Top left.",
+          "time_range": [
+            89.28,
+            89.88
+          ],
+          "communication_category": "Synchronize low-level plan",
+          "conversation_role": "response",
+          "communication_function": "share_information",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_015"
+        }
+      ]
+    },
+    {
+      "conversation_id": "conv_016",
+      "time_range": [
+        90.56,
+        94.46
+      ],
+      "action_window": [
+        90.56,
+        99.46
+      ],
+      "follow_label": "unclear",
+      "collapsed": false,
+      "sentences": [
+        {
+          "speaker": "red_agent",
+          "text": "Yeah, so we got room to move the green triangle.",
+          "time_range": [
+            90.56,
+            94.46
+          ],
+          "communication_category": "Synchronize low-level plan",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "request_action",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_016"
+        }
+      ]
+    },
+    {
+      "conversation_id": "conv_017",
+      "time_range": [
+        94.88,
+        96.1
+      ],
+      "action_window": [
+        94.88,
+        101.1
+      ],
+      "follow_label": "unclear",
+      "collapsed": false,
+      "sentences": [
+        {
+          "speaker": "red_agent",
+          "text": "Green, what's that, pentagon?",
+          "time_range": [
+            94.88,
+            96.1
+          ],
+          "communication_category": "Synchronize low-level plan",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "request_action",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_017"
+        }
+      ]
+    },
+    {
+      "conversation_id": "conv_018",
+      "time_range": [
+        97.08,
+        97.78
+      ],
+      "action_window": [
+        97.08,
+        102.78
+      ],
+      "follow_label": "unclear",
+      "collapsed": false,
+      "sentences": [
+        {
+          "speaker": "blue_agent",
+          "text": "Pentagon.",
+          "time_range": [
+            97.08,
+            97.78
+          ],
+          "communication_category": "Synchronize low-level plan",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "request_action",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_018"
+        }
+      ]
+    },
+    {
+      "conversation_id": "conv_019",
+      "time_range": [
+        97.84,
+        99.58
+      ],
+      "action_window": [
+        97.84,
+        104.58
+      ],
+      "follow_label": "unclear",
+      "collapsed": false,
+      "sentences": [
+        {
+          "speaker": "red_agent",
+          "text": "Oh, pentagon, okay.",
+          "time_range": [
+            97.84,
+            99.58
+          ],
+          "communication_category": "Synchronize low-level plan",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "request_action",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_019"
+        }
+      ]
+    },
+    {
+      "conversation_id": "conv_020",
+      "time_range": [
+        100.68,
+        103.28
+      ],
+      "action_window": [
+        100.68,
+        108.28
+      ],
+      "follow_label": "unclear",
+      "collapsed": false,
+      "sentences": [
+        {
+          "speaker": "red_agent",
+          "text": "Move the star a little bit.",
+          "time_range": [
+            100.68,
+            103.28
+          ],
+          "communication_category": "Synchronize low-level plan",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "request_action",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "overlap": true,
+          "alt_text": "Move the star a little left.",
+          "conversation_id": "conv_020"
+        }
+      ]
+    },
+    {
+      "conversation_id": "conv_021",
+      "time_range": [
+        100.74,
+        102.92
+      ],
+      "action_window": [
+        100.74,
+        107.92
+      ],
+      "follow_label": "unclear",
+      "collapsed": false,
+      "sentences": [
+        {
+          "speaker": "blue_agent",
+          "text": "Move the star a little left.",
+          "time_range": [
+            100.74,
+            102.92
+          ],
+          "communication_category": "Synchronize low-level plan",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "request_action",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "overlap": true,
+          "alt_text": "Move the star a little bit.",
+          "conversation_id": "conv_021"
+        }
+      ]
+    },
+    {
+      "conversation_id": "conv_022",
+      "time_range": [
+        104.62,
+        115.74
+      ],
+      "action_window": [
+        104.62,
+        120.74
+      ],
+      "follow_label": "unclear",
+      "collapsed": false,
+      "sentences": [
+        {
+          "speaker": "red_agent",
+          "text": "I think it's more about to turn it, to rotate it.",
+          "time_range": [
+            104.62,
+            111.92
+          ],
+          "communication_category": "knowledge share",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "request_action",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_022"
+        },
+        {
+          "speaker": "red_agent",
+          "text": "A little bit.",
+          "time_range": [
+            112.18,
+            112.56
+          ],
+          "communication_category": "knowledge share",
+          "conversation_role": "response",
+          "communication_function": "share_information",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_022"
+        },
+        {
+          "speaker": "blue_agent",
+          "text": "That has room.",
+          "time_range": [
+            114.22,
+            115.74
+          ],
+          "communication_category": "knowledge share",
+          "conversation_role": "response",
+          "communication_function": "share_information",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "overlap": true,
+          "alt_text": "Okay. That's right.",
+          "conversation_id": "conv_022"
+        },
+        {
+          "speaker": "red_agent",
+          "text": "Okay.",
+          "time_range": [
+            114.52,
+            115.0
+          ],
+          "communication_category": "confirmation",
+          "conversation_role": "response",
+          "communication_function": "acknowledge",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": true,
+          "overlap": true,
+          "alt_text": "That has room.",
+          "conversation_id": "conv_022"
+        }
+      ]
+    },
+    {
+      "conversation_id": "conv_023",
+      "time_range": [
+        115.14,
+        116.96
+      ],
+      "action_window": [
+        115.14,
+        121.96
+      ],
+      "follow_label": "unclear",
+      "collapsed": true,
+      "sentences": [
+        {
+          "speaker": "red_agent",
+          "text": "That's right.",
+          "time_range": [
+            115.14,
+            115.76
+          ],
+          "communication_category": "confirmation",
+          "conversation_role": "response",
+          "communication_function": "share_information",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "overlap": true,
+          "recovered": true,
+          "alt_text": "That has room.",
+          "conversation_id": "conv_023"
+        },
+        {
+          "speaker": "red_agent",
+          "text": "Yeah, okay.",
+          "time_range": [
+            116.0,
+            116.96
+          ],
+          "communication_category": "confirmation",
+          "conversation_role": "response",
+          "communication_function": "acknowledge",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": true,
+          "conversation_id": "conv_023"
+        }
+      ]
+    },
+    {
+      "conversation_id": "conv_024",
+      "time_range": [
+        121.12,
+        123.78
+      ],
+      "action_window": [
+        121.12,
+        128.78
+      ],
+      "follow_label": "unclear",
+      "collapsed": false,
+      "sentences": [
+        {
+          "speaker": "red_agent",
+          "text": "Still, the triangle needs to be moved a little bit.",
+          "time_range": [
+            121.12,
+            123.78
+          ],
+          "communication_category": "Synchronize low-level plan",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "request_action",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_024"
+        }
+      ]
+    },
+    {
+      "conversation_id": "conv_025",
+      "time_range": [
+        124.38,
+        125.82
+      ],
+      "action_window": [
+        124.38,
+        130.82
+      ],
+      "follow_label": "unclear",
+      "collapsed": false,
+      "sentences": [
+        {
+          "speaker": "red_agent",
+          "text": "Yeah, we should move the triangle.",
+          "time_range": [
+            124.38,
+            125.82
+          ],
+          "communication_category": "Synchronize high-level plan",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "request_action",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_025"
+        }
+      ]
+    },
+    {
+      "conversation_id": "conv_026",
+      "time_range": [
+        130.14,
+        131.44
+      ],
+      "action_window": [
+        130.14,
+        136.44
+      ],
+      "follow_label": "unclear",
+      "collapsed": true,
+      "sentences": [
+        {
+          "speaker": "red_agent",
+          "text": "I think it should be rotated.",
+          "time_range": [
+            130.14,
+            131.44
+          ],
+          "communication_category": "knowledge share",
+          "conversation_role": "response",
+          "communication_function": "share_information",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_026"
+        }
+      ]
+    },
+    {
+      "conversation_id": "conv_027",
+      "time_range": [
+        131.44,
+        133.96
+      ],
+      "action_window": [
+        131.44,
+        138.96
+      ],
+      "follow_label": "unclear",
+      "collapsed": false,
+      "sentences": [
+        {
+          "speaker": "red_agent",
+          "text": "So you go up and I go right.",
+          "time_range": [
+            131.44,
+            133.96
+          ],
+          "communication_category": "knowledge share",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "request_action",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_027"
+        }
+      ]
+    },
+    {
+      "conversation_id": "conv_028",
+      "time_range": [
+        140.36,
+        140.8
+      ],
+      "action_window": [
+        140.36,
+        145.8
+      ],
+      "follow_label": "unclear",
+      "collapsed": true,
+      "sentences": [
+        {
+          "speaker": "red_agent",
+          "text": "Sorry.",
+          "time_range": [
+            140.36,
+            140.8
+          ],
+          "communication_category": "knowledge share",
+          "conversation_role": "response",
+          "communication_function": "share_information",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_028"
+        }
+      ]
+    },
+    {
+      "conversation_id": "conv_029",
+      "time_range": [
+        142.24,
+        143.12
+      ],
+      "action_window": [
+        142.24,
+        148.12
+      ],
+      "follow_label": "unclear",
+      "collapsed": false,
+      "sentences": [
+        {
+          "speaker": "red_agent",
+          "text": "There we go.",
+          "time_range": [
+            142.24,
+            143.12
+          ],
+          "communication_category": "knowledge share",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "request_action",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "recovered": true,
+          "alt_text": "There we go.",
+          "conversation_id": "conv_029"
+        }
+      ]
+    },
+    {
+      "conversation_id": "conv_030",
+      "time_range": [
+        148.1,
+        154.26
+      ],
+      "action_window": [
+        148.1,
+        159.26
+      ],
+      "follow_label": "unclear",
+      "collapsed": true,
+      "sentences": [
+        {
+          "speaker": "red_agent",
+          "text": "The lower one should be rotated, I think.",
+          "time_range": [
+            148.1,
+            154.26
+          ],
+          "communication_category": "knowledge share",
+          "conversation_role": "response",
+          "communication_function": "share_information",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_030"
+        }
+      ]
+    },
+    {
+      "conversation_id": "conv_031",
+      "time_range": [
+        148.44,
+        149.46
+      ],
+      "action_window": [
+        148.44,
+        154.46
+      ],
+      "follow_label": "unclear",
+      "collapsed": false,
+      "sentences": [
+        {
+          "speaker": "blue_agent",
+          "text": "Oh, here we go.",
+          "time_range": [
+            148.44,
+            149.46
+          ],
+          "communication_category": "Synchronize low-level plan",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "request_action",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "overlap": true,
+          "recovered": true,
+          "alt_text": "The lower one should be rotated, I think.",
+          "conversation_id": "conv_031"
+        }
+      ]
+    },
+    {
+      "conversation_id": "conv_032",
+      "time_range": [
+        154.52,
+        156.2
+      ],
+      "action_window": [
+        154.52,
+        161.2
+      ],
+      "follow_label": "unclear",
+      "collapsed": false,
+      "sentences": [
+        {
+          "speaker": "blue_agent",
+          "text": "Yeah, let's move the star.",
+          "time_range": [
+            154.52,
+            156.2
+          ],
+          "communication_category": "Synchronize low-level plan",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "request_action",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_032"
+        }
+      ]
+    },
+    {
+      "conversation_id": "conv_033",
+      "time_range": [
+        161.52,
+        162.76
+      ],
+      "action_window": [
+        161.52,
+        167.76
+      ],
+      "follow_label": "unclear",
+      "collapsed": false,
+      "sentences": [
+        {
+          "speaker": "blue_agent",
+          "text": "Can you move it up?",
+          "time_range": [
+            161.52,
+            162.76
+          ],
+          "communication_category": "Synchronize low-level plan",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "request_action",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_033"
+        }
+      ]
+    },
+    {
+      "conversation_id": "conv_034",
+      "time_range": [
+        167.86,
+        169.52
+      ],
+      "action_window": [
+        167.86,
+        174.52
+      ],
+      "follow_label": "unclear",
+      "collapsed": false,
+      "sentences": [
+        {
+          "speaker": "red_agent",
+          "text": "We'll move it up.",
+          "time_range": [
+            167.86,
+            169.52
+          ],
+          "communication_category": "Synchronize low-level plan",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "request_action",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_034"
+        }
+      ]
+    },
+    {
+      "conversation_id": "conv_035",
+      "time_range": [
+        169.74,
+        170.46
+      ],
+      "action_window": [
+        169.74,
+        175.46
+      ],
+      "follow_label": "unclear",
+      "collapsed": false,
+      "sentences": [
+        {
+          "speaker": "red_agent",
+          "text": "What do we mean by move it?",
+          "time_range": [
+            169.74,
+            170.46
+          ],
+          "communication_category": "Synchronize low-level plan",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "request_action",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_035"
+        }
+      ]
+    },
+    {
+      "conversation_id": "conv_036",
+      "time_range": [
+        170.48,
+        171.68
+      ],
+      "action_window": [
+        170.48,
+        176.68
+      ],
+      "follow_label": "unclear",
+      "collapsed": false,
+      "sentences": [
+        {
+          "speaker": "blue_agent",
+          "text": "Let's do this.",
+          "time_range": [
+            170.48,
+            171.68
+          ],
+          "communication_category": "Synchronize low-level plan",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "suggest_plan",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_036"
+        }
+      ]
+    },
+    {
+      "conversation_id": "conv_037",
+      "time_range": [
+        174.24,
+        177.4
+      ],
+      "action_window": [
+        174.24,
+        182.4
+      ],
+      "follow_label": "unclear",
+      "collapsed": false,
+      "sentences": [
+        {
+          "speaker": "blue_agent",
+          "text": "Go straight, yeah.",
+          "time_range": [
+            174.24,
+            175.5
+          ],
+          "communication_category": "Synchronize low-level plan",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "request_action",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_037"
+        },
+        {
+          "speaker": "blue_agent",
+          "text": "Now right, we got to get that down.",
+          "time_range": [
+            176.08,
+            177.4
+          ],
+          "communication_category": "Synchronize low-level plan",
+          "conversation_role": "response",
+          "communication_function": "refuse",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_037"
+        }
+      ]
+    },
+    {
+      "conversation_id": "conv_038",
+      "time_range": [
+        177.4,
+        182.28
+      ],
+      "action_window": [
+        177.4,
+        187.28
+      ],
+      "follow_label": "unclear",
+      "collapsed": false,
+      "sentences": [
+        {
+          "speaker": "blue_agent",
+          "text": "Let's get the point in between the two shapes.",
+          "time_range": [
+            177.4,
+            179.58
+          ],
+          "communication_category": "Synchronize low-level plan",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "suggest_plan",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_038"
+        },
+        {
+          "speaker": "blue_agent",
+          "text": "Now we're backwards though.",
+          "time_range": [
+            180.56,
+            182.28
+          ],
+          "communication_category": "Synchronize low-level plan",
+          "conversation_role": "response",
+          "communication_function": "refuse",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_038"
+        }
+      ]
+    },
+    {
+      "conversation_id": "conv_039",
+      "time_range": [
+        189.84,
+        192.82
+      ],
+      "action_window": [
+        189.84,
+        197.82
+      ],
+      "follow_label": "unclear",
+      "collapsed": true,
+      "sentences": [
+        {
+          "speaker": "red_agent",
+          "text": "I think it should be rotated a little bit.",
+          "time_range": [
+            189.84,
+            192.82
+          ],
+          "communication_category": "Synchronize low-level plan",
+          "conversation_role": "response",
+          "communication_function": "share_information",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_039"
+        }
+      ]
+    },
+    {
+      "conversation_id": "conv_040",
+      "time_range": [
+        193.38,
+        195.64
+      ],
+      "action_window": [
+        193.38,
+        200.64
+      ],
+      "follow_label": "unclear",
+      "collapsed": false,
+      "sentences": [
+        {
+          "speaker": "red_agent",
+          "text": "So you go up and I go down.",
+          "time_range": [
+            193.38,
+            195.64
+          ],
+          "communication_category": "Synchronize low-level plan",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "request_action",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_040"
+        }
+      ]
+    },
+    {
+      "conversation_id": "conv_041",
+      "time_range": [
+        195.8,
+        201.08
+      ],
+      "action_window": [
+        195.8,
+        206.08
+      ],
+      "follow_label": "unclear",
+      "collapsed": false,
+      "sentences": [
+        {
+          "speaker": "red_agent",
+          "text": "Yeah, let's rotate it clockwise.",
+          "time_range": [
+            195.8,
+            197.68
+          ],
+          "communication_category": "Synchronize high-level plan",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "suggest_plan",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_041"
+        },
+        {
+          "speaker": "blue_agent",
+          "text": "I'm trying to, but that might have room.",
+          "time_range": [
+            197.84,
+            200.52
+          ],
+          "communication_category": "knowledge share",
+          "conversation_role": "response",
+          "communication_function": "share_information",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_041"
+        },
+        {
+          "speaker": "blue_agent",
+          "text": "Wait, go back.",
+          "time_range": [
+            200.52,
+            201.08
+          ],
+          "communication_category": "Announce error & replan",
+          "conversation_role": "response",
+          "communication_function": "revise_plan",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_041"
+        }
+      ]
+    },
+    {
+      "conversation_id": "conv_042",
+      "time_range": [
+        201.36,
+        205.54
+      ],
+      "action_window": [
+        201.36,
+        210.54
+      ],
+      "follow_label": "unclear",
+      "collapsed": false,
+      "sentences": [
+        {
+          "speaker": "blue_agent",
+          "text": "Let's just do it barely.",
+          "time_range": [
+            201.36,
+            202.56
+          ],
+          "communication_category": "Synchronize high-level plan",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "suggest_plan",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_042"
+        },
+        {
+          "speaker": "red_agent",
+          "text": "You can see.",
+          "time_range": [
+            204.4,
+            205.54
+          ],
+          "communication_category": "confirmation",
+          "conversation_role": "response",
+          "communication_function": "acknowledge",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": true,
+          "conversation_id": "conv_042"
+        }
+      ]
+    },
+    {
+      "conversation_id": "conv_043",
+      "time_range": [
+        205.76,
+        206.52
+      ],
+      "action_window": [
+        205.76,
+        211.52
+      ],
+      "follow_label": "unclear",
+      "collapsed": true,
+      "sentences": [
+        {
+          "speaker": "blue_agent",
+          "text": "Yeah, I know.",
+          "time_range": [
+            205.76,
+            206.3
+          ],
+          "communication_category": "confirmation",
+          "conversation_role": "response",
+          "communication_function": "refuse",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "overlap": true,
+          "alt_text": "Yeah.",
+          "conversation_id": "conv_043"
+        },
+        {
+          "speaker": "red_agent",
+          "text": "Yeah.",
+          "time_range": [
+            205.96,
+            206.52
+          ],
+          "communication_category": "confirmation",
+          "conversation_role": "response",
+          "communication_function": "acknowledge",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": true,
+          "overlap": true,
+          "alt_text": "Yeah, I know. Move back a little, just barely.",
+          "conversation_id": "conv_043"
+        }
+      ]
+    },
+    {
+      "conversation_id": "conv_044",
+      "time_range": [
+        206.44,
+        209.82
+      ],
+      "action_window": [
+        206.44,
+        214.82
+      ],
+      "follow_label": "unclear",
+      "collapsed": false,
+      "sentences": [
+        {
+          "speaker": "blue_agent",
+          "text": "Move back a little, just barely.",
+          "time_range": [
+            206.44,
+            207.66
+          ],
+          "communication_category": "Synchronize low-level plan",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "request_action",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "overlap": true,
+          "alt_text": "Yeah. Backward, just barely.",
+          "conversation_id": "conv_044"
+        },
+        {
+          "speaker": "red_agent",
+          "text": "Barely, waste barely.",
+          "time_range": [
+            208.18,
+            209.16
+          ],
+          "communication_category": "knowledge share",
+          "conversation_role": "response",
+          "communication_function": "share_information",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_044"
+        },
+        {
+          "speaker": "blue_agent",
+          "text": "Right.",
+          "time_range": [
+            209.34,
+            209.82
+          ],
+          "communication_category": "confirmation",
+          "conversation_role": "response",
+          "communication_function": "acknowledge",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": true,
+          "conversation_id": "conv_044"
+        }
+      ]
+    },
+    {
+      "conversation_id": "conv_045",
+      "time_range": [
+        218.18,
+        219.22
+      ],
+      "action_window": [
+        218.18,
+        224.22
+      ],
+      "follow_label": "unclear",
+      "collapsed": false,
+      "sentences": [
+        {
+          "speaker": "red_agent",
+          "text": "Let's move.",
+          "time_range": [
+            218.18,
+            219.22
+          ],
+          "communication_category": "Synchronize high-level plan",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "request_action",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_045"
+        }
+      ]
+    },
+    {
+      "conversation_id": "conv_046",
+      "time_range": [
+        221.34,
+        226.74
+      ],
+      "action_window": [
+        221.34,
+        231.74
+      ],
+      "follow_label": "unclear",
+      "collapsed": false,
+      "sentences": [
+        {
+          "speaker": "blue_agent",
+          "text": "Can you go up?",
+          "time_range": [
+            221.34,
+            222.36
+          ],
+          "communication_category": "Synchronize low-level plan",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "request_action",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_046"
+        },
+        {
+          "speaker": "red_agent",
+          "text": "Yeah, OK.",
+          "time_range": [
+            222.48,
+            223.56
+          ],
+          "communication_category": "confirmation",
+          "conversation_role": "response",
+          "communication_function": "acknowledge",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": true,
+          "conversation_id": "conv_046"
+        },
+        {
+          "speaker": "red_agent",
+          "text": "But we don't have enough room for the.",
+          "time_range": [
+            225.16,
+            226.74
+          ],
+          "communication_category": "knowledge share",
+          "conversation_role": "response",
+          "communication_function": "refuse",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "overlap": true,
+          "alt_text": "But we don't have enough room for that. That might work.",
+          "conversation_id": "conv_046"
+        }
+      ]
+    },
+    {
+      "conversation_id": "conv_047",
+      "time_range": [
+        226.64,
+        227.8
+      ],
+      "action_window": [
+        226.64,
+        232.8
+      ],
+      "follow_label": "unclear",
+      "collapsed": true,
+      "sentences": [
+        {
+          "speaker": "blue_agent",
+          "text": "That might work.",
+          "time_range": [
+            226.64,
+            227.8
+          ],
+          "communication_category": "knowledge share",
+          "conversation_role": "response",
+          "communication_function": "share_information",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "overlap": true,
+          "alt_text": "But we don't have enough room for the. That might work.",
+          "conversation_id": "conv_047"
+        }
+      ]
+    },
+    {
+      "conversation_id": "conv_048",
+      "time_range": [
+        234.0,
+        234.84
+      ],
+      "action_window": [
+        234.0,
+        239.84
+      ],
+      "follow_label": "unclear",
+      "collapsed": false,
+      "sentences": [
+        {
+          "speaker": "blue_agent",
+          "text": "We didn't push it.",
+          "time_range": [
+            234.0,
+            234.84
+          ],
+          "communication_category": "Synchronize low-level plan",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "request_action",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_048"
+        }
+      ]
+    },
+    {
+      "conversation_id": "conv_049",
+      "time_range": [
+        235.7,
+        236.58
+      ],
+      "action_window": [
+        235.7,
+        241.58
+      ],
+      "follow_label": "unclear",
+      "collapsed": false,
+      "sentences": [
+        {
+          "speaker": "red_agent",
+          "text": "Are you pushing?",
+          "time_range": [
+            235.7,
+            236.58
+          ],
+          "communication_category": "Synchronize low-level plan",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "request_action",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "overlap": true,
+          "alt_text": "You want to push it?",
+          "conversation_id": "conv_049"
+        }
+      ]
+    },
+    {
+      "conversation_id": "conv_050",
+      "time_range": [
+        235.78,
+        236.76
+      ],
+      "action_window": [
+        235.78,
+        241.76
+      ],
+      "follow_label": "unclear",
+      "collapsed": false,
+      "sentences": [
+        {
+          "speaker": "blue_agent",
+          "text": "You want to push it?",
+          "time_range": [
+            235.78,
+            236.76
+          ],
+          "communication_category": "Synchronize low-level plan",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "request_action",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "overlap": true,
+          "alt_text": "Are you pushing?",
+          "conversation_id": "conv_050"
+        }
+      ]
+    },
+    {
+      "conversation_id": "conv_051",
+      "time_range": [
+        240.72,
+        241.74
+      ],
+      "action_window": [
+        240.72,
+        246.74
+      ],
+      "follow_label": "unclear",
+      "collapsed": true,
+      "sentences": [
+        {
+          "speaker": "red_agent",
+          "text": "Oh, OK, cool.",
+          "time_range": [
+            240.72,
+            241.74
+          ],
+          "communication_category": "confirmation",
+          "conversation_role": "response",
+          "communication_function": "acknowledge",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": true,
+          "conversation_id": "conv_051"
+        }
+      ]
+    },
+    {
+      "conversation_id": "conv_052",
+      "time_range": [
+        242.52,
+        243.8
+      ],
+      "action_window": [
+        242.52,
+        248.8
+      ],
+      "follow_label": "unclear",
+      "collapsed": false,
+      "sentences": [
+        {
+          "speaker": "red_agent",
+          "text": "Can you open the door for me?",
+          "time_range": [
+            242.52,
+            243.8
+          ],
+          "communication_category": "knowledge share",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "request_action",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_052"
+        }
+      ]
+    },
+    {
+      "conversation_id": "conv_053",
+      "time_range": [
+        249.42,
+        251.12
+      ],
+      "action_window": [
+        249.42,
+        256.12
+      ],
+      "follow_label": "unclear",
+      "collapsed": true,
+      "sentences": [
+        {
+          "speaker": "red_agent",
+          "text": "All right, this should work.",
+          "time_range": [
+            249.42,
+            251.12
+          ],
+          "communication_category": "Synchronize low-level plan",
+          "conversation_role": "response",
+          "communication_function": "share_information",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "recovered": true,
+          "alt_text": "All right, this should work. Let's try the bottom left or the left side.",
+          "conversation_id": "conv_053"
+        }
+      ]
+    },
+    {
+      "conversation_id": "conv_054",
+      "time_range": [
+        251.12,
+        255.08
+      ],
+      "action_window": [
+        251.12,
+        260.08
+      ],
+      "follow_label": "unclear",
+      "collapsed": false,
+      "sentences": [
+        {
+          "speaker": "blue_agent",
+          "text": "Let's try the bottom left or the left side.",
+          "time_range": [
+            251.12,
+            254.12
+          ],
+          "communication_category": "Synchronize high-level plan",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "suggest_plan",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "overlap": true,
+          "alt_text": "It's too hard. Try the bottom left or the left side.",
+          "conversation_id": "conv_054"
+        },
+        {
+          "speaker": "red_agent",
+          "text": "It's too hard.",
+          "time_range": [
+            251.46,
+            252.1
+          ],
+          "communication_category": "knowledge share",
+          "conversation_role": "response",
+          "communication_function": "share_information",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "overlap": true,
+          "alt_text": "Let's try the bottom left or the left side.",
+          "conversation_id": "conv_054"
+        },
+        {
+          "speaker": "red_agent",
+          "text": "Yeah.",
+          "time_range": [
+            254.56,
+            255.08
+          ],
+          "communication_category": "confirmation",
+          "conversation_role": "response",
+          "communication_function": "acknowledge",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": true,
+          "conversation_id": "conv_054"
+        }
+      ]
+    }
+  ],
+  "paragraphs": [
+    {
+      "time_range": [
+        3.04,
+        5.06
+      ],
+      "communication_category": "knowledge share",
+      "follow_label": "unclear",
+      "action_window": [
+        3.04,
+        10.06
+      ],
+      "sentences": [
+        {
+          "speaker": "red_agent",
+          "text": "Okay, you help me open the door.",
+          "time_range": [
+            3.04,
+            5.06
+          ],
+          "communication_category": "knowledge share",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "request_action",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_000"
+        }
+      ]
+    },
+    {
+      "time_range": [
+        9.02,
+        14.32
+      ],
+      "communication_category": "Announce error & replan",
+      "follow_label": "unclear",
+      "action_window": [
+        9.02,
+        19.32
+      ],
+      "sentences": [
+        {
+          "speaker": "blue_agent",
+          "text": "Wait, the target's down.",
+          "time_range": [
+            9.02,
+            10.36
+          ],
+          "communication_category": "Announce error & replan",
+          "conversation_role": "response",
+          "communication_function": "revise_plan",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_001"
+        },
+        {
+          "speaker": "red_agent",
+          "text": "No, I'll use it to keep the door open, yeah.",
+          "time_range": [
+            10.44,
+            14.32
+          ],
+          "communication_category": "knowledge share",
+          "conversation_role": "response",
+          "communication_function": "refuse",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_001"
+        }
+      ]
+    },
+    {
+      "time_range": [
+        14.86,
+        16.38
+      ],
+      "communication_category": "Synchronize high-level plan",
+      "follow_label": "unclear",
+      "action_window": [
+        14.86,
+        21.38
+      ],
+      "sentences": [
+        {
+          "speaker": "red_agent",
+          "text": "Then we can move the objects.",
+          "time_range": [
+            14.86,
+            16.38
+          ],
+          "communication_category": "Synchronize high-level plan",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "request_action",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_002"
+        }
+      ]
+    },
+    {
+      "time_range": [
+        18.68,
+        21.08
+      ],
+      "communication_category": "Synchronize high-level plan",
+      "follow_label": "unclear",
+      "action_window": [
+        18.68,
+        26.08
+      ],
+      "sentences": [
+        {
+          "speaker": "blue_agent",
+          "text": "Nice, let's move this to the blue box.",
+          "time_range": [
+            18.68,
+            21.08
+          ],
+          "communication_category": "Synchronize high-level plan",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "request_action",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_003"
+        }
+      ]
+    },
+    {
+      "time_range": [
+        24.42,
+        25.54
+      ],
+      "communication_category": "Synchronize high-level plan",
+      "follow_label": "unclear",
+      "action_window": [
+        24.42,
+        30.54
+      ],
+      "sentences": [
+        {
+          "speaker": "blue_agent",
+          "text": "Let's move it up top.",
+          "time_range": [
+            24.42,
+            25.54
+          ],
+          "communication_category": "Synchronize high-level plan",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "request_action",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "overlap": true,
+          "alt_text": "Top left?",
+          "conversation_id": "conv_004"
+        }
+      ]
+    },
+    {
+      "time_range": [
+        25.5,
+        26.64
+      ],
+      "communication_category": "Synchronize low-level plan",
+      "follow_label": "unclear",
+      "action_window": [
+        25.5,
+        31.64
+      ],
+      "sentences": [
+        {
+          "speaker": "red_agent",
+          "text": "Top left?",
+          "time_range": [
+            25.5,
+            26.12
+          ],
+          "communication_category": "Synchronize low-level plan",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "ask_information",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "overlap": true,
+          "alt_text": "Let's move it up top. Top left?",
+          "conversation_id": "conv_005"
+        },
+        {
+          "speaker": "blue_agent",
+          "text": "Yep.",
+          "time_range": [
+            26.24,
+            26.64
+          ],
+          "communication_category": "confirmation",
+          "conversation_role": "response",
+          "communication_function": "acknowledge",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": true,
+          "conversation_id": "conv_005"
+        }
+      ]
+    },
+    {
+      "time_range": [
+        29.24,
+        31.54
+      ],
+      "communication_category": "confirmation",
+      "follow_label": "unclear",
+      "action_window": [
+        29.24,
+        36.54
+      ],
+      "sentences": [
+        {
+          "speaker": "red_agent",
+          "text": "Nope, okay.",
+          "time_range": [
+            29.24,
+            31.54
+          ],
+          "communication_category": "confirmation",
+          "conversation_role": "response",
+          "communication_function": "acknowledge",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": true,
+          "conversation_id": "conv_006"
+        }
+      ]
+    },
+    {
+      "time_range": [
+        33.08,
+        34.76
+      ],
+      "communication_category": "knowledge share",
+      "follow_label": "unclear",
+      "action_window": [
+        33.08,
+        39.76
+      ],
+      "sentences": [
+        {
+          "speaker": "red_agent",
+          "text": "Maybe the triangle one?",
+          "time_range": [
+            33.08,
+            34.76
+          ],
+          "communication_category": "knowledge share",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "ask_information",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_007"
+        }
+      ]
+    },
+    {
+      "time_range": [
+        35.46,
+        36.68
+      ],
+      "communication_category": "Synchronize high-level plan",
+      "follow_label": "unclear",
+      "action_window": [
+        35.46,
+        41.68
+      ],
+      "sentences": [
+        {
+          "speaker": "blue_agent",
+          "text": "Let's do star.",
+          "time_range": [
+            35.46,
+            36.68
+          ],
+          "communication_category": "Synchronize high-level plan",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "suggest_plan",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_008"
+        }
+      ]
+    },
+    {
+      "time_range": [
+        41.92,
+        45.52
+      ],
+      "communication_category": "Synchronize high-level plan",
+      "follow_label": "unclear",
+      "action_window": [
+        41.92,
+        50.52
+      ],
+      "sentences": [
+        {
+          "speaker": "red_agent",
+          "text": "Let me go first.",
+          "time_range": [
+            41.92,
+            43.02
+          ],
+          "communication_category": "Synchronize high-level plan",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "promise",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_009"
+        },
+        {
+          "speaker": "red_agent",
+          "text": "The bottom left.",
+          "time_range": [
+            44.16,
+            45.52
+          ],
+          "communication_category": "Synchronize low-level plan",
+          "conversation_role": "response",
+          "communication_function": "share_information",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_009"
+        }
+      ]
+    },
+    {
+      "time_range": [
+        50.96,
+        55.04
+      ],
+      "communication_category": "knowledge share",
+      "follow_label": "unclear",
+      "action_window": [
+        50.96,
+        60.04
+      ],
+      "sentences": [
+        {
+          "speaker": "red_agent",
+          "text": "We need to change the position of the green one later.",
+          "time_range": [
+            50.96,
+            55.04
+          ],
+          "communication_category": "knowledge share",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "revise_plan",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_010"
+        }
+      ]
+    },
+    {
+      "time_range": [
+        54.46,
+        59.26
+      ],
+      "communication_category": "Synchronize high-level plan",
+      "follow_label": "unclear",
+      "action_window": [
+        54.46,
+        64.26
+      ],
+      "sentences": [
+        {
+          "speaker": "blue_agent",
+          "text": "Yeah, let's just bring down the triangle first.",
+          "time_range": [
+            54.46,
+            59.26
+          ],
+          "communication_category": "Synchronize high-level plan",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "suggest_plan",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_011"
+        }
+      ]
+    },
+    {
+      "time_range": [
+        68.1,
+        69.58
+      ],
+      "communication_category": "Synchronize high-level plan",
+      "follow_label": "unclear",
+      "action_window": [
+        68.1,
+        74.58
+      ],
+      "sentences": [
+        {
+          "speaker": "blue_agent",
+          "text": "Let's put it top right for now.",
+          "time_range": [
+            68.1,
+            69.58
+          ],
+          "communication_category": "Synchronize high-level plan",
+          "conversation_role": "response",
+          "communication_function": "refuse",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_012"
+        }
+      ]
+    },
+    {
+      "time_range": [
+        70.36,
+        72.74
+      ],
+      "communication_category": "Synchronize high-level plan",
+      "follow_label": "unclear",
+      "action_window": [
+        70.36,
+        77.74
+      ],
+      "sentences": [
+        {
+          "speaker": "red_agent",
+          "text": "Yeah, we need to change the position of the green one.",
+          "time_range": [
+            70.36,
+            72.74
+          ],
+          "communication_category": "Synchronize high-level plan",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "revise_plan",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_013"
+        }
+      ]
+    },
+    {
+      "time_range": [
+        72.92,
+        79.46
+      ],
+      "communication_category": "Synchronize high-level plan",
+      "follow_label": "unclear",
+      "action_window": [
+        72.92,
+        84.46
+      ],
+      "sentences": [
+        {
+          "speaker": "red_agent",
+          "text": "Let's just move it away at first.",
+          "time_range": [
+            72.92,
+            75.44
+          ],
+          "communication_category": "Synchronize high-level plan",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "request_action",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_014"
+        },
+        {
+          "speaker": "red_agent",
+          "text": "And put the triangle back.",
+          "time_range": [
+            77.48,
+            79.46
+          ],
+          "communication_category": "knowledge share",
+          "conversation_role": "response",
+          "communication_function": "share_information",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_014"
+        }
+      ]
+    },
+    {
+      "time_range": [
+        85.18,
+        89.88
+      ],
+      "communication_category": "Synchronize low-level plan",
+      "follow_label": "unclear",
+      "action_window": [
+        85.18,
+        94.88
+      ],
+      "sentences": [
+        {
+          "speaker": "red_agent",
+          "text": "Maybe move it up a little bit.",
+          "time_range": [
+            85.18,
+            89.16
+          ],
+          "communication_category": "Synchronize low-level plan",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "request_action",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_015"
+        },
+        {
+          "speaker": "blue_agent",
+          "text": "Top left.",
+          "time_range": [
+            89.28,
+            89.88
+          ],
+          "communication_category": "Synchronize low-level plan",
+          "conversation_role": "response",
+          "communication_function": "share_information",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_015"
+        }
+      ]
+    },
+    {
+      "time_range": [
+        90.56,
+        94.46
+      ],
+      "communication_category": "Synchronize low-level plan",
+      "follow_label": "unclear",
+      "action_window": [
+        90.56,
+        99.46
+      ],
+      "sentences": [
+        {
+          "speaker": "red_agent",
+          "text": "Yeah, so we got room to move the green triangle.",
+          "time_range": [
+            90.56,
+            94.46
+          ],
+          "communication_category": "Synchronize low-level plan",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "request_action",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_016"
+        }
+      ]
+    },
+    {
+      "time_range": [
+        94.88,
+        96.1
+      ],
+      "communication_category": "Synchronize low-level plan",
+      "follow_label": "unclear",
+      "action_window": [
+        94.88,
+        101.1
+      ],
+      "sentences": [
+        {
+          "speaker": "red_agent",
+          "text": "Green, what's that, pentagon?",
+          "time_range": [
+            94.88,
+            96.1
+          ],
+          "communication_category": "Synchronize low-level plan",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "request_action",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_017"
+        }
+      ]
+    },
+    {
+      "time_range": [
+        97.08,
+        97.78
+      ],
+      "communication_category": "Synchronize low-level plan",
+      "follow_label": "unclear",
+      "action_window": [
+        97.08,
+        102.78
+      ],
+      "sentences": [
+        {
+          "speaker": "blue_agent",
+          "text": "Pentagon.",
+          "time_range": [
+            97.08,
+            97.78
+          ],
+          "communication_category": "Synchronize low-level plan",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "request_action",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_018"
+        }
+      ]
+    },
+    {
+      "time_range": [
+        97.84,
+        99.58
+      ],
+      "communication_category": "Synchronize low-level plan",
+      "follow_label": "unclear",
+      "action_window": [
+        97.84,
+        104.58
+      ],
+      "sentences": [
+        {
+          "speaker": "red_agent",
+          "text": "Oh, pentagon, okay.",
+          "time_range": [
+            97.84,
+            99.58
+          ],
+          "communication_category": "Synchronize low-level plan",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "request_action",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_019"
+        }
+      ]
+    },
+    {
+      "time_range": [
+        100.68,
+        103.28
+      ],
+      "communication_category": "Synchronize low-level plan",
+      "follow_label": "unclear",
+      "action_window": [
+        100.68,
+        108.28
+      ],
+      "sentences": [
+        {
+          "speaker": "red_agent",
+          "text": "Move the star a little bit.",
+          "time_range": [
+            100.68,
+            103.28
+          ],
+          "communication_category": "Synchronize low-level plan",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "request_action",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "overlap": true,
+          "alt_text": "Move the star a little left.",
+          "conversation_id": "conv_020"
+        }
+      ]
+    },
+    {
+      "time_range": [
+        100.74,
+        102.92
+      ],
+      "communication_category": "Synchronize low-level plan",
+      "follow_label": "unclear",
+      "action_window": [
+        100.74,
+        107.92
+      ],
+      "sentences": [
+        {
+          "speaker": "blue_agent",
+          "text": "Move the star a little left.",
+          "time_range": [
+            100.74,
+            102.92
+          ],
+          "communication_category": "Synchronize low-level plan",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "request_action",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "overlap": true,
+          "alt_text": "Move the star a little bit.",
+          "conversation_id": "conv_021"
+        }
+      ]
+    },
+    {
+      "time_range": [
+        104.62,
+        115.74
+      ],
+      "communication_category": "knowledge share",
+      "follow_label": "unclear",
+      "action_window": [
+        104.62,
+        120.74
+      ],
+      "sentences": [
+        {
+          "speaker": "red_agent",
+          "text": "I think it's more about to turn it, to rotate it.",
+          "time_range": [
+            104.62,
+            111.92
+          ],
+          "communication_category": "knowledge share",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "request_action",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_022"
+        },
+        {
+          "speaker": "red_agent",
+          "text": "A little bit.",
+          "time_range": [
+            112.18,
+            112.56
+          ],
+          "communication_category": "knowledge share",
+          "conversation_role": "response",
+          "communication_function": "share_information",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_022"
+        },
+        {
+          "speaker": "blue_agent",
+          "text": "That has room.",
+          "time_range": [
+            114.22,
+            115.74
+          ],
+          "communication_category": "knowledge share",
+          "conversation_role": "response",
+          "communication_function": "share_information",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "overlap": true,
+          "alt_text": "Okay. That's right.",
+          "conversation_id": "conv_022"
+        },
+        {
+          "speaker": "red_agent",
+          "text": "Okay.",
+          "time_range": [
+            114.52,
+            115.0
+          ],
+          "communication_category": "confirmation",
+          "conversation_role": "response",
+          "communication_function": "acknowledge",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": true,
+          "overlap": true,
+          "alt_text": "That has room.",
+          "conversation_id": "conv_022"
+        }
+      ]
+    },
+    {
+      "time_range": [
+        115.14,
+        116.96
+      ],
+      "communication_category": "confirmation",
+      "follow_label": "unclear",
+      "action_window": [
+        115.14,
+        121.96
+      ],
+      "sentences": [
+        {
+          "speaker": "red_agent",
+          "text": "That's right.",
+          "time_range": [
+            115.14,
+            115.76
+          ],
+          "communication_category": "confirmation",
+          "conversation_role": "response",
+          "communication_function": "share_information",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "overlap": true,
+          "recovered": true,
+          "alt_text": "That has room.",
+          "conversation_id": "conv_023"
+        },
+        {
+          "speaker": "red_agent",
+          "text": "Yeah, okay.",
+          "time_range": [
+            116.0,
+            116.96
+          ],
+          "communication_category": "confirmation",
+          "conversation_role": "response",
+          "communication_function": "acknowledge",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": true,
+          "conversation_id": "conv_023"
+        }
+      ]
+    },
+    {
+      "time_range": [
+        121.12,
+        123.78
+      ],
+      "communication_category": "Synchronize low-level plan",
+      "follow_label": "unclear",
+      "action_window": [
+        121.12,
+        128.78
+      ],
+      "sentences": [
+        {
+          "speaker": "red_agent",
+          "text": "Still, the triangle needs to be moved a little bit.",
+          "time_range": [
+            121.12,
+            123.78
+          ],
+          "communication_category": "Synchronize low-level plan",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "request_action",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_024"
+        }
+      ]
+    },
+    {
+      "time_range": [
+        124.38,
+        125.82
+      ],
+      "communication_category": "Synchronize high-level plan",
+      "follow_label": "unclear",
+      "action_window": [
+        124.38,
+        130.82
+      ],
+      "sentences": [
+        {
+          "speaker": "red_agent",
+          "text": "Yeah, we should move the triangle.",
+          "time_range": [
+            124.38,
+            125.82
+          ],
+          "communication_category": "Synchronize high-level plan",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "request_action",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_025"
+        }
+      ]
+    },
+    {
+      "time_range": [
+        130.14,
+        131.44
+      ],
+      "communication_category": "knowledge share",
+      "follow_label": "unclear",
+      "action_window": [
+        130.14,
+        136.44
+      ],
+      "sentences": [
+        {
+          "speaker": "red_agent",
+          "text": "I think it should be rotated.",
+          "time_range": [
+            130.14,
+            131.44
+          ],
+          "communication_category": "knowledge share",
+          "conversation_role": "response",
+          "communication_function": "share_information",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_026"
+        }
+      ]
+    },
+    {
+      "time_range": [
+        131.44,
+        133.96
+      ],
+      "communication_category": "knowledge share",
+      "follow_label": "unclear",
+      "action_window": [
+        131.44,
+        138.96
+      ],
+      "sentences": [
+        {
+          "speaker": "red_agent",
+          "text": "So you go up and I go right.",
+          "time_range": [
+            131.44,
+            133.96
+          ],
+          "communication_category": "knowledge share",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "request_action",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_027"
+        }
+      ]
+    },
+    {
+      "time_range": [
+        140.36,
+        140.8
+      ],
+      "communication_category": "knowledge share",
+      "follow_label": "unclear",
+      "action_window": [
+        140.36,
+        145.8
+      ],
+      "sentences": [
+        {
+          "speaker": "red_agent",
+          "text": "Sorry.",
+          "time_range": [
+            140.36,
+            140.8
+          ],
+          "communication_category": "knowledge share",
+          "conversation_role": "response",
+          "communication_function": "share_information",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_028"
+        }
+      ]
+    },
+    {
+      "time_range": [
+        142.24,
+        143.12
+      ],
+      "communication_category": "knowledge share",
+      "follow_label": "unclear",
+      "action_window": [
+        142.24,
+        148.12
+      ],
+      "sentences": [
+        {
+          "speaker": "red_agent",
+          "text": "There we go.",
+          "time_range": [
+            142.24,
+            143.12
+          ],
+          "communication_category": "knowledge share",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "request_action",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "recovered": true,
+          "alt_text": "There we go.",
+          "conversation_id": "conv_029"
+        }
+      ]
+    },
+    {
+      "time_range": [
+        148.1,
+        154.26
+      ],
+      "communication_category": "knowledge share",
+      "follow_label": "unclear",
+      "action_window": [
+        148.1,
+        159.26
+      ],
+      "sentences": [
+        {
+          "speaker": "red_agent",
+          "text": "The lower one should be rotated, I think.",
+          "time_range": [
+            148.1,
+            154.26
+          ],
+          "communication_category": "knowledge share",
+          "conversation_role": "response",
+          "communication_function": "share_information",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_030"
+        }
+      ]
+    },
+    {
+      "time_range": [
+        148.44,
+        149.46
+      ],
+      "communication_category": "Synchronize low-level plan",
+      "follow_label": "unclear",
+      "action_window": [
+        148.44,
+        154.46
+      ],
+      "sentences": [
+        {
+          "speaker": "blue_agent",
+          "text": "Oh, here we go.",
+          "time_range": [
+            148.44,
+            149.46
+          ],
+          "communication_category": "Synchronize low-level plan",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "request_action",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "overlap": true,
+          "recovered": true,
+          "alt_text": "The lower one should be rotated, I think.",
+          "conversation_id": "conv_031"
+        }
+      ]
+    },
+    {
+      "time_range": [
+        154.52,
+        156.2
+      ],
+      "communication_category": "Synchronize low-level plan",
+      "follow_label": "unclear",
+      "action_window": [
+        154.52,
+        161.2
+      ],
+      "sentences": [
+        {
+          "speaker": "blue_agent",
+          "text": "Yeah, let's move the star.",
+          "time_range": [
+            154.52,
+            156.2
+          ],
+          "communication_category": "Synchronize low-level plan",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "request_action",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_032"
+        }
+      ]
+    },
+    {
+      "time_range": [
+        161.52,
+        162.76
+      ],
+      "communication_category": "Synchronize low-level plan",
+      "follow_label": "unclear",
+      "action_window": [
+        161.52,
+        167.76
+      ],
+      "sentences": [
+        {
+          "speaker": "blue_agent",
+          "text": "Can you move it up?",
+          "time_range": [
+            161.52,
+            162.76
+          ],
+          "communication_category": "Synchronize low-level plan",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "request_action",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_033"
+        }
+      ]
+    },
+    {
+      "time_range": [
+        167.86,
+        169.52
+      ],
+      "communication_category": "Synchronize low-level plan",
+      "follow_label": "unclear",
+      "action_window": [
+        167.86,
+        174.52
+      ],
+      "sentences": [
+        {
+          "speaker": "red_agent",
+          "text": "We'll move it up.",
+          "time_range": [
+            167.86,
+            169.52
+          ],
+          "communication_category": "Synchronize low-level plan",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "request_action",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_034"
+        }
+      ]
+    },
+    {
+      "time_range": [
+        169.74,
+        170.46
+      ],
+      "communication_category": "Synchronize low-level plan",
+      "follow_label": "unclear",
+      "action_window": [
+        169.74,
+        175.46
+      ],
+      "sentences": [
+        {
+          "speaker": "red_agent",
+          "text": "What do we mean by move it?",
+          "time_range": [
+            169.74,
+            170.46
+          ],
+          "communication_category": "Synchronize low-level plan",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "request_action",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_035"
+        }
+      ]
+    },
+    {
+      "time_range": [
+        170.48,
+        171.68
+      ],
+      "communication_category": "Synchronize low-level plan",
+      "follow_label": "unclear",
+      "action_window": [
+        170.48,
+        176.68
+      ],
+      "sentences": [
+        {
+          "speaker": "blue_agent",
+          "text": "Let's do this.",
+          "time_range": [
+            170.48,
+            171.68
+          ],
+          "communication_category": "Synchronize low-level plan",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "suggest_plan",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_036"
+        }
+      ]
+    },
+    {
+      "time_range": [
+        174.24,
+        177.4
+      ],
+      "communication_category": "Synchronize low-level plan",
+      "follow_label": "unclear",
+      "action_window": [
+        174.24,
+        182.4
+      ],
+      "sentences": [
+        {
+          "speaker": "blue_agent",
+          "text": "Go straight, yeah.",
+          "time_range": [
+            174.24,
+            175.5
+          ],
+          "communication_category": "Synchronize low-level plan",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "request_action",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_037"
+        },
+        {
+          "speaker": "blue_agent",
+          "text": "Now right, we got to get that down.",
+          "time_range": [
+            176.08,
+            177.4
+          ],
+          "communication_category": "Synchronize low-level plan",
+          "conversation_role": "response",
+          "communication_function": "refuse",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_037"
+        }
+      ]
+    },
+    {
+      "time_range": [
+        177.4,
+        182.28
+      ],
+      "communication_category": "Synchronize low-level plan",
+      "follow_label": "unclear",
+      "action_window": [
+        177.4,
+        187.28
+      ],
+      "sentences": [
+        {
+          "speaker": "blue_agent",
+          "text": "Let's get the point in between the two shapes.",
+          "time_range": [
+            177.4,
+            179.58
+          ],
+          "communication_category": "Synchronize low-level plan",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "suggest_plan",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_038"
+        },
+        {
+          "speaker": "blue_agent",
+          "text": "Now we're backwards though.",
+          "time_range": [
+            180.56,
+            182.28
+          ],
+          "communication_category": "Synchronize low-level plan",
+          "conversation_role": "response",
+          "communication_function": "refuse",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_038"
+        }
+      ]
+    },
+    {
+      "time_range": [
+        189.84,
+        192.82
+      ],
+      "communication_category": "Synchronize low-level plan",
+      "follow_label": "unclear",
+      "action_window": [
+        189.84,
+        197.82
+      ],
+      "sentences": [
+        {
+          "speaker": "red_agent",
+          "text": "I think it should be rotated a little bit.",
+          "time_range": [
+            189.84,
+            192.82
+          ],
+          "communication_category": "Synchronize low-level plan",
+          "conversation_role": "response",
+          "communication_function": "share_information",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_039"
+        }
+      ]
+    },
+    {
+      "time_range": [
+        193.38,
+        195.64
+      ],
+      "communication_category": "Synchronize low-level plan",
+      "follow_label": "unclear",
+      "action_window": [
+        193.38,
+        200.64
+      ],
+      "sentences": [
+        {
+          "speaker": "red_agent",
+          "text": "So you go up and I go down.",
+          "time_range": [
+            193.38,
+            195.64
+          ],
+          "communication_category": "Synchronize low-level plan",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "request_action",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_040"
+        }
+      ]
+    },
+    {
+      "time_range": [
+        195.8,
+        201.08
+      ],
+      "communication_category": "Synchronize high-level plan",
+      "follow_label": "unclear",
+      "action_window": [
+        195.8,
+        206.08
+      ],
+      "sentences": [
+        {
+          "speaker": "red_agent",
+          "text": "Yeah, let's rotate it clockwise.",
+          "time_range": [
+            195.8,
+            197.68
+          ],
+          "communication_category": "Synchronize high-level plan",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "suggest_plan",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_041"
+        },
+        {
+          "speaker": "blue_agent",
+          "text": "I'm trying to, but that might have room.",
+          "time_range": [
+            197.84,
+            200.52
+          ],
+          "communication_category": "knowledge share",
+          "conversation_role": "response",
+          "communication_function": "share_information",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_041"
+        },
+        {
+          "speaker": "blue_agent",
+          "text": "Wait, go back.",
+          "time_range": [
+            200.52,
+            201.08
+          ],
+          "communication_category": "Announce error & replan",
+          "conversation_role": "response",
+          "communication_function": "revise_plan",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_041"
+        }
+      ]
+    },
+    {
+      "time_range": [
+        201.36,
+        205.54
+      ],
+      "communication_category": "Synchronize high-level plan",
+      "follow_label": "unclear",
+      "action_window": [
+        201.36,
+        210.54
+      ],
+      "sentences": [
+        {
+          "speaker": "blue_agent",
+          "text": "Let's just do it barely.",
+          "time_range": [
+            201.36,
+            202.56
+          ],
+          "communication_category": "Synchronize high-level plan",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "suggest_plan",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_042"
+        },
+        {
+          "speaker": "red_agent",
+          "text": "You can see.",
+          "time_range": [
+            204.4,
+            205.54
+          ],
+          "communication_category": "confirmation",
+          "conversation_role": "response",
+          "communication_function": "acknowledge",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": true,
+          "conversation_id": "conv_042"
+        }
+      ]
+    },
+    {
+      "time_range": [
+        205.76,
+        206.52
+      ],
+      "communication_category": "confirmation",
+      "follow_label": "unclear",
+      "action_window": [
+        205.76,
+        211.52
+      ],
+      "sentences": [
+        {
+          "speaker": "blue_agent",
+          "text": "Yeah, I know.",
+          "time_range": [
+            205.76,
+            206.3
+          ],
+          "communication_category": "confirmation",
+          "conversation_role": "response",
+          "communication_function": "refuse",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "overlap": true,
+          "alt_text": "Yeah.",
+          "conversation_id": "conv_043"
+        },
+        {
+          "speaker": "red_agent",
+          "text": "Yeah.",
+          "time_range": [
+            205.96,
+            206.52
+          ],
+          "communication_category": "confirmation",
+          "conversation_role": "response",
+          "communication_function": "acknowledge",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": true,
+          "overlap": true,
+          "alt_text": "Yeah, I know. Move back a little, just barely.",
+          "conversation_id": "conv_043"
+        }
+      ]
+    },
+    {
+      "time_range": [
+        206.44,
+        209.82
+      ],
+      "communication_category": "Synchronize low-level plan",
+      "follow_label": "unclear",
+      "action_window": [
+        206.44,
+        214.82
+      ],
+      "sentences": [
+        {
+          "speaker": "blue_agent",
+          "text": "Move back a little, just barely.",
+          "time_range": [
+            206.44,
+            207.66
+          ],
+          "communication_category": "Synchronize low-level plan",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "request_action",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "overlap": true,
+          "alt_text": "Yeah. Backward, just barely.",
+          "conversation_id": "conv_044"
+        },
+        {
+          "speaker": "red_agent",
+          "text": "Barely, waste barely.",
+          "time_range": [
+            208.18,
+            209.16
+          ],
+          "communication_category": "knowledge share",
+          "conversation_role": "response",
+          "communication_function": "share_information",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_044"
+        },
+        {
+          "speaker": "blue_agent",
+          "text": "Right.",
+          "time_range": [
+            209.34,
+            209.82
+          ],
+          "communication_category": "confirmation",
+          "conversation_role": "response",
+          "communication_function": "acknowledge",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": true,
+          "conversation_id": "conv_044"
+        }
+      ]
+    },
+    {
+      "time_range": [
+        218.18,
+        219.22
+      ],
+      "communication_category": "Synchronize high-level plan",
+      "follow_label": "unclear",
+      "action_window": [
+        218.18,
+        224.22
+      ],
+      "sentences": [
+        {
+          "speaker": "red_agent",
+          "text": "Let's move.",
+          "time_range": [
+            218.18,
+            219.22
+          ],
+          "communication_category": "Synchronize high-level plan",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "request_action",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_045"
+        }
+      ]
+    },
+    {
+      "time_range": [
+        221.34,
+        226.74
+      ],
+      "communication_category": "Synchronize low-level plan",
+      "follow_label": "unclear",
+      "action_window": [
+        221.34,
+        231.74
+      ],
+      "sentences": [
+        {
+          "speaker": "blue_agent",
+          "text": "Can you go up?",
+          "time_range": [
+            221.34,
+            222.36
+          ],
+          "communication_category": "Synchronize low-level plan",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "request_action",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_046"
+        },
+        {
+          "speaker": "red_agent",
+          "text": "Yeah, OK.",
+          "time_range": [
+            222.48,
+            223.56
+          ],
+          "communication_category": "confirmation",
+          "conversation_role": "response",
+          "communication_function": "acknowledge",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": true,
+          "conversation_id": "conv_046"
+        },
+        {
+          "speaker": "red_agent",
+          "text": "But we don't have enough room for the.",
+          "time_range": [
+            225.16,
+            226.74
+          ],
+          "communication_category": "knowledge share",
+          "conversation_role": "response",
+          "communication_function": "refuse",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "overlap": true,
+          "alt_text": "But we don't have enough room for that. That might work.",
+          "conversation_id": "conv_046"
+        }
+      ]
+    },
+    {
+      "time_range": [
+        226.64,
+        227.8
+      ],
+      "communication_category": "knowledge share",
+      "follow_label": "unclear",
+      "action_window": [
+        226.64,
+        232.8
+      ],
+      "sentences": [
+        {
+          "speaker": "blue_agent",
+          "text": "That might work.",
+          "time_range": [
+            226.64,
+            227.8
+          ],
+          "communication_category": "knowledge share",
+          "conversation_role": "response",
+          "communication_function": "share_information",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "overlap": true,
+          "alt_text": "But we don't have enough room for the. That might work.",
+          "conversation_id": "conv_047"
+        }
+      ]
+    },
+    {
+      "time_range": [
+        234.0,
+        234.84
+      ],
+      "communication_category": "Synchronize low-level plan",
+      "follow_label": "unclear",
+      "action_window": [
+        234.0,
+        239.84
+      ],
+      "sentences": [
+        {
+          "speaker": "blue_agent",
+          "text": "We didn't push it.",
+          "time_range": [
+            234.0,
+            234.84
+          ],
+          "communication_category": "Synchronize low-level plan",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "request_action",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_048"
+        }
+      ]
+    },
+    {
+      "time_range": [
+        235.7,
+        236.58
+      ],
+      "communication_category": "Synchronize low-level plan",
+      "follow_label": "unclear",
+      "action_window": [
+        235.7,
+        241.58
+      ],
+      "sentences": [
+        {
+          "speaker": "red_agent",
+          "text": "Are you pushing?",
+          "time_range": [
+            235.7,
+            236.58
+          ],
+          "communication_category": "Synchronize low-level plan",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "request_action",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "overlap": true,
+          "alt_text": "You want to push it?",
+          "conversation_id": "conv_049"
+        }
+      ]
+    },
+    {
+      "time_range": [
+        235.78,
+        236.76
+      ],
+      "communication_category": "Synchronize low-level plan",
+      "follow_label": "unclear",
+      "action_window": [
+        235.78,
+        241.76
+      ],
+      "sentences": [
+        {
+          "speaker": "blue_agent",
+          "text": "You want to push it?",
+          "time_range": [
+            235.78,
+            236.76
+          ],
+          "communication_category": "Synchronize low-level plan",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "request_action",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "overlap": true,
+          "alt_text": "Are you pushing?",
+          "conversation_id": "conv_050"
+        }
+      ]
+    },
+    {
+      "time_range": [
+        240.72,
+        241.74
+      ],
+      "communication_category": "confirmation",
+      "follow_label": "unclear",
+      "action_window": [
+        240.72,
+        246.74
+      ],
+      "sentences": [
+        {
+          "speaker": "red_agent",
+          "text": "Oh, OK, cool.",
+          "time_range": [
+            240.72,
+            241.74
+          ],
+          "communication_category": "confirmation",
+          "conversation_role": "response",
+          "communication_function": "acknowledge",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": true,
+          "conversation_id": "conv_051"
+        }
+      ]
+    },
+    {
+      "time_range": [
+        242.52,
+        243.8
+      ],
+      "communication_category": "knowledge share",
+      "follow_label": "unclear",
+      "action_window": [
+        242.52,
+        248.8
+      ],
+      "sentences": [
+        {
+          "speaker": "red_agent",
+          "text": "Can you open the door for me?",
+          "time_range": [
+            242.52,
+            243.8
+          ],
+          "communication_category": "knowledge share",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "request_action",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_052"
+        }
+      ]
+    },
+    {
+      "time_range": [
+        249.42,
+        251.12
+      ],
+      "communication_category": "Synchronize low-level plan",
+      "follow_label": "unclear",
+      "action_window": [
+        249.42,
+        256.12
+      ],
+      "sentences": [
+        {
+          "speaker": "red_agent",
+          "text": "All right, this should work.",
+          "time_range": [
+            249.42,
+            251.12
+          ],
+          "communication_category": "Synchronize low-level plan",
+          "conversation_role": "response",
+          "communication_function": "share_information",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "recovered": true,
+          "alt_text": "All right, this should work. Let's try the bottom left or the left side.",
+          "conversation_id": "conv_053"
+        }
+      ]
+    },
+    {
+      "time_range": [
+        251.12,
+        255.08
+      ],
+      "communication_category": "Synchronize high-level plan",
+      "follow_label": "unclear",
+      "action_window": [
+        251.12,
+        260.08
+      ],
+      "sentences": [
+        {
+          "speaker": "blue_agent",
+          "text": "Let's try the bottom left or the left side.",
+          "time_range": [
+            251.12,
+            254.12
+          ],
+          "communication_category": "Synchronize high-level plan",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "suggest_plan",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "overlap": true,
+          "alt_text": "It's too hard. Try the bottom left or the left side.",
+          "conversation_id": "conv_054"
+        },
+        {
+          "speaker": "red_agent",
+          "text": "It's too hard.",
+          "time_range": [
+            251.46,
+            252.1
+          ],
+          "communication_category": "knowledge share",
+          "conversation_role": "response",
+          "communication_function": "share_information",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "overlap": true,
+          "alt_text": "Let's try the bottom left or the left side.",
+          "conversation_id": "conv_054"
+        },
+        {
+          "speaker": "red_agent",
+          "text": "Yeah.",
+          "time_range": [
+            254.56,
+            255.08
+          ],
+          "communication_category": "confirmation",
+          "conversation_role": "response",
+          "communication_function": "acknowledge",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": true,
+          "conversation_id": "conv_054"
+        }
+      ]
+    }
+  ]
+}

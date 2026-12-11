@@ -1,0 +1,1452 @@
+{
+  "metadata": {
+    "schema_version": 3,
+    "source": "target_area_rearrange_difficulty_2_seed_12_20260726151720",
+    "trajectory_path": "target_area_rearrange_difficulty_2_seed_12_20260726151720.json",
+    "audio_path": "target_area_rearrange_difficulty_2_seed_12_20260726151720.wav",
+    "duration_s": 63.88,
+    "total_steps": 640,
+    "speakers": {
+      "Speaker 1": "blue_agent",
+      "Speaker 2": "red_agent"
+    },
+    "asr_model": "whisper-large-v3",
+    "response_merge_window_s": 3.0,
+    "default_action_window_tail_s": 5.0,
+    "action_episodes_source": "manual"
+  },
+  "conversations": [
+    {
+      "conversation_id": "conv_000",
+      "time_range": [
+        0.0,
+        5.4
+      ],
+      "action_window": [
+        0.0,
+        10.4
+      ],
+      "follow_label": "unclear",
+      "collapsed": true,
+      "sentences": [
+        {
+          "speaker": "red_agent",
+          "text": "I'm blue.",
+          "time_range": [
+            0.0,
+            0.78
+          ],
+          "communication_category": "confirmation",
+          "conversation_role": "response",
+          "communication_function": "acknowledge",
+          "conversation_confidence": 0,
+          "success": "unknown",
+          "is_filler_like": true,
+          "conversation_id": "conv_000",
+          "speech_id": "conv_000_speech_000",
+          "sentence_index": 0
+        },
+        {
+          "speaker": "red_agent",
+          "text": "Maybe the big one first?",
+          "time_range": [
+            1.78,
+            3.26
+          ],
+          "communication_category": "confirmation",
+          "conversation_role": "response",
+          "communication_function": "clarify",
+          "conversation_confidence": 0,
+          "success": "unknown",
+          "is_filler_like": true,
+          "conversation_id": "conv_000",
+          "speech_id": "conv_000_speech_001",
+          "sentence_index": 1
+        },
+        {
+          "speaker": "red_agent",
+          "text": "So you can do the small one.",
+          "time_range": [
+            3.98,
+            5.4
+          ],
+          "communication_category": "confirmation",
+          "conversation_role": "response",
+          "communication_function": "acknowledge",
+          "conversation_confidence": 0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_000",
+          "speech_id": "conv_000_speech_002",
+          "sentence_index": 2
+        }
+      ]
+    },
+    {
+      "conversation_id": "conv_001",
+      "time_range": [
+        5.42,
+        5.88
+      ],
+      "action_window": [
+        5.42,
+        10.88
+      ],
+      "follow_label": "unclear",
+      "collapsed": false,
+      "sentences": [
+        {
+          "speaker": "red_agent",
+          "text": "Yeah, the star.",
+          "time_range": [
+            5.42,
+            5.88
+          ],
+          "communication_category": "confirmation",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "acknowledge",
+          "conversation_confidence": 0,
+          "success": "unknown",
+          "is_filler_like": true,
+          "conversation_id": "conv_001",
+          "speech_id": "conv_001_speech_000",
+          "sentence_index": 0
+        }
+      ]
+    },
+    {
+      "conversation_id": "conv_002",
+      "time_range": [
+        10.82,
+        13.06
+      ],
+      "action_window": [
+        10.82,
+        18.06
+      ],
+      "follow_label": "unclear",
+      "collapsed": true,
+      "sentences": [
+        {
+          "speaker": "red_agent",
+          "text": "Maybe the left?",
+          "time_range": [
+            10.82,
+            12.16
+          ],
+          "communication_category": "confirmation",
+          "conversation_role": "response",
+          "communication_function": "clarify",
+          "conversation_confidence": 0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_002",
+          "speech_id": "conv_002_speech_000",
+          "sentence_index": 0
+        },
+        {
+          "speaker": "blue_agent",
+          "text": "Left, okay.",
+          "time_range": [
+            12.44,
+            13.06
+          ],
+          "communication_category": "confirmation",
+          "conversation_role": "response",
+          "communication_function": "clarify",
+          "conversation_confidence": 0,
+          "success": "unknown",
+          "is_filler_like": true,
+          "conversation_id": "conv_002",
+          "speech_id": "conv_002_speech_001",
+          "sentence_index": 1
+        }
+      ]
+    },
+    {
+      "conversation_id": "conv_003",
+      "time_range": [
+        15.66,
+        18.44
+      ],
+      "action_window": [
+        15.66,
+        23.44
+      ],
+      "follow_label": "unclear",
+      "collapsed": false,
+      "sentences": [
+        {
+          "speaker": "red_agent",
+          "text": "Do the small first, I will get the remaining small one.",
+          "time_range": [
+            15.66,
+            18.44
+          ],
+          "communication_category": "confirmation",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "acknowledge",
+          "conversation_confidence": 0,
+          "success": "unknown",
+          "is_filler_like": true,
+          "conversation_id": "conv_003",
+          "speech_id": "conv_003_speech_000",
+          "sentence_index": 0
+        }
+      ]
+    },
+    {
+      "conversation_id": "conv_004",
+      "time_range": [
+        18.66,
+        23.06
+      ],
+      "action_window": [
+        18.66,
+        28.06
+      ],
+      "follow_label": "unclear",
+      "collapsed": false,
+      "sentences": [
+        {
+          "speaker": "blue_agent",
+          "text": "Okay.",
+          "time_range": [
+            18.66,
+            18.8
+          ],
+          "communication_category": "confirmation",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "acknowledge",
+          "conversation_confidence": 0,
+          "success": "unknown",
+          "is_filler_like": true,
+          "conversation_id": "conv_004",
+          "speech_id": "conv_004_speech_000",
+          "sentence_index": 0
+        },
+        {
+          "speaker": "blue_agent",
+          "text": "We need to put the small one in the corner.",
+          "time_range": [
+            20.76,
+            23.06
+          ],
+          "communication_category": "confirmation",
+          "conversation_role": "response",
+          "communication_function": "refuse",
+          "conversation_confidence": 0,
+          "success": "unknown",
+          "is_filler_like": true,
+          "conversation_id": "conv_004",
+          "speech_id": "conv_004_speech_001",
+          "sentence_index": 1
+        }
+      ]
+    },
+    {
+      "conversation_id": "conv_005",
+      "time_range": [
+        23.36,
+        23.56
+      ],
+      "action_window": [
+        23.36,
+        31.88
+      ],
+      "follow_label": "unclear",
+      "collapsed": false,
+      "sentences": [
+        {
+          "speaker": "blue_agent",
+          "text": "Yeah.",
+          "time_range": [
+            23.36,
+            23.56
+          ],
+          "communication_category": "confirmation",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "acknowledge",
+          "conversation_confidence": 0,
+          "success": "unknown",
+          "is_filler_like": true,
+          "conversation_id": "conv_005",
+          "speech_id": "conv_005_speech_000",
+          "sentence_index": 0
+        }
+      ]
+    },
+    {
+      "conversation_id": "conv_006",
+      "time_range": [
+        24.28,
+        27.54
+      ],
+      "action_window": [
+        23.36,
+        31.88
+      ],
+      "follow_label": "unclear",
+      "collapsed": false,
+      "sentences": [
+        {
+          "speaker": "red_agent",
+          "text": "Could you pick it up? I will hand this one to you.",
+          "time_range": [
+            24.28,
+            26.88
+          ],
+          "communication_category": "confirmation",
+          "conversation_role": "response",
+          "communication_function": "clarify",
+          "conversation_confidence": 0,
+          "success": "unknown",
+          "is_filler_like": true,
+          "conversation_id": "conv_006",
+          "speech_id": "conv_005_speech_001",
+          "sentence_index": 0
+        },
+        {
+          "speaker": "blue_agent",
+          "text": "Okay.",
+          "time_range": [
+            27.14,
+            27.54
+          ],
+          "communication_category": "confirmation",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "acknowledge",
+          "conversation_confidence": 0,
+          "success": "unknown",
+          "is_filler_like": true,
+          "conversation_id": "conv_006",
+          "speech_id": "conv_006_speech_000",
+          "sentence_index": 1
+        }
+      ]
+    },
+    {
+      "conversation_id": "conv_007",
+      "time_range": [
+        37.3,
+        38.5
+      ],
+      "action_window": [
+        37.3,
+        43.5
+      ],
+      "follow_label": "unclear",
+      "collapsed": true,
+      "sentences": [
+        {
+          "speaker": "red_agent",
+          "text": "That's the last one on top.",
+          "time_range": [
+            37.3,
+            38.5
+          ],
+          "communication_category": "confirmation",
+          "conversation_role": "response",
+          "communication_function": "refuse",
+          "conversation_confidence": 0,
+          "success": "unknown",
+          "is_filler_like": true,
+          "conversation_id": "conv_007",
+          "speech_id": "conv_007_speech_000",
+          "sentence_index": 0
+        }
+      ]
+    },
+    {
+      "conversation_id": "conv_008",
+      "time_range": [
+        38.62,
+        38.9
+      ],
+      "action_window": [
+        38.62,
+        43.9
+      ],
+      "follow_label": "unclear",
+      "collapsed": false,
+      "sentences": [
+        {
+          "speaker": "blue_agent",
+          "text": "Yeah.",
+          "time_range": [
+            38.62,
+            38.9
+          ],
+          "communication_category": "confirmation",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "acknowledge",
+          "conversation_confidence": 0,
+          "success": "unknown",
+          "is_filler_like": true,
+          "conversation_id": "conv_008",
+          "speech_id": "conv_008_speech_000",
+          "sentence_index": 0
+        }
+      ]
+    },
+    {
+      "conversation_id": "conv_009",
+      "time_range": [
+        45.92,
+        46.7
+      ],
+      "action_window": [
+        45.92,
+        51.7
+      ],
+      "follow_label": "unclear",
+      "collapsed": true,
+      "sentences": [
+        {
+          "speaker": "blue_agent",
+          "text": "I go top?",
+          "time_range": [
+            45.92,
+            46.7
+          ],
+          "communication_category": "confirmation",
+          "conversation_role": "response",
+          "communication_function": "acknowledge",
+          "conversation_confidence": 0,
+          "success": "unknown",
+          "is_filler_like": true,
+          "conversation_id": "conv_009",
+          "speech_id": "conv_009_speech_000",
+          "sentence_index": 0
+        }
+      ]
+    },
+    {
+      "conversation_id": "conv_010",
+      "time_range": [
+        46.94,
+        47.34
+      ],
+      "action_window": [
+        46.94,
+        52.34
+      ],
+      "follow_label": "unclear",
+      "collapsed": false,
+      "sentences": [
+        {
+          "speaker": "blue_agent",
+          "text": "Yeah.",
+          "time_range": [
+            46.94,
+            47.34
+          ],
+          "communication_category": "confirmation",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "acknowledge",
+          "conversation_confidence": 0,
+          "success": "unknown",
+          "is_filler_like": true,
+          "conversation_id": "conv_010",
+          "speech_id": "conv_010_speech_000",
+          "sentence_index": 0
+        }
+      ]
+    },
+    {
+      "conversation_id": "conv_011",
+      "time_range": [
+        53.46,
+        59.08
+      ],
+      "action_window": [
+        53.46,
+        64.08
+      ],
+      "follow_label": "unclear",
+      "collapsed": true,
+      "sentences": [
+        {
+          "speaker": "blue_agent",
+          "text": "Put it on the right.",
+          "time_range": [
+            53.46,
+            59.08
+          ],
+          "communication_category": "confirmation",
+          "conversation_role": "response",
+          "communication_function": "acknowledge",
+          "conversation_confidence": 0,
+          "success": "unknown",
+          "is_filler_like": true,
+          "conversation_id": "conv_011",
+          "speech_id": "conv_011_speech_000",
+          "sentence_index": 0
+        }
+      ]
+    },
+    {
+      "conversation_id": "conv_012",
+      "time_range": [
+        59.32,
+        60.5
+      ],
+      "action_window": [
+        59.32,
+        65.5
+      ],
+      "follow_label": "unclear",
+      "collapsed": false,
+      "sentences": [
+        {
+          "speaker": "blue_agent",
+          "text": "Yeah. Okay.",
+          "time_range": [
+            59.32,
+            60.5
+          ],
+          "communication_category": "confirmation",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "acknowledge",
+          "conversation_confidence": 0,
+          "success": "unknown",
+          "is_filler_like": true,
+          "conversation_id": "conv_012",
+          "speech_id": "conv_012_speech_000",
+          "sentence_index": 0
+        }
+      ]
+    }
+  ],
+  "paragraphs": [
+    {
+      "time_range": [
+        0.0,
+        5.4
+      ],
+      "communication_category": "confirmation",
+      "follow_label": "unclear",
+      "action_window": [
+        0.0,
+        10.4
+      ],
+      "sentences": [
+        {
+          "speaker": "red_agent",
+          "text": "I'm blue.",
+          "time_range": [
+            0.0,
+            0.78
+          ],
+          "communication_category": "confirmation",
+          "conversation_role": "response",
+          "communication_function": "acknowledge",
+          "conversation_confidence": 0,
+          "success": "unknown",
+          "is_filler_like": true,
+          "conversation_id": "conv_000",
+          "speech_id": "conv_000_speech_000",
+          "sentence_index": 0
+        },
+        {
+          "speaker": "red_agent",
+          "text": "Maybe the big one first?",
+          "time_range": [
+            1.78,
+            3.26
+          ],
+          "communication_category": "confirmation",
+          "conversation_role": "response",
+          "communication_function": "clarify",
+          "conversation_confidence": 0,
+          "success": "unknown",
+          "is_filler_like": true,
+          "conversation_id": "conv_000",
+          "speech_id": "conv_000_speech_001",
+          "sentence_index": 1
+        },
+        {
+          "speaker": "red_agent",
+          "text": "So you can do the small one.",
+          "time_range": [
+            3.98,
+            5.4
+          ],
+          "communication_category": "confirmation",
+          "conversation_role": "response",
+          "communication_function": "acknowledge",
+          "conversation_confidence": 0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_000",
+          "speech_id": "conv_000_speech_002",
+          "sentence_index": 2
+        }
+      ]
+    },
+    {
+      "time_range": [
+        5.42,
+        5.88
+      ],
+      "communication_category": "confirmation",
+      "follow_label": "unclear",
+      "action_window": [
+        5.42,
+        10.88
+      ],
+      "sentences": [
+        {
+          "speaker": "red_agent",
+          "text": "Yeah, the star.",
+          "time_range": [
+            5.42,
+            5.88
+          ],
+          "communication_category": "confirmation",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "acknowledge",
+          "conversation_confidence": 0,
+          "success": "unknown",
+          "is_filler_like": true,
+          "conversation_id": "conv_001",
+          "speech_id": "conv_001_speech_000",
+          "sentence_index": 0
+        }
+      ]
+    },
+    {
+      "time_range": [
+        10.82,
+        13.06
+      ],
+      "communication_category": "confirmation",
+      "follow_label": "unclear",
+      "action_window": [
+        10.82,
+        18.06
+      ],
+      "sentences": [
+        {
+          "speaker": "red_agent",
+          "text": "Maybe the left?",
+          "time_range": [
+            10.82,
+            12.16
+          ],
+          "communication_category": "confirmation",
+          "conversation_role": "response",
+          "communication_function": "clarify",
+          "conversation_confidence": 0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_002",
+          "speech_id": "conv_002_speech_000",
+          "sentence_index": 0
+        },
+        {
+          "speaker": "blue_agent",
+          "text": "Left, okay.",
+          "time_range": [
+            12.44,
+            13.06
+          ],
+          "communication_category": "confirmation",
+          "conversation_role": "response",
+          "communication_function": "clarify",
+          "conversation_confidence": 0,
+          "success": "unknown",
+          "is_filler_like": true,
+          "conversation_id": "conv_002",
+          "speech_id": "conv_002_speech_001",
+          "sentence_index": 1
+        }
+      ]
+    },
+    {
+      "time_range": [
+        15.66,
+        18.44
+      ],
+      "communication_category": "confirmation",
+      "follow_label": "unclear",
+      "action_window": [
+        15.66,
+        23.44
+      ],
+      "sentences": [
+        {
+          "speaker": "red_agent",
+          "text": "Do the small first, I will get the remaining small one.",
+          "time_range": [
+            15.66,
+            18.44
+          ],
+          "communication_category": "confirmation",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "acknowledge",
+          "conversation_confidence": 0,
+          "success": "unknown",
+          "is_filler_like": true,
+          "conversation_id": "conv_003",
+          "speech_id": "conv_003_speech_000",
+          "sentence_index": 0
+        }
+      ]
+    },
+    {
+      "time_range": [
+        18.66,
+        23.06
+      ],
+      "communication_category": "confirmation",
+      "follow_label": "unclear",
+      "action_window": [
+        18.66,
+        28.06
+      ],
+      "sentences": [
+        {
+          "speaker": "blue_agent",
+          "text": "Okay.",
+          "time_range": [
+            18.66,
+            18.8
+          ],
+          "communication_category": "confirmation",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "acknowledge",
+          "conversation_confidence": 0,
+          "success": "unknown",
+          "is_filler_like": true,
+          "conversation_id": "conv_004",
+          "speech_id": "conv_004_speech_000",
+          "sentence_index": 0
+        },
+        {
+          "speaker": "blue_agent",
+          "text": "We need to put the small one in the corner.",
+          "time_range": [
+            20.76,
+            23.06
+          ],
+          "communication_category": "confirmation",
+          "conversation_role": "response",
+          "communication_function": "refuse",
+          "conversation_confidence": 0,
+          "success": "unknown",
+          "is_filler_like": true,
+          "conversation_id": "conv_004",
+          "speech_id": "conv_004_speech_001",
+          "sentence_index": 1
+        }
+      ]
+    },
+    {
+      "time_range": [
+        23.36,
+        23.56
+      ],
+      "communication_category": "confirmation",
+      "follow_label": "unclear",
+      "action_window": [
+        23.36,
+        31.88
+      ],
+      "sentences": [
+        {
+          "speaker": "blue_agent",
+          "text": "Yeah.",
+          "time_range": [
+            23.36,
+            23.56
+          ],
+          "communication_category": "confirmation",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "acknowledge",
+          "conversation_confidence": 0,
+          "success": "unknown",
+          "is_filler_like": true,
+          "conversation_id": "conv_005",
+          "speech_id": "conv_005_speech_000",
+          "sentence_index": 0
+        }
+      ]
+    },
+    {
+      "time_range": [
+        24.28,
+        27.54
+      ],
+      "communication_category": "confirmation",
+      "follow_label": "unclear",
+      "action_window": [
+        23.36,
+        31.88
+      ],
+      "sentences": [
+        {
+          "speaker": "red_agent",
+          "text": "Could you pick it up? I will hand this one to you.",
+          "time_range": [
+            24.28,
+            26.88
+          ],
+          "communication_category": "confirmation",
+          "conversation_role": "response",
+          "communication_function": "clarify",
+          "conversation_confidence": 0,
+          "success": "unknown",
+          "is_filler_like": true,
+          "conversation_id": "conv_006",
+          "speech_id": "conv_005_speech_001",
+          "sentence_index": 0
+        },
+        {
+          "speaker": "blue_agent",
+          "text": "Okay.",
+          "time_range": [
+            27.14,
+            27.54
+          ],
+          "communication_category": "confirmation",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "acknowledge",
+          "conversation_confidence": 0,
+          "success": "unknown",
+          "is_filler_like": true,
+          "conversation_id": "conv_006",
+          "speech_id": "conv_006_speech_000",
+          "sentence_index": 1
+        }
+      ]
+    },
+    {
+      "time_range": [
+        37.3,
+        38.5
+      ],
+      "communication_category": "confirmation",
+      "follow_label": "unclear",
+      "action_window": [
+        37.3,
+        43.5
+      ],
+      "sentences": [
+        {
+          "speaker": "red_agent",
+          "text": "That's the last one on top.",
+          "time_range": [
+            37.3,
+            38.5
+          ],
+          "communication_category": "confirmation",
+          "conversation_role": "response",
+          "communication_function": "refuse",
+          "conversation_confidence": 0,
+          "success": "unknown",
+          "is_filler_like": true,
+          "conversation_id": "conv_007",
+          "speech_id": "conv_007_speech_000",
+          "sentence_index": 0
+        }
+      ]
+    },
+    {
+      "time_range": [
+        38.62,
+        38.9
+      ],
+      "communication_category": "confirmation",
+      "follow_label": "unclear",
+      "action_window": [
+        38.62,
+        43.9
+      ],
+      "sentences": [
+        {
+          "speaker": "blue_agent",
+          "text": "Yeah.",
+          "time_range": [
+            38.62,
+            38.9
+          ],
+          "communication_category": "confirmation",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "acknowledge",
+          "conversation_confidence": 0,
+          "success": "unknown",
+          "is_filler_like": true,
+          "conversation_id": "conv_008",
+          "speech_id": "conv_008_speech_000",
+          "sentence_index": 0
+        }
+      ]
+    },
+    {
+      "time_range": [
+        45.92,
+        46.7
+      ],
+      "communication_category": "confirmation",
+      "follow_label": "unclear",
+      "action_window": [
+        45.92,
+        51.7
+      ],
+      "sentences": [
+        {
+          "speaker": "blue_agent",
+          "text": "I go top?",
+          "time_range": [
+            45.92,
+            46.7
+          ],
+          "communication_category": "confirmation",
+          "conversation_role": "response",
+          "communication_function": "acknowledge",
+          "conversation_confidence": 0,
+          "success": "unknown",
+          "is_filler_like": true,
+          "conversation_id": "conv_009",
+          "speech_id": "conv_009_speech_000",
+          "sentence_index": 0
+        }
+      ]
+    },
+    {
+      "time_range": [
+        46.94,
+        47.34
+      ],
+      "communication_category": "confirmation",
+      "follow_label": "unclear",
+      "action_window": [
+        46.94,
+        52.34
+      ],
+      "sentences": [
+        {
+          "speaker": "blue_agent",
+          "text": "Yeah.",
+          "time_range": [
+            46.94,
+            47.34
+          ],
+          "communication_category": "confirmation",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "acknowledge",
+          "conversation_confidence": 0,
+          "success": "unknown",
+          "is_filler_like": true,
+          "conversation_id": "conv_010",
+          "speech_id": "conv_010_speech_000",
+          "sentence_index": 0
+        }
+      ]
+    },
+    {
+      "time_range": [
+        53.46,
+        59.08
+      ],
+      "communication_category": "confirmation",
+      "follow_label": "unclear",
+      "action_window": [
+        53.46,
+        64.08
+      ],
+      "sentences": [
+        {
+          "speaker": "blue_agent",
+          "text": "Put it on the right.",
+          "time_range": [
+            53.46,
+            59.08
+          ],
+          "communication_category": "confirmation",
+          "conversation_role": "response",
+          "communication_function": "acknowledge",
+          "conversation_confidence": 0,
+          "success": "unknown",
+          "is_filler_like": true,
+          "conversation_id": "conv_011",
+          "speech_id": "conv_011_speech_000",
+          "sentence_index": 0
+        }
+      ]
+    },
+    {
+      "time_range": [
+        59.32,
+        60.5
+      ],
+      "communication_category": "confirmation",
+      "follow_label": "unclear",
+      "action_window": [
+        59.32,
+        65.5
+      ],
+      "sentences": [
+        {
+          "speaker": "blue_agent",
+          "text": "Yeah. Okay.",
+          "time_range": [
+            59.32,
+            60.5
+          ],
+          "communication_category": "confirmation",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "acknowledge",
+          "conversation_confidence": 0,
+          "success": "unknown",
+          "is_filler_like": true,
+          "conversation_id": "conv_012",
+          "speech_id": "conv_012_speech_000",
+          "sentence_index": 0
+        }
+      ]
+    }
+  ],
+  "action_episodes": [
+    {
+      "action_episode_id": "blue_agent_action_episode_001",
+      "agent": "blue_agent",
+      "time_range": [
+        0.0,
+        6.82
+      ],
+      "step_range": [
+        1,
+        70
+      ],
+      "title": "Goes to grab the big blue star"
+    },
+    {
+      "action_episode_id": "blue_agent_action_episode_002",
+      "agent": "blue_agent",
+      "time_range": [
+        7.62,
+        14.03
+      ],
+      "step_range": [
+        78,
+        141
+      ],
+      "title": "Moves the big blue star"
+    },
+    {
+      "action_episode_id": "blue_agent_action_episode_003",
+      "agent": "blue_agent",
+      "time_range": [
+        14.53,
+        15.83
+      ],
+      "step_range": [
+        147,
+        160
+      ],
+      "title": "Goes to grab the small yellow square"
+    },
+    {
+      "action_episode_id": "blue_agent_action_episode_004",
+      "agent": "blue_agent",
+      "time_range": [
+        15.83,
+        18.33
+      ],
+      "step_range": [
+        160,
+        185
+      ],
+      "title": "Moves the small yellow square"
+    },
+    {
+      "action_episode_id": "blue_agent_action_episode_005",
+      "agent": "blue_agent",
+      "time_range": [
+        18.33,
+        20.14
+      ],
+      "step_range": [
+        185,
+        203
+      ],
+      "title": "Goes to grab the small green triangle"
+    },
+    {
+      "action_episode_id": "blue_agent_action_episode_006",
+      "agent": "blue_agent",
+      "time_range": [
+        20.14,
+        23.34
+      ],
+      "step_range": [
+        203,
+        235
+      ],
+      "title": "Moves the small green triangle"
+    },
+    {
+      "action_episode_id": "blue_agent_action_episode_007",
+      "agent": "blue_agent",
+      "time_range": [
+        23.34,
+        29.75
+      ],
+      "step_range": [
+        235,
+        299
+      ],
+      "title": "Goes to grab the small yellow triangle"
+    },
+    {
+      "action_episode_id": "blue_agent_action_episode_008",
+      "agent": "blue_agent",
+      "time_range": [
+        29.75,
+        34.25
+      ],
+      "step_range": [
+        299,
+        344
+      ],
+      "title": "Moves the small yellow triangle"
+    },
+    {
+      "action_episode_id": "blue_agent_action_episode_009",
+      "agent": "blue_agent",
+      "time_range": [
+        34.25,
+        49.27
+      ],
+      "step_range": [
+        344,
+        494
+      ],
+      "title": "Goes to grab the big blue triangle"
+    },
+    {
+      "action_episode_id": "blue_agent_action_episode_010",
+      "agent": "blue_agent",
+      "time_range": [
+        49.27,
+        51.37
+      ],
+      "step_range": [
+        494,
+        515
+      ],
+      "title": "Moves the big blue triangle"
+    },
+    {
+      "action_episode_id": "blue_agent_action_episode_011",
+      "agent": "blue_agent",
+      "time_range": [
+        51.37,
+        52.67
+      ],
+      "step_range": [
+        515,
+        528
+      ],
+      "title": "Change the grab position"
+    },
+    {
+      "action_episode_id": "blue_agent_action_episode_012",
+      "agent": "blue_agent",
+      "time_range": [
+        52.67,
+        63.98
+      ],
+      "step_range": [
+        528,
+        640
+      ],
+      "title": "Moves the big blue triangle"
+    },
+    {
+      "action_episode_id": "red_agent_action_episode_001",
+      "agent": "red_agent",
+      "time_range": [
+        0.0,
+        7.62
+      ],
+      "step_range": [
+        1,
+        78
+      ],
+      "title": "Goes to grab the big blue star"
+    },
+    {
+      "action_episode_id": "red_agent_action_episode_002",
+      "agent": "red_agent",
+      "time_range": [
+        7.62,
+        13.83
+      ],
+      "step_range": [
+        78,
+        140
+      ],
+      "title": "Moves the big blue star"
+    },
+    {
+      "action_episode_id": "red_agent_action_episode_003",
+      "agent": "red_agent",
+      "time_range": [
+        13.83,
+        23.54
+      ],
+      "step_range": [
+        140,
+        237
+      ],
+      "title": "Goes to grab the small yellow triangle"
+    },
+    {
+      "action_episode_id": "red_agent_action_episode_004",
+      "agent": "red_agent",
+      "time_range": [
+        23.54,
+        29.05
+      ],
+      "step_range": [
+        237,
+        292
+      ],
+      "title": "Moves the small yellow triangle"
+    },
+    {
+      "action_episode_id": "red_agent_action_episode_005",
+      "agent": "red_agent",
+      "time_range": [
+        29.05,
+        31.25
+      ],
+      "step_range": [
+        292,
+        314
+      ],
+      "title": "Goes to grab the small green square"
+    },
+    {
+      "action_episode_id": "red_agent_action_episode_006",
+      "agent": "red_agent",
+      "time_range": [
+        31.25,
+        37.25
+      ],
+      "step_range": [
+        314,
+        374
+      ],
+      "title": "Moves the small green square"
+    },
+    {
+      "action_episode_id": "red_agent_action_episode_007",
+      "agent": "red_agent",
+      "time_range": [
+        37.25,
+        49.47
+      ],
+      "step_range": [
+        374,
+        496
+      ],
+      "title": "Goes to grab the big blue triangle"
+    },
+    {
+      "action_episode_id": "red_agent_action_episode_008",
+      "agent": "red_agent",
+      "time_range": [
+        49.47,
+        63.98
+      ],
+      "step_range": [
+        496,
+        640
+      ],
+      "title": "Moves the big blue triangle"
+    }
+  ],
+  "dependency_relations": [],
+  "agent_holding_intervals": [
+    {
+      "agent": "blue_agent",
+      "time_range": [
+        0.0,
+        7.32e-07
+      ],
+      "state": "unknown"
+    },
+    {
+      "agent": "blue_agent",
+      "time_range": [
+        7.32e-07,
+        6.823624159
+      ],
+      "state": "empty"
+    },
+    {
+      "agent": "blue_agent",
+      "time_range": [
+        6.823624159,
+        14.53125827
+      ],
+      "state": "holding"
+    },
+    {
+      "agent": "blue_agent",
+      "time_range": [
+        14.53125827,
+        15.832498895
+      ],
+      "state": "empty"
+    },
+    {
+      "agent": "blue_agent",
+      "time_range": [
+        15.832498895,
+        18.334908399
+      ],
+      "state": "holding"
+    },
+    {
+      "agent": "blue_agent",
+      "time_range": [
+        18.334908399,
+        20.13664646
+      ],
+      "state": "empty"
+    },
+    {
+      "agent": "blue_agent",
+      "time_range": [
+        20.13664646,
+        23.339920635
+      ],
+      "state": "holding"
+    },
+    {
+      "agent": "blue_agent",
+      "time_range": [
+        23.339920635,
+        29.746250301
+      ],
+      "state": "empty"
+    },
+    {
+      "agent": "blue_agent",
+      "time_range": [
+        29.746250301,
+        34.250607783
+      ],
+      "state": "holding"
+    },
+    {
+      "agent": "blue_agent",
+      "time_range": [
+        34.250607783,
+        49.265344932
+      ],
+      "state": "empty"
+    },
+    {
+      "agent": "blue_agent",
+      "time_range": [
+        49.265344932,
+        51.367401632
+      ],
+      "state": "holding"
+    },
+    {
+      "agent": "blue_agent",
+      "time_range": [
+        51.367401632,
+        52.668689947
+      ],
+      "state": "empty"
+    },
+    {
+      "agent": "blue_agent",
+      "time_range": [
+        52.668689947,
+        63.88
+      ],
+      "state": "holding"
+    },
+    {
+      "agent": "red_agent",
+      "time_range": [
+        0.0,
+        7.32e-07
+      ],
+      "state": "unknown"
+    },
+    {
+      "agent": "red_agent",
+      "time_range": [
+        7.32e-07,
+        7.624394616
+      ],
+      "state": "empty"
+    },
+    {
+      "agent": "red_agent",
+      "time_range": [
+        7.624394616,
+        13.830579906
+      ],
+      "state": "holding"
+    },
+    {
+      "agent": "red_agent",
+      "time_range": [
+        13.830579906,
+        23.540106075
+      ],
+      "state": "empty"
+    },
+    {
+      "agent": "red_agent",
+      "time_range": [
+        23.540106075,
+        29.045582088
+      ],
+      "state": "holding"
+    },
+    {
+      "agent": "red_agent",
+      "time_range": [
+        29.045582088,
+        31.247692775
+      ],
+      "state": "empty"
+    },
+    {
+      "agent": "red_agent",
+      "time_range": [
+        31.247692775,
+        37.253484437
+      ],
+      "state": "holding"
+    },
+    {
+      "agent": "red_agent",
+      "time_range": [
+        37.253484437,
+        49.465543206
+      ],
+      "state": "empty"
+    },
+    {
+      "agent": "red_agent",
+      "time_range": [
+        49.465543206,
+        63.88
+      ],
+      "state": "holding"
+    }
+  ]
+}

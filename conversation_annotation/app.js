@@ -8,6 +8,7 @@ import {
   Fragment,
 } from "react";
 import { createRoot } from "react-dom/client";
+import { PreparedSessionPicker, usePreparedOnly } from "../prepared_sessions.js";
 import {
   flattenUtterances,
   categoryColor,
@@ -360,7 +361,7 @@ function detectSessionStem(files) {
     .filter((name) => /\.json$/i.test(name))
     .filter((name) => {
       const stem = name.replace(/\.json$/i, "");
-      return !stem.endsWith("_speech") && !stem.endsWith("_labeled");
+      return !/_(?:speech|labeled|(?:audio_)?config)$/i.test(stem);
     });
   if (trajectories.length !== 1) return "";
   return trajectories[0].replace(/\.json$/i, "");
@@ -408,12 +409,88 @@ async function readResponseJson(resp, urlLabel) {
 // Components
 // ---------------------------------------------------------------------------
 
-function SessionUpload({ onSubmit, onError, disabled }) {
+function ObservationControl({ value, onChange, disabled }) {
+  return h(
+    "div",
+    { className: "observation-control", role: "group", "aria-label": "Replay observation" },
+    ["full", "partial"].map((mode) =>
+      h(
+        "button",
+        {
+          key: mode,
+          type: "button",
+          className: `observation-option${value === mode ? " is-active" : ""}`,
+          disabled,
+          "aria-pressed": value === mode,
+          onClick: () => onChange(mode),
+        },
+        mode === "full" ? "Full" : "Partial"
+      )
+    )
+  );
+}
+
+function PipelineRunControls({ optionId, disabled, runningRequest, onRun }) {
+  const levels = [
+    ["low", "Low-Level Action"],
+    ["high", "High-Level Action"],
+  ];
+  return h(
+    "div",
+    {
+      className: "pipeline-run-controls",
+      role: "group",
+      "aria-label": `Run pipeline for ${optionId}`,
+    },
+    h("span", { className: "pipeline-run-label" }, "Run pipeline"),
+    levels.map(([level, label]) => {
+      const running =
+        runningRequest?.optionId === optionId && runningRequest?.actionLevel === level;
+      return h(
+        "button",
+        {
+          key: level,
+          type: "button",
+          disabled,
+          "aria-label": `${label}, ${optionId}`,
+          onClick: () => onRun(level),
+        },
+        running ? "Running..." : label
+      );
+    })
+  );
+}
+
+function pipelineCompletionStatus(data) {
+  if (data?.preserved_existing) {
+    const level = data.effective_action_level;
+    return level
+      ? `done | existing ${level}-level action annotations preserved`
+      : "done | existing action annotations preserved";
+  }
+  const level = data?.effective_action_level || data?.action_level;
+  const result = data?.action_episode_initialization;
+  return level && result ? `done | ${level}-level actions ${result}` : "done";
+}
+
+function SessionUpload({
+  onSubmit,
+  onError,
+  disabled,
+  observation,
+  onObservationChange,
+  runningRequest,
+}) {
   const folderRef = useRef(null);
   return h(
     "section",
     { className: "pipeline-panel" },
     h("h2", null, "Run pipeline"),
+    h(ObservationControl, {
+      value: observation,
+      onChange: onObservationChange,
+      disabled,
+    }),
     h(
       "div",
       { className: "pipeline-row" },
@@ -438,26 +515,29 @@ function SessionUpload({ onSubmit, onError, disabled }) {
             webkitdirectory: "",
           })
         ),
-        h(
-          "button",
-          {
-            type: "button",
-            disabled,
-            onClick: () => onSubmit(Array.from(folderRef.current?.files || []), null),
-          },
-          disabled ? "Running..." : "Run pipeline"
-        )
+        h(PipelineRunControls, {
+          optionId: "Option 1",
+          disabled,
+          runningRequest,
+          onRun: (actionLevel) =>
+            onSubmit(
+              Array.from(folderRef.current?.files || []),
+              null,
+              actionLevel,
+              "Option 1"
+            ),
+        })
       )
     ),
-    h(SessionDatasetUpload, { onSubmit, onError, disabled })
+    h(SessionDatasetUpload, { onSubmit, onError, disabled, runningRequest })
   );
 }
 
-function SessionDatasetUpload({ onSubmit, onError, disabled }) {
+function SessionDatasetUpload({ onSubmit, onError, disabled, runningRequest }) {
   const datasetRef = useRef(null);
   const speechRef = useRef(null);
 
-  const handleSubmit = () => {
+  const handleSubmit = (actionLevel) => {
     const datasetFiles = Array.from(datasetRef.current?.files || []);
     const speechFile = speechRef.current?.files?.[0];
     if (!speechFile) {
@@ -474,7 +554,7 @@ function SessionDatasetUpload({ onSubmit, onError, disabled }) {
     if (speechStem !== stem) {
       throw new Error(`speech_path basename (${speechStem}) must match ${stem}.`);
     }
-    onSubmit(datasetFiles, speechFile);
+    onSubmit(datasetFiles, speechFile, actionLevel, "Option 2");
   };
 
   return h(
@@ -512,21 +592,18 @@ function SessionDatasetUpload({ onSubmit, onError, disabled }) {
           disabled,
         })
       ),
-      h(
-        "button",
-        {
-          type: "button",
-          disabled,
-          onClick: () => {
-            try {
-              handleSubmit();
-            } catch (e) {
-              onError(e instanceof Error ? e.message : String(e));
-            }
-          },
+      h(PipelineRunControls, {
+        optionId: "Option 2",
+        disabled,
+        runningRequest,
+        onRun: (actionLevel) => {
+          try {
+            handleSubmit(actionLevel);
+          } catch (e) {
+            onError(e instanceof Error ? e.message : String(e));
+          }
         },
-        disabled ? "Running..." : "Run pipeline"
-      )
+      })
     )
   );
 }
@@ -1227,7 +1304,7 @@ function ParagraphEditor({ item, onClose, onSave, onRefine, videoSrc }) {
             },
             "Merge next"
           ),
-          h(
+          onRefine && h(
             "button",
             {
               type: "button",
@@ -1423,11 +1500,14 @@ function ParagraphEditor({ item, onClose, onSave, onRefine, videoSrc }) {
 }
 
 function App() {
+  const preparedOnly = usePreparedOnly(IS_STATIC_MODE);
   const [status, setStatus] = useState("");
   const [pipelineStep, setPipelineStep] = useState("");
   const [error, setError] = useState("");
   const [videoUrl, setVideoUrl] = useState(null);
   const [jobId, setJobId] = useState(null);
+  const [runningRequest, setRunningRequest] = useState(null);
+  const [observation, setObservation] = useState("full");
   const [manifest, setManifest] = useState(null);
   const [allItems, setAllItems] = useState([]);
   const [manifestPath, setManifestPath] = useState(null);
@@ -1448,7 +1528,12 @@ function App() {
     [allItems]
   );
 
-  const submitFiles = useCallback(async (sessionFiles, speechFile = null) => {
+  const submitFiles = useCallback(async (
+    sessionFiles,
+    speechFile = null,
+    actionLevel = "high",
+    optionId = "Option 1"
+  ) => {
     setError("");
     setPipelineStep("");
     const files = Array.from(sessionFiles || []);
@@ -1473,6 +1558,7 @@ function App() {
         return;
       }
     }
+    setRunningRequest({ optionId, actionLevel });
     try {
       const fd = new FormData();
       files.forEach((file, idx) => {
@@ -1481,18 +1567,22 @@ function App() {
       if (speechFile) {
         fd.append("speech", speechFile);
       }
+      fd.append("observation", observation);
+      fd.append("action_level", actionLevel);
       const resp = await fetch("/api/pipeline/run", { method: "POST", body: fd });
       const data = await readResponseJson(resp, "/api/pipeline/run");
       if (!resp.ok) {
         setError((data && data.error) || `Pipeline request failed (${resp.status}).`);
+        setRunningRequest(null);
         return;
       }
       setJobId(data.job_id);
       setStatus("queued");
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e));
+      setRunningRequest(null);
     }
-  }, []);
+  }, [observation]);
 
   const applyManifest = useCallback((manifest, nextManifestPath = null) => {
     const flat = flattenUtterances(manifest);
@@ -1505,6 +1595,19 @@ function App() {
       setManifestPath(nextManifestPath);
     }
   }, []);
+
+  const openPreparedSession = (data) => {
+    const nextManifest = readManifestObject(data.manifest);
+    if (!nextManifest || !data.manifest_path || !data.video_path) {
+      throw new Error("The prepared session did not include a manifest and replay.");
+    }
+    closeEditor();
+    setError("");
+    setMetricsReport(null);
+    setStatus(pipelineCompletionStatus(data));
+    setVideoUrl(repoAssetUrl(data.video_path, Date.now()));
+    applyManifest(nextManifest, data.manifest_path);
+  };
 
   const loadStaticSession = useCallback(
     async (session, indexBaseUrl = staticIndexBaseUrl) => {
@@ -1601,6 +1704,7 @@ function App() {
           setError((data && data.error) || "Status request failed.");
           setJobId(null);
           setPipelineStep("");
+          setRunningRequest(null);
           return;
         }
         setStatus(String(data.status || ""));
@@ -1609,6 +1713,7 @@ function App() {
           setError(String(data.error || "Pipeline failed."));
           setJobId(null);
           setPipelineStep("");
+          setRunningRequest(null);
           return;
         }
         // Server clears `error` while the job runs; mirror that so stale UI errors
@@ -1619,17 +1724,21 @@ function App() {
         if (data.status === "done" && data.manifest_path && data.video_path) {
           setJobId(null);
           setPipelineStep("");
+          setStatus(pipelineCompletionStatus(data));
           setVideoUrl(repoAssetUrl(data.video_path, Date.now()));
           await loadManifestFromPath(data.manifest_path);
+          setRunningRequest(null);
         } else if (data.status === "done") {
           setError("Pipeline finished but manifest or video path is missing.");
           setJobId(null);
           setPipelineStep("");
+          setRunningRequest(null);
         }
       } catch (e) {
         setError(e instanceof Error ? e.message : String(e));
         setJobId(null);
         setPipelineStep("");
+        setRunningRequest(null);
       }
     };
     const id = setInterval(tick, 1500);
@@ -1827,10 +1936,16 @@ function App() {
           selectedId: selectedStaticSessionId,
           onSelect: selectStaticSession,
         })
+      : preparedOnly
+      ? h(PreparedSessionPicker, { onOpen: openPreparedSession, disabled: Boolean(selectedItem) })
+      : preparedOnly === null ? null
       : h(SessionUpload, {
           onSubmit: submitFiles,
           onError: (msg) => setError(msg),
-          disabled: Boolean(jobId),
+          disabled: Boolean(jobId || runningRequest),
+          observation,
+          onObservationChange: setObservation,
+          runningRequest,
         }),
     h(
       "section",
@@ -1946,7 +2061,7 @@ function App() {
           item: selectedItem,
           onClose: closeEditor,
           onSave: saveEdits,
-          onRefine: refineSentenceTiming,
+          onRefine: preparedOnly ? null : refineSentenceTiming,
           videoSrc: videoUrl,
         })
     )

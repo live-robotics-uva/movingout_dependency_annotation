@@ -1,31 +1,280 @@
 {
   "sessions": [
     {
-      "id": "CrossCenterOpen_20260408182038",
-      "label": "CrossCenterOpen_20260408182038",
+      "id": "choose_target_area_one_full_one_invalid_difficulty_2_seed_44_20261125171730",
+      "label": "choose_target_area_one_full_one_invalid_difficulty_2_seed_44_20261125171730",
       "status": "starter",
       "editable": true,
-      "manifest": "./CrossCenterOpen_20260408182038/CrossCenterOpen_20260408182038_labeled.json",
-      "video": "./CrossCenterOpen_20260408182038/CrossCenterOpen_20260408182038_replay.mp4",
-      "audio": "./CrossCenterOpen_20260408182038/CrossCenterOpen_20260408182038.wav"
+      "manifest": "./choose_target_area_one_full_one_invalid_difficulty_2_seed_44_20261125171730/choose_target_area_one_full_one_invalid_difficulty_2_seed_44_20261125171730_labeled.json",
+      "video": "./choose_target_area_one_full_one_invalid_difficulty_2_seed_44_20261125171730/choose_target_area_one_full_one_invalid_difficulty_2_seed_44_20261125171730_full_replay.mp4",
+      "video_paths": {
+        "full": "./choose_target_area_one_full_one_invalid_difficulty_2_seed_44_20261125171730/choose_target_area_one_full_one_invalid_difficulty_2_seed_44_20261125171730_full_replay.mp4",
+        "partial": "./choose_target_area_one_full_one_invalid_difficulty_2_seed_44_20261125171730/choose_target_area_one_full_one_invalid_difficulty_2_seed_44_20261125171730_partial_replay.mp4"
+      }
     },
     {
-      "id": "CenterSquareWall_20260408181510",
-      "label": "CenterSquareWall_20260408181510",
-      "status": "annotated",
+      "id": "choose_target_area_two_full_difficulty_3_seed_2_20261125171943",
+      "label": "choose_target_area_two_full_difficulty_3_seed_2_20261125171943",
+      "status": "starter",
       "editable": true,
-      "manifest": "./CenterSquareWall_20260408181510/CenterSquareWall_20260408181510_labeled.json",
-      "video": "./CenterSquareWall_20260408181510/CenterSquareWall_20260408181510_replay.mp4",
-      "audio": "./CenterSquareWall_20260408181510/CenterSquareWall_20260408181510.wav"
+      "manifest": "./choose_target_area_two_full_difficulty_3_seed_2_20261125171943/choose_target_area_two_full_difficulty_3_seed_2_20261125171943_labeled.json",
+      "video": "./choose_target_area_two_full_difficulty_3_seed_2_20261125171943/choose_target_area_two_full_difficulty_3_seed_2_20261125171943_full_replay.mp4",
+      "video_paths": {
+        "full": "./choose_target_area_two_full_difficulty_3_seed_2_20261125171943/choose_target_area_two_full_difficulty_3_seed_2_20261125171943_full_replay.mp4",
+        "partial": "./choose_target_area_two_full_difficulty_3_seed_2_20261125171943/choose_target_area_two_full_difficulty_3_seed_2_20261125171943_partial_replay.mp4"
+      }
     },
     {
-      "id": "CenterSquareWall_20260408181558",
-      "label": "CenterSquareWall_20260408181558",
+      "id": "fragile_object_difficulty_2_seed_47_20261125172814",
+      "label": "fragile_object_difficulty_2_seed_47_20261125172814",
+      "status": "starter",
+      "editable": true,
+      "manifest": "./fragile_object_difficulty_2_seed_47_20261125172814/fragile_object_difficulty_2_seed_47_20261125172814_labeled.json",
+      "video": "./fragile_object_difficulty_2_seed_47_20261125172814/fragile_object_difficulty_2_seed_47_20261125172814_full_replay.mp4",
+      "video_paths": {
+        "full": "./fragile_object_difficulty_2_seed_47_20261125172814/fragile_object_difficulty_2_seed_47_20261125172814_full_replay.mp4",
+        "partial": "./fragile_object_difficulty_2_seed_47_20261125172814/fragile_object_difficulty_2_seed_47_20261125172814_partial_replay.mp4"
+      }
+    },
+    {
+      "id": "hand_off_difficulty_3_seed_12_20261125173109",
+      "label": "hand_off_difficulty_3_seed_12_20261125173109",
+      "status": "starter",
+      "editable": true,
+      "manifest": "./hand_off_difficulty_3_seed_12_20261125173109/hand_off_difficulty_3_seed_12_20261125173109_labeled.json",
+      "video": "./hand_off_difficulty_3_seed_12_20261125173109/hand_off_difficulty_3_seed_12_20261125173109_full_replay.mp4",
+      "video_paths": {
+        "full": "./hand_off_difficulty_3_seed_12_20261125173109/hand_off_difficulty_3_seed_12_20261125173109_full_replay.mp4",
+        "partial": "./hand_off_difficulty_3_seed_12_20261125173109/hand_off_difficulty_3_seed_12_20261125173109_partial_replay.mp4"
+      }
+    },
+    {
+      "id": "lz_connection_difficulty_2_seed_13_20261125173337",
+      "label": "lz_connection_difficulty_2_seed_13_20261125173337",
+      "status": "starter",
+      "editable": true,
+      "manifest": "./lz_connection_difficulty_2_seed_13_20261125173337/lz_connection_difficulty_2_seed_13_20261125173337_labeled.json",
+      "video": "./lz_connection_difficulty_2_seed_13_20261125173337/lz_connection_difficulty_2_seed_13_20261125173337_full_replay.mp4",
+      "video_paths": {
+        "full": "./lz_connection_difficulty_2_seed_13_20261125173337/lz_connection_difficulty_2_seed_13_20261125173337_full_replay.mp4",
+        "partial": "./lz_connection_difficulty_2_seed_13_20261125173337/lz_connection_difficulty_2_seed_13_20261125173337_partial_replay.mp4"
+      }
+    },
+    {
+      "id": "request_help_difficulty_3_seed_13_20261125173658",
+      "label": "request_help_difficulty_3_seed_13_20261125173658",
+      "status": "starter",
+      "editable": true,
+      "manifest": "./request_help_difficulty_3_seed_13_20261125173658/request_help_difficulty_3_seed_13_20261125173658_labeled.json",
+      "video": "./request_help_difficulty_3_seed_13_20261125173658/request_help_difficulty_3_seed_13_20261125173658_full_replay.mp4",
+      "video_paths": {
+        "full": "./request_help_difficulty_3_seed_13_20261125173658/request_help_difficulty_3_seed_13_20261125173658_full_replay.mp4",
+        "partial": "./request_help_difficulty_3_seed_13_20261125173658/request_help_difficulty_3_seed_13_20261125173658_partial_replay.mp4"
+      }
+    },
+    {
+      "id": "target_area_rearrange_difficulty_2_seed_2_20261125174020",
+      "label": "target_area_rearrange_difficulty_2_seed_2_20261125174020",
+      "status": "starter",
+      "editable": true,
+      "manifest": "./target_area_rearrange_difficulty_2_seed_2_20261125174020/target_area_rearrange_difficulty_2_seed_2_20261125174020_labeled.json",
+      "video": "./target_area_rearrange_difficulty_2_seed_2_20261125174020/target_area_rearrange_difficulty_2_seed_2_20261125174020_full_replay.mp4",
+      "video_paths": {
+        "full": "./target_area_rearrange_difficulty_2_seed_2_20261125174020/target_area_rearrange_difficulty_2_seed_2_20261125174020_full_replay.mp4",
+        "partial": "./target_area_rearrange_difficulty_2_seed_2_20261125174020/target_area_rearrange_difficulty_2_seed_2_20261125174020_partial_replay.mp4"
+      }
+    },
+    {
+      "id": "choose_target_area_small_area_difficulty_1_seed_7_20261018193815",
+      "label": "choose_target_area_small_area_difficulty_1_seed_7_20261018193815",
+      "status": "starter",
+      "editable": true,
+      "manifest": "./choose_target_area_small_area_difficulty_1_seed_7_20261018193815/choose_target_area_small_area_difficulty_1_seed_7_20261018193815_labeled.json",
+      "video": "./choose_target_area_small_area_difficulty_1_seed_7_20261018193815/choose_target_area_small_area_difficulty_1_seed_7_20261018193815_full_replay.mp4",
+      "video_paths": {
+        "full": "./choose_target_area_small_area_difficulty_1_seed_7_20261018193815/choose_target_area_small_area_difficulty_1_seed_7_20261018193815_full_replay.mp4",
+        "partial": "./choose_target_area_small_area_difficulty_1_seed_7_20261018193815/choose_target_area_small_area_difficulty_1_seed_7_20261018193815_partial_replay.mp4"
+      }
+    },
+    {
+      "id": "fragile_object_difficulty_2_seed_57_20261018192352",
+      "label": "fragile_object_difficulty_2_seed_57_20261018192352",
+      "status": "starter",
+      "editable": true,
+      "manifest": "./fragile_object_difficulty_2_seed_57_20261018192352/fragile_object_difficulty_2_seed_57_20261018192352_labeled.json",
+      "video": "./fragile_object_difficulty_2_seed_57_20261018192352/fragile_object_difficulty_2_seed_57_20261018192352_full_replay.mp4",
+      "video_paths": {
+        "full": "./fragile_object_difficulty_2_seed_57_20261018192352/fragile_object_difficulty_2_seed_57_20261018192352_full_replay.mp4",
+        "partial": "./fragile_object_difficulty_2_seed_57_20261018192352/fragile_object_difficulty_2_seed_57_20261018192352_partial_replay.mp4"
+      }
+    },
+    {
+      "id": "fragile_object_difficulty_2_seed_57_20261018192852",
+      "label": "fragile_object_difficulty_2_seed_57_20261018192852",
+      "status": "starter",
+      "editable": true,
+      "manifest": "./fragile_object_difficulty_2_seed_57_20261018192852/fragile_object_difficulty_2_seed_57_20261018192852_labeled.json",
+      "video": "./fragile_object_difficulty_2_seed_57_20261018192852/fragile_object_difficulty_2_seed_57_20261018192852_full_replay.mp4",
+      "video_paths": {
+        "full": "./fragile_object_difficulty_2_seed_57_20261018192852/fragile_object_difficulty_2_seed_57_20261018192852_full_replay.mp4",
+        "partial": "./fragile_object_difficulty_2_seed_57_20261018192852/fragile_object_difficulty_2_seed_57_20261018192852_partial_replay.mp4"
+      }
+    },
+    {
+      "id": "fragile_object_difficulty_3_seed_327_20261008173604",
+      "label": "fragile_object_difficulty_3_seed_327_20261008173604",
+      "status": "starter",
+      "editable": true,
+      "manifest": "./fragile_object_difficulty_3_seed_327_20261008173604/fragile_object_difficulty_3_seed_327_20261008173604_labeled.json",
+      "video": "./fragile_object_difficulty_3_seed_327_20261008173604/fragile_object_difficulty_3_seed_327_20261008173604_full_replay.mp4",
+      "video_paths": {
+        "full": "./fragile_object_difficulty_3_seed_327_20261008173604/fragile_object_difficulty_3_seed_327_20261008173604_full_replay.mp4",
+        "partial": "./fragile_object_difficulty_3_seed_327_20261008173604/fragile_object_difficulty_3_seed_327_20261008173604_partial_replay.mp4"
+      }
+    },
+    {
+      "id": "hand_off_difficulty_2_seed_327_20261008171953",
+      "label": "hand_off_difficulty_2_seed_327_20261008171953",
+      "status": "starter",
+      "editable": true,
+      "manifest": "./hand_off_difficulty_2_seed_327_20261008171953/hand_off_difficulty_2_seed_327_20261008171953_labeled.json",
+      "video": "./hand_off_difficulty_2_seed_327_20261008171953/hand_off_difficulty_2_seed_327_20261008171953_full_replay.mp4",
+      "video_paths": {
+        "full": "./hand_off_difficulty_2_seed_327_20261008171953/hand_off_difficulty_2_seed_327_20261008171953_full_replay.mp4",
+        "partial": "./hand_off_difficulty_2_seed_327_20261008171953/hand_off_difficulty_2_seed_327_20261008171953_partial_replay.mp4"
+      }
+    },
+    {
+      "id": "lz_connection_difficulty_2_seed_101_20261018195055",
+      "label": "lz_connection_difficulty_2_seed_101_20261018195055",
+      "status": "starter",
+      "editable": true,
+      "manifest": "./lz_connection_difficulty_2_seed_101_20261018195055/lz_connection_difficulty_2_seed_101_20261018195055_labeled.json",
+      "video": "./lz_connection_difficulty_2_seed_101_20261018195055/lz_connection_difficulty_2_seed_101_20261018195055_full_replay.mp4",
+      "video_paths": {
+        "full": "./lz_connection_difficulty_2_seed_101_20261018195055/lz_connection_difficulty_2_seed_101_20261018195055_full_replay.mp4",
+        "partial": "./lz_connection_difficulty_2_seed_101_20261018195055/lz_connection_difficulty_2_seed_101_20261018195055_partial_replay.mp4"
+      }
+    },
+    {
+      "id": "multiple_path_difficulty_2_seed_101_20261018194303",
+      "label": "multiple_path_difficulty_2_seed_101_20261018194303",
+      "status": "starter",
+      "editable": true,
+      "manifest": "./multiple_path_difficulty_2_seed_101_20261018194303/multiple_path_difficulty_2_seed_101_20261018194303_labeled.json",
+      "video": "./multiple_path_difficulty_2_seed_101_20261018194303/multiple_path_difficulty_2_seed_101_20261018194303_full_replay.mp4",
+      "video_paths": {
+        "full": "./multiple_path_difficulty_2_seed_101_20261018194303/multiple_path_difficulty_2_seed_101_20261018194303_full_replay.mp4",
+        "partial": "./multiple_path_difficulty_2_seed_101_20261018194303/multiple_path_difficulty_2_seed_101_20261018194303_partial_replay.mp4"
+      }
+    },
+    {
+      "id": "multiple_path_difficulty_2_seed_327_20261008174930",
+      "label": "multiple_path_difficulty_2_seed_327_20261008174930",
+      "status": "starter",
+      "editable": true,
+      "manifest": "./multiple_path_difficulty_2_seed_327_20261008174930/multiple_path_difficulty_2_seed_327_20261008174930_labeled.json",
+      "video": "./multiple_path_difficulty_2_seed_327_20261008174930/multiple_path_difficulty_2_seed_327_20261008174930_full_replay.mp4",
+      "video_paths": {
+        "full": "./multiple_path_difficulty_2_seed_327_20261008174930/multiple_path_difficulty_2_seed_327_20261008174930_full_replay.mp4",
+        "partial": "./multiple_path_difficulty_2_seed_327_20261008174930/multiple_path_difficulty_2_seed_327_20261008174930_partial_replay.mp4"
+      }
+    },
+    {
+      "id": "request_help_difficulty_3_seed_101_20261018194640",
+      "label": "request_help_difficulty_3_seed_101_20261018194640",
+      "status": "starter",
+      "editable": true,
+      "manifest": "./request_help_difficulty_3_seed_101_20261018194640/request_help_difficulty_3_seed_101_20261018194640_labeled.json",
+      "video": "./request_help_difficulty_3_seed_101_20261018194640/request_help_difficulty_3_seed_101_20261018194640_full_replay.mp4",
+      "video_paths": {
+        "full": "./request_help_difficulty_3_seed_101_20261018194640/request_help_difficulty_3_seed_101_20261018194640_full_replay.mp4",
+        "partial": "./request_help_difficulty_3_seed_101_20261018194640/request_help_difficulty_3_seed_101_20261018194640_partial_replay.mp4"
+      }
+    },
+    {
+      "id": "target_area_rearrange_difficulty_2_seed_327_20261008180205",
+      "label": "target_area_rearrange_difficulty_2_seed_327_20261008180205",
+      "status": "starter",
+      "editable": true,
+      "manifest": "./target_area_rearrange_difficulty_2_seed_327_20261008180205/target_area_rearrange_difficulty_2_seed_327_20261008180205_labeled.json",
+      "video": "./target_area_rearrange_difficulty_2_seed_327_20261008180205/target_area_rearrange_difficulty_2_seed_327_20261008180205_full_replay.mp4",
+      "video_paths": {
+        "full": "./target_area_rearrange_difficulty_2_seed_327_20261008180205/target_area_rearrange_difficulty_2_seed_327_20261008180205_full_replay.mp4",
+        "partial": "./target_area_rearrange_difficulty_2_seed_327_20261008180205/target_area_rearrange_difficulty_2_seed_327_20261008180205_partial_replay.mp4"
+      }
+    },
+    {
+      "id": "target_area_rearrange_difficulty_3_seed_101_20261018195610",
+      "label": "target_area_rearrange_difficulty_3_seed_101_20261018195610",
+      "status": "starter",
+      "editable": true,
+      "manifest": "./target_area_rearrange_difficulty_3_seed_101_20261018195610/target_area_rearrange_difficulty_3_seed_101_20261018195610_labeled.json",
+      "video": "./target_area_rearrange_difficulty_3_seed_101_20261018195610/target_area_rearrange_difficulty_3_seed_101_20261018195610_full_replay.mp4",
+      "video_paths": {
+        "full": "./target_area_rearrange_difficulty_3_seed_101_20261018195610/target_area_rearrange_difficulty_3_seed_101_20261018195610_full_replay.mp4",
+        "partial": "./target_area_rearrange_difficulty_3_seed_101_20261018195610/target_area_rearrange_difficulty_3_seed_101_20261018195610_partial_replay.mp4"
+      }
+    },
+    {
+      "id": "unknown_object_difficulty_1_seed_7_20261018201407",
+      "label": "unknown_object_difficulty_1_seed_7_20261018201407",
+      "status": "starter",
+      "editable": true,
+      "manifest": "./unknown_object_difficulty_1_seed_7_20261018201407/unknown_object_difficulty_1_seed_7_20261018201407_labeled.json",
+      "video": "./unknown_object_difficulty_1_seed_7_20261018201407/unknown_object_difficulty_1_seed_7_20261018201407_full_replay.mp4",
+      "video_paths": {
+        "full": "./unknown_object_difficulty_1_seed_7_20261018201407/unknown_object_difficulty_1_seed_7_20261018201407_full_replay.mp4",
+        "partial": "./unknown_object_difficulty_1_seed_7_20261018201407/unknown_object_difficulty_1_seed_7_20261018201407_partial_replay.mp4"
+      }
+    },
+    {
+      "id": "choose_target_area_two_full_difficulty_1_seed_12_20260726145256",
+      "label": "choose_target_area_two_full_difficulty_1_seed_12_20260726145256",
       "status": "annotated",
       "editable": true,
-      "manifest": "./CenterSquareWall_20260408181558/CenterSquareWall_20260408181558_labeled.json",
-      "video": "./CenterSquareWall_20260408181558/CenterSquareWall_20260408181558_replay.mp4",
-      "audio": "./CenterSquareWall_20260408181558/CenterSquareWall_20260408181558.wav"
+      "manifest": "./choose_target_area_two_full_difficulty_1_seed_12_20260726145256/choose_target_area_two_full_difficulty_1_seed_12_20260726145256_labeled.json",
+      "video": "./choose_target_area_two_full_difficulty_1_seed_12_20260726145256/choose_target_area_two_full_difficulty_1_seed_12_20260726145256_full_replay.mp4",
+      "video_paths": {
+        "full": "./choose_target_area_two_full_difficulty_1_seed_12_20260726145256/choose_target_area_two_full_difficulty_1_seed_12_20260726145256_full_replay.mp4",
+        "partial": "./choose_target_area_two_full_difficulty_1_seed_12_20260726145256/choose_target_area_two_full_difficulty_1_seed_12_20260726145256_partial_replay.mp4"
+      }
+    },
+    {
+      "id": "fragile_object_difficulty_1_seed_12_20260726145805",
+      "label": "fragile_object_difficulty_1_seed_12_20260726145805",
+      "status": "starter",
+      "editable": true,
+      "manifest": "./fragile_object_difficulty_1_seed_12_20260726145805/fragile_object_difficulty_1_seed_12_20260726145805_labeled.json",
+      "video": "./fragile_object_difficulty_1_seed_12_20260726145805/fragile_object_difficulty_1_seed_12_20260726145805_full_replay.mp4",
+      "video_paths": {
+        "full": "./fragile_object_difficulty_1_seed_12_20260726145805/fragile_object_difficulty_1_seed_12_20260726145805_full_replay.mp4",
+        "partial": "./fragile_object_difficulty_1_seed_12_20260726145805/fragile_object_difficulty_1_seed_12_20260726145805_partial_replay.mp4"
+      }
+    },
+    {
+      "id": "hand_off_difficulty_1_seed_12_20260726145934",
+      "label": "hand_off_difficulty_1_seed_12_20260726145934",
+      "status": "starter",
+      "editable": true,
+      "manifest": "./hand_off_difficulty_1_seed_12_20260726145934/hand_off_difficulty_1_seed_12_20260726145934_labeled.json",
+      "video": "./hand_off_difficulty_1_seed_12_20260726145934/hand_off_difficulty_1_seed_12_20260726145934_full_replay.mp4",
+      "video_paths": {
+        "full": "./hand_off_difficulty_1_seed_12_20260726145934/hand_off_difficulty_1_seed_12_20260726145934_full_replay.mp4",
+        "partial": "./hand_off_difficulty_1_seed_12_20260726145934/hand_off_difficulty_1_seed_12_20260726145934_partial_replay.mp4"
+      }
+    },
+    {
+      "id": "target_area_rearrange_difficulty_2_seed_12_20260726151720",
+      "label": "target_area_rearrange_difficulty_2_seed_12_20260726151720",
+      "status": "starter",
+      "editable": true,
+      "manifest": "./target_area_rearrange_difficulty_2_seed_12_20260726151720/target_area_rearrange_difficulty_2_seed_12_20260726151720_labeled.json",
+      "video": "./target_area_rearrange_difficulty_2_seed_12_20260726151720/target_area_rearrange_difficulty_2_seed_12_20260726151720_full_replay.mp4",
+      "video_paths": {
+        "full": "./target_area_rearrange_difficulty_2_seed_12_20260726151720/target_area_rearrange_difficulty_2_seed_12_20260726151720_full_replay.mp4",
+        "partial": "./target_area_rearrange_difficulty_2_seed_12_20260726151720/target_area_rearrange_difficulty_2_seed_12_20260726151720_partial_replay.mp4"
+      }
     }
   ]
 }

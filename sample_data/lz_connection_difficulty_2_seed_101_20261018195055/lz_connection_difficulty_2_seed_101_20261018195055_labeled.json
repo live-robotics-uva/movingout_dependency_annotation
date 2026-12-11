@@ -1,0 +1,3810 @@
+{
+  "metadata": {
+    "schema_version": 3,
+    "source": "lz_connection_difficulty_2_seed_101_20261018195055",
+    "trajectory_path": "lz_connection_difficulty_2_seed_101_20261018195055.json",
+    "audio_path": "lz_connection_difficulty_2_seed_101_20261018195055.wav",
+    "duration_s": 137.71,
+    "total_steps": 1364,
+    "speakers": {
+      "Speaker 1": "blue_agent",
+      "Speaker 2": "red_agent"
+    },
+    "asr_model": "whisper-medium",
+    "response_merge_window_s": 3.0,
+    "default_action_window_tail_s": 5.0,
+    "audio_sources": [
+      "lz_connection_difficulty_2_seed_101_20261018195055_red.wav",
+      "lz_connection_difficulty_2_seed_101_20261018195055_blue.wav"
+    ],
+    "action_level": "low",
+    "action_episodes_source": "auto_low_level_v1",
+    "action_episodes_initialized": true
+  },
+  "conversations": [
+    {
+      "conversation_id": "conv_000",
+      "time_range": [
+        3.2,
+        5.72
+      ],
+      "action_window": [
+        3.2,
+        10.72
+      ],
+      "follow_label": "unclear",
+      "collapsed": true,
+      "sentences": [
+        {
+          "speaker": "blue_agent",
+          "text": "Okay, so it looks like there's a barrier.",
+          "time_range": [
+            3.2,
+            5.72
+          ],
+          "communication_category": "knowledge share",
+          "conversation_role": "response",
+          "communication_function": "share_information",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_000"
+        }
+      ]
+    },
+    {
+      "conversation_id": "conv_001",
+      "time_range": [
+        5.72,
+        7.78
+      ],
+      "action_window": [
+        5.72,
+        12.78
+      ],
+      "follow_label": "unclear",
+      "collapsed": false,
+      "sentences": [
+        {
+          "speaker": "blue_agent",
+          "text": "Can you step on that red thing?",
+          "time_range": [
+            5.72,
+            7.78
+          ],
+          "communication_category": "knowledge share",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "request_action",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_001"
+        }
+      ]
+    },
+    {
+      "conversation_id": "conv_002",
+      "time_range": [
+        15.3,
+        20.6
+      ],
+      "action_window": [
+        15.3,
+        25.6
+      ],
+      "follow_label": "unclear",
+      "collapsed": false,
+      "sentences": [
+        {
+          "speaker": "blue_agent",
+          "text": "Let's move that out of the way.",
+          "time_range": [
+            15.3,
+            20.6
+          ],
+          "communication_category": "Synchronize high-level plan",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "request_action",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_002"
+        }
+      ]
+    },
+    {
+      "conversation_id": "conv_003",
+      "time_range": [
+        21.94,
+        24.26
+      ],
+      "action_window": [
+        21.94,
+        29.26
+      ],
+      "follow_label": "unclear",
+      "collapsed": false,
+      "sentences": [
+        {
+          "speaker": "red_agent",
+          "text": "I thought we were supposed to go back over.",
+          "time_range": [
+            21.94,
+            24.26
+          ],
+          "communication_category": "Synchronize low-level plan",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "request_action",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "overlap": true,
+          "alt_text": "Backwards, backwards.",
+          "conversation_id": "conv_003"
+        },
+        {
+          "speaker": "blue_agent",
+          "text": "Backwards, backwards.",
+          "time_range": [
+            22.7,
+            24.02
+          ],
+          "communication_category": "Synchronize low-level plan",
+          "conversation_role": "response",
+          "communication_function": "share_information",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "overlap": true,
+          "alt_text": "I thought we were supposed to go back over.",
+          "conversation_id": "conv_003"
+        }
+      ]
+    },
+    {
+      "conversation_id": "conv_004",
+      "time_range": [
+        30.86,
+        32.84
+      ],
+      "action_window": [
+        30.86,
+        37.84
+      ],
+      "follow_label": "unclear",
+      "collapsed": false,
+      "sentences": [
+        {
+          "speaker": "blue_agent",
+          "text": "Let's get that triangle first.",
+          "time_range": [
+            30.86,
+            32.84
+          ],
+          "communication_category": "Synchronize high-level plan",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "suggest_plan",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_004"
+        }
+      ]
+    },
+    {
+      "conversation_id": "conv_005",
+      "time_range": [
+        36.22,
+        44.52
+      ],
+      "action_window": [
+        36.22,
+        49.52
+      ],
+      "follow_label": "unclear",
+      "collapsed": true,
+      "sentences": [
+        {
+          "speaker": "red_agent",
+          "text": "That was pretty...",
+          "time_range": [
+            36.22,
+            43.66
+          ],
+          "communication_category": "knowledge share",
+          "conversation_role": "response",
+          "communication_function": "share_information",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_005"
+        },
+        {
+          "speaker": "blue_agent",
+          "text": "Oh, wait, no.",
+          "time_range": [
+            43.66,
+            44.52
+          ],
+          "communication_category": "Announce error & replan",
+          "conversation_role": "response",
+          "communication_function": "refuse",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "recovered": true,
+          "alt_text": "That was pretty... Oh, wait, no.",
+          "conversation_id": "conv_005"
+        }
+      ]
+    },
+    {
+      "conversation_id": "conv_006",
+      "time_range": [
+        43.68,
+        44.48
+      ],
+      "action_window": [
+        43.68,
+        49.48
+      ],
+      "follow_label": "unclear",
+      "collapsed": false,
+      "sentences": [
+        {
+          "speaker": "blue_agent",
+          "text": "Turn, turn.",
+          "time_range": [
+            43.68,
+            44.48
+          ],
+          "communication_category": "knowledge share",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "request_action",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "recovered": true,
+          "alt_text": "Oh, wait, no.",
+          "conversation_id": "conv_006"
+        }
+      ]
+    },
+    {
+      "conversation_id": "conv_007",
+      "time_range": [
+        44.56,
+        45.42
+      ],
+      "action_window": [
+        44.56,
+        50.42
+      ],
+      "follow_label": "unclear",
+      "collapsed": false,
+      "sentences": [
+        {
+          "speaker": "blue_agent",
+          "text": "There we go.",
+          "time_range": [
+            44.56,
+            45.42
+          ],
+          "communication_category": "Synchronize low-level plan",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "request_action",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_007"
+        }
+      ]
+    },
+    {
+      "conversation_id": "conv_008",
+      "time_range": [
+        45.78,
+        47.58
+      ],
+      "action_window": [
+        45.78,
+        52.58
+      ],
+      "follow_label": "unclear",
+      "collapsed": false,
+      "sentences": [
+        {
+          "speaker": "blue_agent",
+          "text": "Just keep going that way.",
+          "time_range": [
+            45.78,
+            47.58
+          ],
+          "communication_category": "Synchronize low-level plan",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "request_action",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_008"
+        },
+        {
+          "speaker": "red_agent",
+          "text": "Wait.",
+          "time_range": [
+            46.1,
+            46.8
+          ],
+          "communication_category": "Announce error & replan",
+          "conversation_role": "response",
+          "communication_function": "revise_plan",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "overlap": true,
+          "recovered": true,
+          "alt_text": "Just keep going that way.",
+          "conversation_id": "conv_008"
+        }
+      ]
+    },
+    {
+      "conversation_id": "conv_009",
+      "time_range": [
+        48.48,
+        51.14
+      ],
+      "action_window": [
+        48.48,
+        56.14
+      ],
+      "follow_label": "unclear",
+      "collapsed": false,
+      "sentences": [
+        {
+          "speaker": "blue_agent",
+          "text": "Go down.",
+          "time_range": [
+            48.48,
+            49.52
+          ],
+          "communication_category": "Synchronize low-level plan",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "request_action",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_009"
+        },
+        {
+          "speaker": "blue_agent",
+          "text": "Are you supposed to...",
+          "time_range": [
+            49.02,
+            50.58
+          ],
+          "communication_category": "Synchronize low-level plan",
+          "conversation_role": "response",
+          "communication_function": "share_information",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "recovered": true,
+          "alt_text": "Are you supposed to... Okay.",
+          "conversation_id": "conv_009"
+        },
+        {
+          "speaker": "red_agent",
+          "text": "Okay.",
+          "time_range": [
+            50.58,
+            51.14
+          ],
+          "communication_category": "confirmation",
+          "conversation_role": "response",
+          "communication_function": "acknowledge",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": true,
+          "conversation_id": "conv_009"
+        }
+      ]
+    },
+    {
+      "conversation_id": "conv_010",
+      "time_range": [
+        53.4,
+        58.32
+      ],
+      "action_window": [
+        53.4,
+        63.32
+      ],
+      "follow_label": "unclear",
+      "collapsed": false,
+      "sentences": [
+        {
+          "speaker": "red_agent",
+          "text": "What am I doing?",
+          "time_range": [
+            53.4,
+            54.24
+          ],
+          "communication_category": "knowledge share",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "ask_information",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_010"
+        },
+        {
+          "speaker": "blue_agent",
+          "text": "Now go down.",
+          "time_range": [
+            54.96,
+            58.32
+          ],
+          "communication_category": "Synchronize low-level plan",
+          "conversation_role": "response",
+          "communication_function": "refuse",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_010"
+        }
+      ]
+    },
+    {
+      "conversation_id": "conv_011",
+      "time_range": [
+        58.58,
+        64.84
+      ],
+      "action_window": [
+        58.58,
+        69.84
+      ],
+      "follow_label": "unclear",
+      "collapsed": false,
+      "sentences": [
+        {
+          "speaker": "red_agent",
+          "text": "How do we go down?",
+          "time_range": [
+            58.58,
+            60.42
+          ],
+          "communication_category": "Synchronize low-level plan",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "request_action",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_011"
+        },
+        {
+          "speaker": "red_agent",
+          "text": "I'm so terrible at this, bro.",
+          "time_range": [
+            62.94,
+            64.84
+          ],
+          "communication_category": "knowledge share",
+          "conversation_role": "response",
+          "communication_function": "share_information",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "overlap": true,
+          "alt_text": "Let's bring this at the bottom.",
+          "conversation_id": "conv_011"
+        }
+      ]
+    },
+    {
+      "conversation_id": "conv_012",
+      "time_range": [
+        63.52,
+        64.98
+      ],
+      "action_window": [
+        63.52,
+        69.98
+      ],
+      "follow_label": "unclear",
+      "collapsed": false,
+      "sentences": [
+        {
+          "speaker": "blue_agent",
+          "text": "Let's bring this at the bottom.",
+          "time_range": [
+            63.52,
+            64.98
+          ],
+          "communication_category": "Synchronize high-level plan",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "suggest_plan",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "overlap": true,
+          "alt_text": "I'm so terrible at this, bro.",
+          "conversation_id": "conv_012"
+        }
+      ]
+    },
+    {
+      "conversation_id": "conv_013",
+      "time_range": [
+        65.18,
+        66.52
+      ],
+      "action_window": [
+        65.18,
+        71.52
+      ],
+      "follow_label": "unclear",
+      "collapsed": false,
+      "sentences": [
+        {
+          "speaker": "blue_agent",
+          "text": "Yeah, this is good.",
+          "time_range": [
+            65.18,
+            66.52
+          ],
+          "communication_category": "Synchronize high-level plan",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "request_action",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_013"
+        }
+      ]
+    },
+    {
+      "conversation_id": "conv_014",
+      "time_range": [
+        84.04,
+        89.16
+      ],
+      "action_window": [
+        84.04,
+        94.16
+      ],
+      "follow_label": "unclear",
+      "collapsed": false,
+      "sentences": [
+        {
+          "speaker": "blue_agent",
+          "text": "Let's put this one in the middle.",
+          "time_range": [
+            84.04,
+            85.52
+          ],
+          "communication_category": "Synchronize high-level plan",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "suggest_plan",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_014"
+        },
+        {
+          "speaker": "blue_agent",
+          "text": "That box might be in the way.",
+          "time_range": [
+            87.38,
+            89.16
+          ],
+          "communication_category": "knowledge share",
+          "conversation_role": "response",
+          "communication_function": "share_information",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_014"
+        }
+      ]
+    },
+    {
+      "conversation_id": "conv_015",
+      "time_range": [
+        91.06,
+        91.86
+      ],
+      "action_window": [
+        91.06,
+        96.86
+      ],
+      "follow_label": "unclear",
+      "collapsed": false,
+      "sentences": [
+        {
+          "speaker": "blue_agent",
+          "text": "I'll go up.",
+          "time_range": [
+            91.06,
+            91.86
+          ],
+          "communication_category": "knowledge share",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "promise",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_015"
+        }
+      ]
+    },
+    {
+      "conversation_id": "conv_016",
+      "time_range": [
+        92.0,
+        96.2
+      ],
+      "action_window": [
+        92.0,
+        101.2
+      ],
+      "follow_label": "unclear",
+      "collapsed": false,
+      "sentences": [
+        {
+          "speaker": "blue_agent",
+          "text": "Can you turn clockwise?",
+          "time_range": [
+            92.0,
+            93.48
+          ],
+          "communication_category": "knowledge share",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "request_action",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_016"
+        },
+        {
+          "speaker": "blue_agent",
+          "text": "Down.",
+          "time_range": [
+            94.3,
+            94.54
+          ],
+          "communication_category": "knowledge share",
+          "conversation_role": "response",
+          "communication_function": "share_information",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "overlap": true,
+          "recovered": true,
+          "alt_text": "No, clockwise.",
+          "conversation_id": "conv_016"
+        },
+        {
+          "speaker": "red_agent",
+          "text": "No, clockwise.",
+          "time_range": [
+            94.34,
+            95.16
+          ],
+          "communication_category": "knowledge share",
+          "conversation_role": "response",
+          "communication_function": "refuse",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_016"
+        },
+        {
+          "speaker": "red_agent",
+          "text": "No, clockwise.",
+          "time_range": [
+            95.52,
+            96.2
+          ],
+          "communication_category": "knowledge share",
+          "conversation_role": "response",
+          "communication_function": "refuse",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_016"
+        }
+      ]
+    },
+    {
+      "conversation_id": "conv_017",
+      "time_range": [
+        98.96,
+        105.26
+      ],
+      "action_window": [
+        98.96,
+        110.26
+      ],
+      "follow_label": "unclear",
+      "collapsed": false,
+      "sentences": [
+        {
+          "speaker": "blue_agent",
+          "text": "There we go.",
+          "time_range": [
+            98.96,
+            100.26
+          ],
+          "communication_category": "knowledge share",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "request_action",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_017"
+        },
+        {
+          "speaker": "blue_agent",
+          "text": "Not doing bad here.",
+          "time_range": [
+            102.44,
+            105.26
+          ],
+          "communication_category": "knowledge share",
+          "conversation_role": "response",
+          "communication_function": "refuse",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_017"
+        }
+      ]
+    },
+    {
+      "conversation_id": "conv_018",
+      "time_range": [
+        117.46,
+        118.72
+      ],
+      "action_window": [
+        117.46,
+        123.72
+      ],
+      "follow_label": "unclear",
+      "collapsed": true,
+      "sentences": [
+        {
+          "speaker": "red_agent",
+          "text": "Wait, how do you go that way?",
+          "time_range": [
+            117.46,
+            118.72
+          ],
+          "communication_category": "Announce error & replan",
+          "conversation_role": "response",
+          "communication_function": "revise_plan",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_018"
+        }
+      ]
+    },
+    {
+      "conversation_id": "conv_019",
+      "time_range": [
+        121.38,
+        125.7
+      ],
+      "action_window": [
+        121.38,
+        130.7
+      ],
+      "follow_label": "unclear",
+      "collapsed": false,
+      "sentences": [
+        {
+          "speaker": "blue_agent",
+          "text": "Go a little left and up.",
+          "time_range": [
+            121.38,
+            122.88
+          ],
+          "communication_category": "Synchronize low-level plan",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "request_action",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_019"
+        },
+        {
+          "speaker": "blue_agent",
+          "text": "Yeah, now turn.",
+          "time_range": [
+            124.14,
+            125.7
+          ],
+          "communication_category": "Synchronize low-level plan",
+          "conversation_role": "response",
+          "communication_function": "refuse",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_019"
+        }
+      ]
+    },
+    {
+      "conversation_id": "conv_020",
+      "time_range": [
+        126.98,
+        127.78
+      ],
+      "action_window": [
+        126.98,
+        132.78
+      ],
+      "follow_label": "unclear",
+      "collapsed": true,
+      "sentences": [
+        {
+          "speaker": "blue_agent",
+          "text": "Backwards.",
+          "time_range": [
+            126.98,
+            127.78
+          ],
+          "communication_category": "Synchronize low-level plan",
+          "conversation_role": "response",
+          "communication_function": "share_information",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_020"
+        }
+      ]
+    },
+    {
+      "conversation_id": "conv_021",
+      "time_range": [
+        130.64,
+        132.74
+      ],
+      "action_window": [
+        130.64,
+        137.74
+      ],
+      "follow_label": "unclear",
+      "collapsed": false,
+      "sentences": [
+        {
+          "speaker": "blue_agent",
+          "text": "You can hold it.",
+          "time_range": [
+            130.64,
+            132.06
+          ],
+          "communication_category": "Synchronize low-level plan",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "request_action",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_021"
+        },
+        {
+          "speaker": "blue_agent",
+          "text": "Yeah.",
+          "time_range": [
+            132.34,
+            132.74
+          ],
+          "communication_category": "confirmation",
+          "conversation_role": "response",
+          "communication_function": "acknowledge",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": true,
+          "conversation_id": "conv_021"
+        }
+      ]
+    }
+  ],
+  "paragraphs": [
+    {
+      "time_range": [
+        3.2,
+        5.72
+      ],
+      "communication_category": "knowledge share",
+      "follow_label": "unclear",
+      "action_window": [
+        3.2,
+        10.72
+      ],
+      "sentences": [
+        {
+          "speaker": "blue_agent",
+          "text": "Okay, so it looks like there's a barrier.",
+          "time_range": [
+            3.2,
+            5.72
+          ],
+          "communication_category": "knowledge share",
+          "conversation_role": "response",
+          "communication_function": "share_information",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_000"
+        }
+      ]
+    },
+    {
+      "time_range": [
+        5.72,
+        7.78
+      ],
+      "communication_category": "knowledge share",
+      "follow_label": "unclear",
+      "action_window": [
+        5.72,
+        12.78
+      ],
+      "sentences": [
+        {
+          "speaker": "blue_agent",
+          "text": "Can you step on that red thing?",
+          "time_range": [
+            5.72,
+            7.78
+          ],
+          "communication_category": "knowledge share",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "request_action",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_001"
+        }
+      ]
+    },
+    {
+      "time_range": [
+        15.3,
+        20.6
+      ],
+      "communication_category": "Synchronize high-level plan",
+      "follow_label": "unclear",
+      "action_window": [
+        15.3,
+        25.6
+      ],
+      "sentences": [
+        {
+          "speaker": "blue_agent",
+          "text": "Let's move that out of the way.",
+          "time_range": [
+            15.3,
+            20.6
+          ],
+          "communication_category": "Synchronize high-level plan",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "request_action",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_002"
+        }
+      ]
+    },
+    {
+      "time_range": [
+        21.94,
+        24.26
+      ],
+      "communication_category": "Synchronize low-level plan",
+      "follow_label": "unclear",
+      "action_window": [
+        21.94,
+        29.26
+      ],
+      "sentences": [
+        {
+          "speaker": "red_agent",
+          "text": "I thought we were supposed to go back over.",
+          "time_range": [
+            21.94,
+            24.26
+          ],
+          "communication_category": "Synchronize low-level plan",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "request_action",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "overlap": true,
+          "alt_text": "Backwards, backwards.",
+          "conversation_id": "conv_003"
+        },
+        {
+          "speaker": "blue_agent",
+          "text": "Backwards, backwards.",
+          "time_range": [
+            22.7,
+            24.02
+          ],
+          "communication_category": "Synchronize low-level plan",
+          "conversation_role": "response",
+          "communication_function": "share_information",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "overlap": true,
+          "alt_text": "I thought we were supposed to go back over.",
+          "conversation_id": "conv_003"
+        }
+      ]
+    },
+    {
+      "time_range": [
+        30.86,
+        32.84
+      ],
+      "communication_category": "Synchronize high-level plan",
+      "follow_label": "unclear",
+      "action_window": [
+        30.86,
+        37.84
+      ],
+      "sentences": [
+        {
+          "speaker": "blue_agent",
+          "text": "Let's get that triangle first.",
+          "time_range": [
+            30.86,
+            32.84
+          ],
+          "communication_category": "Synchronize high-level plan",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "suggest_plan",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_004"
+        }
+      ]
+    },
+    {
+      "time_range": [
+        36.22,
+        44.52
+      ],
+      "communication_category": "knowledge share",
+      "follow_label": "unclear",
+      "action_window": [
+        36.22,
+        49.52
+      ],
+      "sentences": [
+        {
+          "speaker": "red_agent",
+          "text": "That was pretty...",
+          "time_range": [
+            36.22,
+            43.66
+          ],
+          "communication_category": "knowledge share",
+          "conversation_role": "response",
+          "communication_function": "share_information",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_005"
+        },
+        {
+          "speaker": "blue_agent",
+          "text": "Oh, wait, no.",
+          "time_range": [
+            43.66,
+            44.52
+          ],
+          "communication_category": "Announce error & replan",
+          "conversation_role": "response",
+          "communication_function": "refuse",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "recovered": true,
+          "alt_text": "That was pretty... Oh, wait, no.",
+          "conversation_id": "conv_005"
+        }
+      ]
+    },
+    {
+      "time_range": [
+        43.68,
+        44.48
+      ],
+      "communication_category": "knowledge share",
+      "follow_label": "unclear",
+      "action_window": [
+        43.68,
+        49.48
+      ],
+      "sentences": [
+        {
+          "speaker": "blue_agent",
+          "text": "Turn, turn.",
+          "time_range": [
+            43.68,
+            44.48
+          ],
+          "communication_category": "knowledge share",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "request_action",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "recovered": true,
+          "alt_text": "Oh, wait, no.",
+          "conversation_id": "conv_006"
+        }
+      ]
+    },
+    {
+      "time_range": [
+        44.56,
+        45.42
+      ],
+      "communication_category": "Synchronize low-level plan",
+      "follow_label": "unclear",
+      "action_window": [
+        44.56,
+        50.42
+      ],
+      "sentences": [
+        {
+          "speaker": "blue_agent",
+          "text": "There we go.",
+          "time_range": [
+            44.56,
+            45.42
+          ],
+          "communication_category": "Synchronize low-level plan",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "request_action",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_007"
+        }
+      ]
+    },
+    {
+      "time_range": [
+        45.78,
+        47.58
+      ],
+      "communication_category": "Synchronize low-level plan",
+      "follow_label": "unclear",
+      "action_window": [
+        45.78,
+        52.58
+      ],
+      "sentences": [
+        {
+          "speaker": "blue_agent",
+          "text": "Just keep going that way.",
+          "time_range": [
+            45.78,
+            47.58
+          ],
+          "communication_category": "Synchronize low-level plan",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "request_action",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_008"
+        },
+        {
+          "speaker": "red_agent",
+          "text": "Wait.",
+          "time_range": [
+            46.1,
+            46.8
+          ],
+          "communication_category": "Announce error & replan",
+          "conversation_role": "response",
+          "communication_function": "revise_plan",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "overlap": true,
+          "recovered": true,
+          "alt_text": "Just keep going that way.",
+          "conversation_id": "conv_008"
+        }
+      ]
+    },
+    {
+      "time_range": [
+        48.48,
+        51.14
+      ],
+      "communication_category": "Synchronize low-level plan",
+      "follow_label": "unclear",
+      "action_window": [
+        48.48,
+        56.14
+      ],
+      "sentences": [
+        {
+          "speaker": "blue_agent",
+          "text": "Go down.",
+          "time_range": [
+            48.48,
+            49.52
+          ],
+          "communication_category": "Synchronize low-level plan",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "request_action",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_009"
+        },
+        {
+          "speaker": "blue_agent",
+          "text": "Are you supposed to...",
+          "time_range": [
+            49.02,
+            50.58
+          ],
+          "communication_category": "Synchronize low-level plan",
+          "conversation_role": "response",
+          "communication_function": "share_information",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "recovered": true,
+          "alt_text": "Are you supposed to... Okay.",
+          "conversation_id": "conv_009"
+        },
+        {
+          "speaker": "red_agent",
+          "text": "Okay.",
+          "time_range": [
+            50.58,
+            51.14
+          ],
+          "communication_category": "confirmation",
+          "conversation_role": "response",
+          "communication_function": "acknowledge",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": true,
+          "conversation_id": "conv_009"
+        }
+      ]
+    },
+    {
+      "time_range": [
+        53.4,
+        58.32
+      ],
+      "communication_category": "knowledge share",
+      "follow_label": "unclear",
+      "action_window": [
+        53.4,
+        63.32
+      ],
+      "sentences": [
+        {
+          "speaker": "red_agent",
+          "text": "What am I doing?",
+          "time_range": [
+            53.4,
+            54.24
+          ],
+          "communication_category": "knowledge share",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "ask_information",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_010"
+        },
+        {
+          "speaker": "blue_agent",
+          "text": "Now go down.",
+          "time_range": [
+            54.96,
+            58.32
+          ],
+          "communication_category": "Synchronize low-level plan",
+          "conversation_role": "response",
+          "communication_function": "refuse",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_010"
+        }
+      ]
+    },
+    {
+      "time_range": [
+        58.58,
+        64.84
+      ],
+      "communication_category": "Synchronize low-level plan",
+      "follow_label": "unclear",
+      "action_window": [
+        58.58,
+        69.84
+      ],
+      "sentences": [
+        {
+          "speaker": "red_agent",
+          "text": "How do we go down?",
+          "time_range": [
+            58.58,
+            60.42
+          ],
+          "communication_category": "Synchronize low-level plan",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "request_action",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_011"
+        },
+        {
+          "speaker": "red_agent",
+          "text": "I'm so terrible at this, bro.",
+          "time_range": [
+            62.94,
+            64.84
+          ],
+          "communication_category": "knowledge share",
+          "conversation_role": "response",
+          "communication_function": "share_information",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "overlap": true,
+          "alt_text": "Let's bring this at the bottom.",
+          "conversation_id": "conv_011"
+        }
+      ]
+    },
+    {
+      "time_range": [
+        63.52,
+        64.98
+      ],
+      "communication_category": "Synchronize high-level plan",
+      "follow_label": "unclear",
+      "action_window": [
+        63.52,
+        69.98
+      ],
+      "sentences": [
+        {
+          "speaker": "blue_agent",
+          "text": "Let's bring this at the bottom.",
+          "time_range": [
+            63.52,
+            64.98
+          ],
+          "communication_category": "Synchronize high-level plan",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "suggest_plan",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "overlap": true,
+          "alt_text": "I'm so terrible at this, bro.",
+          "conversation_id": "conv_012"
+        }
+      ]
+    },
+    {
+      "time_range": [
+        65.18,
+        66.52
+      ],
+      "communication_category": "Synchronize high-level plan",
+      "follow_label": "unclear",
+      "action_window": [
+        65.18,
+        71.52
+      ],
+      "sentences": [
+        {
+          "speaker": "blue_agent",
+          "text": "Yeah, this is good.",
+          "time_range": [
+            65.18,
+            66.52
+          ],
+          "communication_category": "Synchronize high-level plan",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "request_action",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_013"
+        }
+      ]
+    },
+    {
+      "time_range": [
+        84.04,
+        89.16
+      ],
+      "communication_category": "Synchronize high-level plan",
+      "follow_label": "unclear",
+      "action_window": [
+        84.04,
+        94.16
+      ],
+      "sentences": [
+        {
+          "speaker": "blue_agent",
+          "text": "Let's put this one in the middle.",
+          "time_range": [
+            84.04,
+            85.52
+          ],
+          "communication_category": "Synchronize high-level plan",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "suggest_plan",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_014"
+        },
+        {
+          "speaker": "blue_agent",
+          "text": "That box might be in the way.",
+          "time_range": [
+            87.38,
+            89.16
+          ],
+          "communication_category": "knowledge share",
+          "conversation_role": "response",
+          "communication_function": "share_information",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_014"
+        }
+      ]
+    },
+    {
+      "time_range": [
+        91.06,
+        91.86
+      ],
+      "communication_category": "knowledge share",
+      "follow_label": "unclear",
+      "action_window": [
+        91.06,
+        96.86
+      ],
+      "sentences": [
+        {
+          "speaker": "blue_agent",
+          "text": "I'll go up.",
+          "time_range": [
+            91.06,
+            91.86
+          ],
+          "communication_category": "knowledge share",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "promise",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_015"
+        }
+      ]
+    },
+    {
+      "time_range": [
+        92.0,
+        96.2
+      ],
+      "communication_category": "knowledge share",
+      "follow_label": "unclear",
+      "action_window": [
+        92.0,
+        101.2
+      ],
+      "sentences": [
+        {
+          "speaker": "blue_agent",
+          "text": "Can you turn clockwise?",
+          "time_range": [
+            92.0,
+            93.48
+          ],
+          "communication_category": "knowledge share",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "request_action",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_016"
+        },
+        {
+          "speaker": "blue_agent",
+          "text": "Down.",
+          "time_range": [
+            94.3,
+            94.54
+          ],
+          "communication_category": "knowledge share",
+          "conversation_role": "response",
+          "communication_function": "share_information",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "overlap": true,
+          "recovered": true,
+          "alt_text": "No, clockwise.",
+          "conversation_id": "conv_016"
+        },
+        {
+          "speaker": "red_agent",
+          "text": "No, clockwise.",
+          "time_range": [
+            94.34,
+            95.16
+          ],
+          "communication_category": "knowledge share",
+          "conversation_role": "response",
+          "communication_function": "refuse",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_016"
+        },
+        {
+          "speaker": "red_agent",
+          "text": "No, clockwise.",
+          "time_range": [
+            95.52,
+            96.2
+          ],
+          "communication_category": "knowledge share",
+          "conversation_role": "response",
+          "communication_function": "refuse",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_016"
+        }
+      ]
+    },
+    {
+      "time_range": [
+        98.96,
+        105.26
+      ],
+      "communication_category": "knowledge share",
+      "follow_label": "unclear",
+      "action_window": [
+        98.96,
+        110.26
+      ],
+      "sentences": [
+        {
+          "speaker": "blue_agent",
+          "text": "There we go.",
+          "time_range": [
+            98.96,
+            100.26
+          ],
+          "communication_category": "knowledge share",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "request_action",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_017"
+        },
+        {
+          "speaker": "blue_agent",
+          "text": "Not doing bad here.",
+          "time_range": [
+            102.44,
+            105.26
+          ],
+          "communication_category": "knowledge share",
+          "conversation_role": "response",
+          "communication_function": "refuse",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_017"
+        }
+      ]
+    },
+    {
+      "time_range": [
+        117.46,
+        118.72
+      ],
+      "communication_category": "Announce error & replan",
+      "follow_label": "unclear",
+      "action_window": [
+        117.46,
+        123.72
+      ],
+      "sentences": [
+        {
+          "speaker": "red_agent",
+          "text": "Wait, how do you go that way?",
+          "time_range": [
+            117.46,
+            118.72
+          ],
+          "communication_category": "Announce error & replan",
+          "conversation_role": "response",
+          "communication_function": "revise_plan",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_018"
+        }
+      ]
+    },
+    {
+      "time_range": [
+        121.38,
+        125.7
+      ],
+      "communication_category": "Synchronize low-level plan",
+      "follow_label": "unclear",
+      "action_window": [
+        121.38,
+        130.7
+      ],
+      "sentences": [
+        {
+          "speaker": "blue_agent",
+          "text": "Go a little left and up.",
+          "time_range": [
+            121.38,
+            122.88
+          ],
+          "communication_category": "Synchronize low-level plan",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "request_action",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_019"
+        },
+        {
+          "speaker": "blue_agent",
+          "text": "Yeah, now turn.",
+          "time_range": [
+            124.14,
+            125.7
+          ],
+          "communication_category": "Synchronize low-level plan",
+          "conversation_role": "response",
+          "communication_function": "refuse",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_019"
+        }
+      ]
+    },
+    {
+      "time_range": [
+        126.98,
+        127.78
+      ],
+      "communication_category": "Synchronize low-level plan",
+      "follow_label": "unclear",
+      "action_window": [
+        126.98,
+        132.78
+      ],
+      "sentences": [
+        {
+          "speaker": "blue_agent",
+          "text": "Backwards.",
+          "time_range": [
+            126.98,
+            127.78
+          ],
+          "communication_category": "Synchronize low-level plan",
+          "conversation_role": "response",
+          "communication_function": "share_information",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_020"
+        }
+      ]
+    },
+    {
+      "time_range": [
+        130.64,
+        132.74
+      ],
+      "communication_category": "Synchronize low-level plan",
+      "follow_label": "unclear",
+      "action_window": [
+        130.64,
+        137.74
+      ],
+      "sentences": [
+        {
+          "speaker": "blue_agent",
+          "text": "You can hold it.",
+          "time_range": [
+            130.64,
+            132.06
+          ],
+          "communication_category": "Synchronize low-level plan",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "request_action",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_021"
+        },
+        {
+          "speaker": "blue_agent",
+          "text": "Yeah.",
+          "time_range": [
+            132.34,
+            132.74
+          ],
+          "communication_category": "confirmation",
+          "conversation_role": "response",
+          "communication_function": "acknowledge",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": true,
+          "conversation_id": "conv_021"
+        }
+      ]
+    }
+  ],
+  "action_episodes": [
+    {
+      "action_episode_id": "blue_agent_action_episode_001",
+      "agent": "blue_agent",
+      "time_range": [
+        0.91,
+        1.41
+      ],
+      "step_range": [
+        10,
+        15
+      ],
+      "title": "Goes left up"
+    },
+    {
+      "action_episode_id": "blue_agent_action_episode_002",
+      "agent": "blue_agent",
+      "time_range": [
+        1.41,
+        2.12
+      ],
+      "step_range": [
+        15,
+        22
+      ],
+      "title": "Goes up"
+    },
+    {
+      "action_episode_id": "blue_agent_action_episode_003",
+      "agent": "blue_agent",
+      "time_range": [
+        2.53,
+        3.84
+      ],
+      "step_range": [
+        26,
+        39
+      ],
+      "title": "Goes left up"
+    },
+    {
+      "action_episode_id": "blue_agent_action_episode_004",
+      "agent": "blue_agent",
+      "time_range": [
+        3.84,
+        6.36
+      ],
+      "step_range": [
+        39,
+        64
+      ],
+      "title": "Goes up"
+    },
+    {
+      "action_episode_id": "blue_agent_action_episode_005",
+      "agent": "blue_agent",
+      "time_range": [
+        6.36,
+        7.37
+      ],
+      "step_range": [
+        64,
+        74
+      ],
+      "title": "Goes left up"
+    },
+    {
+      "action_episode_id": "blue_agent_action_episode_006",
+      "agent": "blue_agent",
+      "time_range": [
+        9.29,
+        11.41
+      ],
+      "step_range": [
+        93,
+        114
+      ],
+      "title": "Goes left"
+    },
+    {
+      "action_episode_id": "blue_agent_action_episode_007",
+      "agent": "blue_agent",
+      "time_range": [
+        11.92,
+        16.97
+      ],
+      "step_range": [
+        119,
+        169
+      ],
+      "title": "Goes left up"
+    },
+    {
+      "action_episode_id": "blue_agent_action_episode_008",
+      "agent": "blue_agent",
+      "time_range": [
+        16.97,
+        18.08
+      ],
+      "step_range": [
+        169,
+        180
+      ],
+      "title": "Goes right up"
+    },
+    {
+      "action_episode_id": "blue_agent_action_episode_009",
+      "agent": "blue_agent",
+      "time_range": [
+        18.18,
+        20.91
+      ],
+      "step_range": [
+        181,
+        208
+      ],
+      "title": "Waits for red agent"
+    },
+    {
+      "action_episode_id": "blue_agent_action_episode_010",
+      "agent": "blue_agent",
+      "time_range": [
+        23.24,
+        25.76
+      ],
+      "step_range": [
+        231,
+        256
+      ],
+      "title": "Moves the large grey square down"
+    },
+    {
+      "action_episode_id": "blue_agent_action_episode_011",
+      "agent": "blue_agent",
+      "time_range": [
+        25.76,
+        26.37
+      ],
+      "step_range": [
+        256,
+        262
+      ],
+      "title": "Moves the large grey square left down"
+    },
+    {
+      "action_episode_id": "blue_agent_action_episode_012",
+      "agent": "blue_agent",
+      "time_range": [
+        26.57,
+        27.28
+      ],
+      "step_range": [
+        264,
+        271
+      ],
+      "title": "Goes right"
+    },
+    {
+      "action_episode_id": "blue_agent_action_episode_013",
+      "agent": "blue_agent",
+      "time_range": [
+        27.28,
+        30.91
+      ],
+      "step_range": [
+        271,
+        307
+      ],
+      "title": "Goes right up"
+    },
+    {
+      "action_episode_id": "blue_agent_action_episode_014",
+      "agent": "blue_agent",
+      "time_range": [
+        30.91,
+        31.72
+      ],
+      "step_range": [
+        307,
+        315
+      ],
+      "title": "Goes left up"
+    },
+    {
+      "action_episode_id": "blue_agent_action_episode_015",
+      "agent": "blue_agent",
+      "time_range": [
+        31.72,
+        32.23
+      ],
+      "step_range": [
+        315,
+        320
+      ],
+      "title": "Goes left"
+    },
+    {
+      "action_episode_id": "blue_agent_action_episode_016",
+      "agent": "blue_agent",
+      "time_range": [
+        32.23,
+        33.04
+      ],
+      "step_range": [
+        320,
+        328
+      ],
+      "title": "Goes left up"
+    },
+    {
+      "action_episode_id": "blue_agent_action_episode_017",
+      "agent": "blue_agent",
+      "time_range": [
+        33.04,
+        33.84
+      ],
+      "step_range": [
+        328,
+        336
+      ],
+      "title": "Goes up"
+    },
+    {
+      "action_episode_id": "blue_agent_action_episode_018",
+      "agent": "blue_agent",
+      "time_range": [
+        33.84,
+        35.56
+      ],
+      "step_range": [
+        336,
+        353
+      ],
+      "title": "Goes left up"
+    },
+    {
+      "action_episode_id": "blue_agent_action_episode_019",
+      "agent": "blue_agent",
+      "time_range": [
+        35.56,
+        37.79
+      ],
+      "step_range": [
+        353,
+        375
+      ],
+      "title": "Goes left down"
+    },
+    {
+      "action_episode_id": "blue_agent_action_episode_020",
+      "agent": "blue_agent",
+      "time_range": [
+        37.79,
+        38.59
+      ],
+      "step_range": [
+        375,
+        383
+      ],
+      "title": "Goes up"
+    },
+    {
+      "action_episode_id": "blue_agent_action_episode_021",
+      "agent": "blue_agent",
+      "time_range": [
+        38.69,
+        41.62
+      ],
+      "step_range": [
+        384,
+        413
+      ],
+      "title": "Waits for red agent"
+    },
+    {
+      "action_episode_id": "blue_agent_action_episode_022",
+      "agent": "blue_agent",
+      "time_range": [
+        41.93,
+        42.33
+      ],
+      "step_range": [
+        416,
+        420
+      ],
+      "title": "Rotates the large green triangle counterclockwise"
+    },
+    {
+      "action_episode_id": "blue_agent_action_episode_023",
+      "agent": "blue_agent",
+      "time_range": [
+        42.33,
+        43.44
+      ],
+      "step_range": [
+        420,
+        431
+      ],
+      "title": "Moves the large green triangle right"
+    },
+    {
+      "action_episode_id": "blue_agent_action_episode_024",
+      "agent": "blue_agent",
+      "time_range": [
+        43.44,
+        44.55
+      ],
+      "step_range": [
+        431,
+        442
+      ],
+      "title": "Rotates the large green triangle counterclockwise"
+    },
+    {
+      "action_episode_id": "blue_agent_action_episode_025",
+      "agent": "blue_agent",
+      "time_range": [
+        44.55,
+        45.77
+      ],
+      "step_range": [
+        442,
+        454
+      ],
+      "title": "Moves the large green triangle right down"
+    },
+    {
+      "action_episode_id": "blue_agent_action_episode_026",
+      "agent": "blue_agent",
+      "time_range": [
+        45.87,
+        46.47
+      ],
+      "step_range": [
+        455,
+        461
+      ],
+      "title": "Waits for red agent"
+    },
+    {
+      "action_episode_id": "blue_agent_action_episode_027",
+      "agent": "blue_agent",
+      "time_range": [
+        46.57,
+        48.09
+      ],
+      "step_range": [
+        462,
+        477
+      ],
+      "title": "Moves the large green triangle right"
+    },
+    {
+      "action_episode_id": "blue_agent_action_episode_028",
+      "agent": "blue_agent",
+      "time_range": [
+        48.6,
+        49.61
+      ],
+      "step_range": [
+        482,
+        492
+      ],
+      "title": "Rotates the large green triangle clockwise"
+    },
+    {
+      "action_episode_id": "blue_agent_action_episode_029",
+      "agent": "blue_agent",
+      "time_range": [
+        49.61,
+        50.01
+      ],
+      "step_range": [
+        492,
+        496
+      ],
+      "title": "Moves the large green triangle down"
+    },
+    {
+      "action_episode_id": "blue_agent_action_episode_030",
+      "agent": "blue_agent",
+      "time_range": [
+        50.01,
+        50.62
+      ],
+      "step_range": [
+        496,
+        502
+      ],
+      "title": "Rotates the large green triangle clockwise"
+    },
+    {
+      "action_episode_id": "blue_agent_action_episode_031",
+      "agent": "blue_agent",
+      "time_range": [
+        51.53,
+        52.03
+      ],
+      "step_range": [
+        511,
+        516
+      ],
+      "title": "Rotates the large green triangle counterclockwise"
+    },
+    {
+      "action_episode_id": "blue_agent_action_episode_032",
+      "agent": "blue_agent",
+      "time_range": [
+        52.03,
+        53.14
+      ],
+      "step_range": [
+        516,
+        527
+      ],
+      "title": "Moves the large green triangle down"
+    },
+    {
+      "action_episode_id": "blue_agent_action_episode_033",
+      "agent": "blue_agent",
+      "time_range": [
+        53.24,
+        54.25
+      ],
+      "step_range": [
+        528,
+        538
+      ],
+      "title": "Rotates the large green triangle counterclockwise"
+    },
+    {
+      "action_episode_id": "blue_agent_action_episode_034",
+      "agent": "blue_agent",
+      "time_range": [
+        54.25,
+        54.86
+      ],
+      "step_range": [
+        538,
+        544
+      ],
+      "title": "Moves the large green triangle right"
+    },
+    {
+      "action_episode_id": "blue_agent_action_episode_035",
+      "agent": "blue_agent",
+      "time_range": [
+        54.86,
+        55.67
+      ],
+      "step_range": [
+        544,
+        552
+      ],
+      "title": "Rotates the large green triangle clockwise"
+    },
+    {
+      "action_episode_id": "blue_agent_action_episode_036",
+      "agent": "blue_agent",
+      "time_range": [
+        55.87,
+        56.27
+      ],
+      "step_range": [
+        554,
+        558
+      ],
+      "title": "Rotates the large green triangle counterclockwise"
+    },
+    {
+      "action_episode_id": "blue_agent_action_episode_037",
+      "agent": "blue_agent",
+      "time_range": [
+        56.37,
+        57.49
+      ],
+      "step_range": [
+        559,
+        570
+      ],
+      "title": "Rotates the large green triangle clockwise"
+    },
+    {
+      "action_episode_id": "blue_agent_action_episode_038",
+      "agent": "blue_agent",
+      "time_range": [
+        57.49,
+        58.6
+      ],
+      "step_range": [
+        570,
+        581
+      ],
+      "title": "Moves the large green triangle down"
+    },
+    {
+      "action_episode_id": "blue_agent_action_episode_039",
+      "agent": "blue_agent",
+      "time_range": [
+        61.02,
+        65.57
+      ],
+      "step_range": [
+        605,
+        650
+      ],
+      "title": "Moves the large green triangle down"
+    },
+    {
+      "action_episode_id": "blue_agent_action_episode_040",
+      "agent": "blue_agent",
+      "time_range": [
+        66.17,
+        67.39
+      ],
+      "step_range": [
+        656,
+        668
+      ],
+      "title": "Goes right up"
+    },
+    {
+      "action_episode_id": "blue_agent_action_episode_041",
+      "agent": "blue_agent",
+      "time_range": [
+        67.39,
+        70.92
+      ],
+      "step_range": [
+        668,
+        703
+      ],
+      "title": "Goes right"
+    },
+    {
+      "action_episode_id": "blue_agent_action_episode_042",
+      "agent": "blue_agent",
+      "time_range": [
+        70.92,
+        71.63
+      ],
+      "step_range": [
+        703,
+        710
+      ],
+      "title": "Goes right down"
+    },
+    {
+      "action_episode_id": "blue_agent_action_episode_043",
+      "agent": "blue_agent",
+      "time_range": [
+        71.63,
+        74.66
+      ],
+      "step_range": [
+        710,
+        740
+      ],
+      "title": "Goes down"
+    },
+    {
+      "action_episode_id": "blue_agent_action_episode_044",
+      "agent": "blue_agent",
+      "time_range": [
+        74.66,
+        76.78
+      ],
+      "step_range": [
+        740,
+        761
+      ],
+      "title": "Goes left down"
+    },
+    {
+      "action_episode_id": "blue_agent_action_episode_045",
+      "agent": "blue_agent",
+      "time_range": [
+        76.88,
+        78.9
+      ],
+      "step_range": [
+        762,
+        782
+      ],
+      "title": "Waits for red agent"
+    },
+    {
+      "action_episode_id": "blue_agent_action_episode_046",
+      "agent": "blue_agent",
+      "time_range": [
+        79.31,
+        80.32
+      ],
+      "step_range": [
+        786,
+        796
+      ],
+      "title": "Moves the large blue pentagon right up"
+    },
+    {
+      "action_episode_id": "blue_agent_action_episode_047",
+      "agent": "blue_agent",
+      "time_range": [
+        80.32,
+        81.33
+      ],
+      "step_range": [
+        796,
+        806
+      ],
+      "title": "Rotates the large blue pentagon clockwise"
+    },
+    {
+      "action_episode_id": "blue_agent_action_episode_048",
+      "agent": "blue_agent",
+      "time_range": [
+        82.24,
+        85.37
+      ],
+      "step_range": [
+        815,
+        846
+      ],
+      "title": "Moves the large blue pentagon up"
+    },
+    {
+      "action_episode_id": "blue_agent_action_episode_049",
+      "agent": "blue_agent",
+      "time_range": [
+        85.37,
+        86.88
+      ],
+      "step_range": [
+        846,
+        861
+      ],
+      "title": "Rotates the large blue pentagon counterclockwise"
+    },
+    {
+      "action_episode_id": "blue_agent_action_episode_050",
+      "agent": "blue_agent",
+      "time_range": [
+        86.88,
+        90.42
+      ],
+      "step_range": [
+        861,
+        896
+      ],
+      "title": "Moves the large blue pentagon left"
+    },
+    {
+      "action_episode_id": "blue_agent_action_episode_051",
+      "agent": "blue_agent",
+      "time_range": [
+        90.42,
+        92.34
+      ],
+      "step_range": [
+        896,
+        915
+      ],
+      "title": "Moves the large blue pentagon left up"
+    },
+    {
+      "action_episode_id": "blue_agent_action_episode_052",
+      "agent": "blue_agent",
+      "time_range": [
+        92.95,
+        94.26
+      ],
+      "step_range": [
+        921,
+        934
+      ],
+      "title": "Rotates the large blue pentagon clockwise"
+    },
+    {
+      "action_episode_id": "blue_agent_action_episode_053",
+      "agent": "blue_agent",
+      "time_range": [
+        94.36,
+        95.37
+      ],
+      "step_range": [
+        935,
+        945
+      ],
+      "title": "Rotates the large blue pentagon counterclockwise"
+    },
+    {
+      "action_episode_id": "blue_agent_action_episode_054",
+      "agent": "blue_agent",
+      "time_range": [
+        95.88,
+        98.81
+      ],
+      "step_range": [
+        950,
+        979
+      ],
+      "title": "Rotates the large blue pentagon clockwise"
+    },
+    {
+      "action_episode_id": "blue_agent_action_episode_055",
+      "agent": "blue_agent",
+      "time_range": [
+        99.11,
+        105.07
+      ],
+      "step_range": [
+        982,
+        1041
+      ],
+      "title": "Goes right"
+    },
+    {
+      "action_episode_id": "blue_agent_action_episode_056",
+      "agent": "blue_agent",
+      "time_range": [
+        105.07,
+        105.58
+      ],
+      "step_range": [
+        1041,
+        1046
+      ],
+      "title": "Goes right down"
+    },
+    {
+      "action_episode_id": "blue_agent_action_episode_057",
+      "agent": "blue_agent",
+      "time_range": [
+        105.58,
+        111.03
+      ],
+      "step_range": [
+        1046,
+        1100
+      ],
+      "title": "Goes down"
+    },
+    {
+      "action_episode_id": "blue_agent_action_episode_058",
+      "agent": "blue_agent",
+      "time_range": [
+        111.13,
+        111.64
+      ],
+      "step_range": [
+        1101,
+        1106
+      ],
+      "title": "Waits for red agent"
+    },
+    {
+      "action_episode_id": "blue_agent_action_episode_059",
+      "agent": "blue_agent",
+      "time_range": [
+        111.74,
+        112.45
+      ],
+      "step_range": [
+        1107,
+        1114
+      ],
+      "title": "Rotates the large blue pentagon clockwise"
+    },
+    {
+      "action_episode_id": "blue_agent_action_episode_060",
+      "agent": "blue_agent",
+      "time_range": [
+        112.45,
+        113.25
+      ],
+      "step_range": [
+        1114,
+        1122
+      ],
+      "title": "Moves the large blue pentagon left up"
+    },
+    {
+      "action_episode_id": "blue_agent_action_episode_061",
+      "agent": "blue_agent",
+      "time_range": [
+        113.25,
+        113.86
+      ],
+      "step_range": [
+        1122,
+        1128
+      ],
+      "title": "Moves the large blue pentagon left"
+    },
+    {
+      "action_episode_id": "blue_agent_action_episode_062",
+      "agent": "blue_agent",
+      "time_range": [
+        115.28,
+        116.08
+      ],
+      "step_range": [
+        1142,
+        1150
+      ],
+      "title": "Moves the large blue pentagon right up"
+    },
+    {
+      "action_episode_id": "blue_agent_action_episode_063",
+      "agent": "blue_agent",
+      "time_range": [
+        116.08,
+        117.7
+      ],
+      "step_range": [
+        1150,
+        1166
+      ],
+      "title": "Moves the large blue pentagon up"
+    },
+    {
+      "action_episode_id": "blue_agent_action_episode_064",
+      "agent": "blue_agent",
+      "time_range": [
+        117.7,
+        118.31
+      ],
+      "step_range": [
+        1166,
+        1172
+      ],
+      "title": "Rotates the large blue pentagon counterclockwise"
+    },
+    {
+      "action_episode_id": "blue_agent_action_episode_065",
+      "agent": "blue_agent",
+      "time_range": [
+        118.31,
+        119.22
+      ],
+      "step_range": [
+        1172,
+        1181
+      ],
+      "title": "Moves the large blue pentagon right up"
+    },
+    {
+      "action_episode_id": "blue_agent_action_episode_066",
+      "agent": "blue_agent",
+      "time_range": [
+        119.22,
+        124.67
+      ],
+      "step_range": [
+        1181,
+        1235
+      ],
+      "title": "Moves the large blue pentagon up"
+    },
+    {
+      "action_episode_id": "blue_agent_action_episode_067",
+      "agent": "blue_agent",
+      "time_range": [
+        124.77,
+        125.58
+      ],
+      "step_range": [
+        1236,
+        1244
+      ],
+      "title": "Rotates the large blue pentagon counterclockwise"
+    },
+    {
+      "action_episode_id": "blue_agent_action_episode_068",
+      "agent": "blue_agent",
+      "time_range": [
+        125.99,
+        126.59
+      ],
+      "step_range": [
+        1248,
+        1254
+      ],
+      "title": "Rotates the large blue pentagon counterclockwise"
+    },
+    {
+      "action_episode_id": "blue_agent_action_episode_069",
+      "agent": "blue_agent",
+      "time_range": [
+        126.59,
+        134.37
+      ],
+      "step_range": [
+        1254,
+        1331
+      ],
+      "title": "Moves the large blue pentagon left"
+    },
+    {
+      "action_episode_id": "blue_agent_action_episode_070",
+      "agent": "blue_agent",
+      "time_range": [
+        134.37,
+        135.58
+      ],
+      "step_range": [
+        1331,
+        1343
+      ],
+      "title": "Rotates the large blue pentagon clockwise"
+    },
+    {
+      "action_episode_id": "blue_agent_action_episode_071",
+      "agent": "blue_agent",
+      "time_range": [
+        135.58,
+        137.71
+      ],
+      "step_range": [
+        1343,
+        1364
+      ],
+      "title": "Moves the large blue pentagon left"
+    },
+    {
+      "action_episode_id": "red_agent_action_episode_001",
+      "agent": "red_agent",
+      "time_range": [
+        0.0,
+        1.01
+      ],
+      "step_range": [
+        1,
+        11
+      ],
+      "title": "Goes left up"
+    },
+    {
+      "action_episode_id": "red_agent_action_episode_002",
+      "agent": "red_agent",
+      "time_range": [
+        3.03,
+        6.16
+      ],
+      "step_range": [
+        31,
+        62
+      ],
+      "title": "Goes right"
+    },
+    {
+      "action_episode_id": "red_agent_action_episode_003",
+      "agent": "red_agent",
+      "time_range": [
+        6.16,
+        9.09
+      ],
+      "step_range": [
+        62,
+        91
+      ],
+      "title": "Goes left up"
+    },
+    {
+      "action_episode_id": "red_agent_action_episode_004",
+      "agent": "red_agent",
+      "time_range": [
+        14.04,
+        14.65
+      ],
+      "step_range": [
+        140,
+        146
+      ],
+      "title": "Goes left down"
+    },
+    {
+      "action_episode_id": "red_agent_action_episode_005",
+      "agent": "red_agent",
+      "time_range": [
+        18.08,
+        18.49
+      ],
+      "step_range": [
+        180,
+        184
+      ],
+      "title": "Goes up"
+    },
+    {
+      "action_episode_id": "red_agent_action_episode_006",
+      "agent": "red_agent",
+      "time_range": [
+        19.19,
+        20.0
+      ],
+      "step_range": [
+        191,
+        199
+      ],
+      "title": "Goes up"
+    },
+    {
+      "action_episode_id": "red_agent_action_episode_007",
+      "agent": "red_agent",
+      "time_range": [
+        23.24,
+        25.76
+      ],
+      "step_range": [
+        231,
+        256
+      ],
+      "title": "Moves the large grey square down"
+    },
+    {
+      "action_episode_id": "red_agent_action_episode_008",
+      "agent": "red_agent",
+      "time_range": [
+        25.76,
+        26.37
+      ],
+      "step_range": [
+        256,
+        262
+      ],
+      "title": "Moves the large grey square left down"
+    },
+    {
+      "action_episode_id": "red_agent_action_episode_009",
+      "agent": "red_agent",
+      "time_range": [
+        26.47,
+        27.08
+      ],
+      "step_range": [
+        263,
+        269
+      ],
+      "title": "Waits for blue agent"
+    },
+    {
+      "action_episode_id": "red_agent_action_episode_010",
+      "agent": "red_agent",
+      "time_range": [
+        27.58,
+        28.29
+      ],
+      "step_range": [
+        274,
+        281
+      ],
+      "title": "Goes down"
+    },
+    {
+      "action_episode_id": "red_agent_action_episode_011",
+      "agent": "red_agent",
+      "time_range": [
+        28.29,
+        29.2
+      ],
+      "step_range": [
+        281,
+        290
+      ],
+      "title": "Goes right"
+    },
+    {
+      "action_episode_id": "red_agent_action_episode_012",
+      "agent": "red_agent",
+      "time_range": [
+        29.2,
+        33.14
+      ],
+      "step_range": [
+        290,
+        329
+      ],
+      "title": "Goes up"
+    },
+    {
+      "action_episode_id": "red_agent_action_episode_013",
+      "agent": "red_agent",
+      "time_range": [
+        33.14,
+        33.95
+      ],
+      "step_range": [
+        329,
+        337
+      ],
+      "title": "Goes left up"
+    },
+    {
+      "action_episode_id": "red_agent_action_episode_014",
+      "agent": "red_agent",
+      "time_range": [
+        33.95,
+        34.65
+      ],
+      "step_range": [
+        337,
+        344
+      ],
+      "title": "Goes left"
+    },
+    {
+      "action_episode_id": "red_agent_action_episode_015",
+      "agent": "red_agent",
+      "time_range": [
+        34.65,
+        35.36
+      ],
+      "step_range": [
+        344,
+        351
+      ],
+      "title": "Goes left up"
+    },
+    {
+      "action_episode_id": "red_agent_action_episode_016",
+      "agent": "red_agent",
+      "time_range": [
+        35.36,
+        36.67
+      ],
+      "step_range": [
+        351,
+        364
+      ],
+      "title": "Goes up"
+    },
+    {
+      "action_episode_id": "red_agent_action_episode_017",
+      "agent": "red_agent",
+      "time_range": [
+        36.67,
+        38.39
+      ],
+      "step_range": [
+        364,
+        381
+      ],
+      "title": "Goes left"
+    },
+    {
+      "action_episode_id": "red_agent_action_episode_018",
+      "agent": "red_agent",
+      "time_range": [
+        38.39,
+        39.6
+      ],
+      "step_range": [
+        381,
+        393
+      ],
+      "title": "Goes up"
+    },
+    {
+      "action_episode_id": "red_agent_action_episode_019",
+      "agent": "red_agent",
+      "time_range": [
+        39.6,
+        40.72
+      ],
+      "step_range": [
+        393,
+        404
+      ],
+      "title": "Goes left"
+    },
+    {
+      "action_episode_id": "red_agent_action_episode_020",
+      "agent": "red_agent",
+      "time_range": [
+        41.93,
+        42.33
+      ],
+      "step_range": [
+        416,
+        420
+      ],
+      "title": "Rotates the large green triangle counterclockwise"
+    },
+    {
+      "action_episode_id": "red_agent_action_episode_021",
+      "agent": "red_agent",
+      "time_range": [
+        42.33,
+        43.44
+      ],
+      "step_range": [
+        420,
+        431
+      ],
+      "title": "Moves the large green triangle right"
+    },
+    {
+      "action_episode_id": "red_agent_action_episode_022",
+      "agent": "red_agent",
+      "time_range": [
+        43.44,
+        44.55
+      ],
+      "step_range": [
+        431,
+        442
+      ],
+      "title": "Rotates the large green triangle counterclockwise"
+    },
+    {
+      "action_episode_id": "red_agent_action_episode_023",
+      "agent": "red_agent",
+      "time_range": [
+        44.55,
+        45.77
+      ],
+      "step_range": [
+        442,
+        454
+      ],
+      "title": "Moves the large green triangle right down"
+    },
+    {
+      "action_episode_id": "red_agent_action_episode_024",
+      "agent": "red_agent",
+      "time_range": [
+        46.57,
+        48.09
+      ],
+      "step_range": [
+        462,
+        477
+      ],
+      "title": "Moves the large green triangle right"
+    },
+    {
+      "action_episode_id": "red_agent_action_episode_025",
+      "agent": "red_agent",
+      "time_range": [
+        48.6,
+        49.61
+      ],
+      "step_range": [
+        482,
+        492
+      ],
+      "title": "Rotates the large green triangle clockwise"
+    },
+    {
+      "action_episode_id": "red_agent_action_episode_026",
+      "agent": "red_agent",
+      "time_range": [
+        49.61,
+        50.01
+      ],
+      "step_range": [
+        492,
+        496
+      ],
+      "title": "Moves the large green triangle down"
+    },
+    {
+      "action_episode_id": "red_agent_action_episode_027",
+      "agent": "red_agent",
+      "time_range": [
+        50.01,
+        50.62
+      ],
+      "step_range": [
+        496,
+        502
+      ],
+      "title": "Rotates the large green triangle clockwise"
+    },
+    {
+      "action_episode_id": "red_agent_action_episode_028",
+      "agent": "red_agent",
+      "time_range": [
+        51.53,
+        52.03
+      ],
+      "step_range": [
+        511,
+        516
+      ],
+      "title": "Rotates the large green triangle counterclockwise"
+    },
+    {
+      "action_episode_id": "red_agent_action_episode_029",
+      "agent": "red_agent",
+      "time_range": [
+        52.03,
+        53.14
+      ],
+      "step_range": [
+        516,
+        527
+      ],
+      "title": "Moves the large green triangle down"
+    },
+    {
+      "action_episode_id": "red_agent_action_episode_030",
+      "agent": "red_agent",
+      "time_range": [
+        53.24,
+        54.25
+      ],
+      "step_range": [
+        528,
+        538
+      ],
+      "title": "Rotates the large green triangle counterclockwise"
+    },
+    {
+      "action_episode_id": "red_agent_action_episode_031",
+      "agent": "red_agent",
+      "time_range": [
+        54.25,
+        54.86
+      ],
+      "step_range": [
+        538,
+        544
+      ],
+      "title": "Moves the large green triangle right"
+    },
+    {
+      "action_episode_id": "red_agent_action_episode_032",
+      "agent": "red_agent",
+      "time_range": [
+        54.86,
+        55.67
+      ],
+      "step_range": [
+        544,
+        552
+      ],
+      "title": "Rotates the large green triangle clockwise"
+    },
+    {
+      "action_episode_id": "red_agent_action_episode_033",
+      "agent": "red_agent",
+      "time_range": [
+        55.87,
+        56.27
+      ],
+      "step_range": [
+        554,
+        558
+      ],
+      "title": "Rotates the large green triangle counterclockwise"
+    },
+    {
+      "action_episode_id": "red_agent_action_episode_034",
+      "agent": "red_agent",
+      "time_range": [
+        56.37,
+        57.49
+      ],
+      "step_range": [
+        559,
+        570
+      ],
+      "title": "Rotates the large green triangle clockwise"
+    },
+    {
+      "action_episode_id": "red_agent_action_episode_035",
+      "agent": "red_agent",
+      "time_range": [
+        57.49,
+        58.6
+      ],
+      "step_range": [
+        570,
+        581
+      ],
+      "title": "Moves the large green triangle down"
+    },
+    {
+      "action_episode_id": "red_agent_action_episode_036",
+      "agent": "red_agent",
+      "time_range": [
+        61.02,
+        65.57
+      ],
+      "step_range": [
+        605,
+        650
+      ],
+      "title": "Moves the large green triangle down"
+    },
+    {
+      "action_episode_id": "red_agent_action_episode_037",
+      "agent": "red_agent",
+      "time_range": [
+        65.67,
+        66.17
+      ],
+      "step_range": [
+        651,
+        656
+      ],
+      "title": "Waits for blue agent"
+    },
+    {
+      "action_episode_id": "red_agent_action_episode_038",
+      "agent": "red_agent",
+      "time_range": [
+        66.98,
+        67.59
+      ],
+      "step_range": [
+        664,
+        670
+      ],
+      "title": "Goes up"
+    },
+    {
+      "action_episode_id": "red_agent_action_episode_039",
+      "agent": "red_agent",
+      "time_range": [
+        67.59,
+        68.4
+      ],
+      "step_range": [
+        670,
+        678
+      ],
+      "title": "Goes right up"
+    },
+    {
+      "action_episode_id": "red_agent_action_episode_040",
+      "agent": "red_agent",
+      "time_range": [
+        68.4,
+        73.25
+      ],
+      "step_range": [
+        678,
+        726
+      ],
+      "title": "Goes right"
+    },
+    {
+      "action_episode_id": "red_agent_action_episode_041",
+      "agent": "red_agent",
+      "time_range": [
+        73.25,
+        74.96
+      ],
+      "step_range": [
+        726,
+        743
+      ],
+      "title": "Goes down"
+    },
+    {
+      "action_episode_id": "red_agent_action_episode_042",
+      "agent": "red_agent",
+      "time_range": [
+        74.96,
+        75.47
+      ],
+      "step_range": [
+        743,
+        748
+      ],
+      "title": "Goes right down"
+    },
+    {
+      "action_episode_id": "red_agent_action_episode_043",
+      "agent": "red_agent",
+      "time_range": [
+        75.47,
+        78.9
+      ],
+      "step_range": [
+        748,
+        782
+      ],
+      "title": "Goes down"
+    },
+    {
+      "action_episode_id": "red_agent_action_episode_044",
+      "agent": "red_agent",
+      "time_range": [
+        79.31,
+        80.32
+      ],
+      "step_range": [
+        786,
+        796
+      ],
+      "title": "Moves the large blue pentagon right up"
+    },
+    {
+      "action_episode_id": "red_agent_action_episode_045",
+      "agent": "red_agent",
+      "time_range": [
+        80.32,
+        81.33
+      ],
+      "step_range": [
+        796,
+        806
+      ],
+      "title": "Rotates the large blue pentagon clockwise"
+    },
+    {
+      "action_episode_id": "red_agent_action_episode_046",
+      "agent": "red_agent",
+      "time_range": [
+        82.24,
+        85.37
+      ],
+      "step_range": [
+        815,
+        846
+      ],
+      "title": "Moves the large blue pentagon up"
+    },
+    {
+      "action_episode_id": "red_agent_action_episode_047",
+      "agent": "red_agent",
+      "time_range": [
+        85.37,
+        86.88
+      ],
+      "step_range": [
+        846,
+        861
+      ],
+      "title": "Rotates the large blue pentagon counterclockwise"
+    },
+    {
+      "action_episode_id": "red_agent_action_episode_048",
+      "agent": "red_agent",
+      "time_range": [
+        86.88,
+        90.42
+      ],
+      "step_range": [
+        861,
+        896
+      ],
+      "title": "Moves the large blue pentagon left"
+    },
+    {
+      "action_episode_id": "red_agent_action_episode_049",
+      "agent": "red_agent",
+      "time_range": [
+        90.42,
+        92.34
+      ],
+      "step_range": [
+        896,
+        915
+      ],
+      "title": "Moves the large blue pentagon left up"
+    },
+    {
+      "action_episode_id": "red_agent_action_episode_050",
+      "agent": "red_agent",
+      "time_range": [
+        92.95,
+        94.26
+      ],
+      "step_range": [
+        921,
+        934
+      ],
+      "title": "Rotates the large blue pentagon clockwise"
+    },
+    {
+      "action_episode_id": "red_agent_action_episode_051",
+      "agent": "red_agent",
+      "time_range": [
+        94.36,
+        95.37
+      ],
+      "step_range": [
+        935,
+        945
+      ],
+      "title": "Rotates the large blue pentagon counterclockwise"
+    },
+    {
+      "action_episode_id": "red_agent_action_episode_052",
+      "agent": "red_agent",
+      "time_range": [
+        95.88,
+        98.81
+      ],
+      "step_range": [
+        950,
+        979
+      ],
+      "title": "Rotates the large blue pentagon clockwise"
+    },
+    {
+      "action_episode_id": "red_agent_action_episode_053",
+      "agent": "red_agent",
+      "time_range": [
+        98.91,
+        99.72
+      ],
+      "step_range": [
+        980,
+        988
+      ],
+      "title": "Waits for blue agent"
+    },
+    {
+      "action_episode_id": "red_agent_action_episode_054",
+      "agent": "red_agent",
+      "time_range": [
+        100.02,
+        103.05
+      ],
+      "step_range": [
+        991,
+        1021
+      ],
+      "title": "Goes right"
+    },
+    {
+      "action_episode_id": "red_agent_action_episode_055",
+      "agent": "red_agent",
+      "time_range": [
+        103.05,
+        103.76
+      ],
+      "step_range": [
+        1021,
+        1028
+      ],
+      "title": "Goes up"
+    },
+    {
+      "action_episode_id": "red_agent_action_episode_056",
+      "agent": "red_agent",
+      "time_range": [
+        103.76,
+        104.16
+      ],
+      "step_range": [
+        1028,
+        1032
+      ],
+      "title": "Goes right"
+    },
+    {
+      "action_episode_id": "red_agent_action_episode_057",
+      "agent": "red_agent",
+      "time_range": [
+        104.16,
+        104.67
+      ],
+      "step_range": [
+        1032,
+        1037
+      ],
+      "title": "Goes right down"
+    },
+    {
+      "action_episode_id": "red_agent_action_episode_058",
+      "agent": "red_agent",
+      "time_range": [
+        104.67,
+        106.99
+      ],
+      "step_range": [
+        1037,
+        1060
+      ],
+      "title": "Goes right"
+    },
+    {
+      "action_episode_id": "red_agent_action_episode_059",
+      "agent": "red_agent",
+      "time_range": [
+        106.99,
+        111.64
+      ],
+      "step_range": [
+        1060,
+        1106
+      ],
+      "title": "Goes right down"
+    },
+    {
+      "action_episode_id": "red_agent_action_episode_060",
+      "agent": "red_agent",
+      "time_range": [
+        111.74,
+        112.45
+      ],
+      "step_range": [
+        1107,
+        1114
+      ],
+      "title": "Rotates the large blue pentagon clockwise"
+    },
+    {
+      "action_episode_id": "red_agent_action_episode_061",
+      "agent": "red_agent",
+      "time_range": [
+        112.45,
+        113.25
+      ],
+      "step_range": [
+        1114,
+        1122
+      ],
+      "title": "Moves the large blue pentagon left up"
+    },
+    {
+      "action_episode_id": "red_agent_action_episode_062",
+      "agent": "red_agent",
+      "time_range": [
+        113.25,
+        113.86
+      ],
+      "step_range": [
+        1122,
+        1128
+      ],
+      "title": "Moves the large blue pentagon left"
+    },
+    {
+      "action_episode_id": "red_agent_action_episode_063",
+      "agent": "red_agent",
+      "time_range": [
+        115.28,
+        116.08
+      ],
+      "step_range": [
+        1142,
+        1150
+      ],
+      "title": "Moves the large blue pentagon right up"
+    },
+    {
+      "action_episode_id": "red_agent_action_episode_064",
+      "agent": "red_agent",
+      "time_range": [
+        116.08,
+        117.7
+      ],
+      "step_range": [
+        1150,
+        1166
+      ],
+      "title": "Moves the large blue pentagon up"
+    },
+    {
+      "action_episode_id": "red_agent_action_episode_065",
+      "agent": "red_agent",
+      "time_range": [
+        117.7,
+        118.31
+      ],
+      "step_range": [
+        1166,
+        1172
+      ],
+      "title": "Rotates the large blue pentagon counterclockwise"
+    },
+    {
+      "action_episode_id": "red_agent_action_episode_066",
+      "agent": "red_agent",
+      "time_range": [
+        118.31,
+        119.22
+      ],
+      "step_range": [
+        1172,
+        1181
+      ],
+      "title": "Moves the large blue pentagon right up"
+    },
+    {
+      "action_episode_id": "red_agent_action_episode_067",
+      "agent": "red_agent",
+      "time_range": [
+        119.22,
+        124.67
+      ],
+      "step_range": [
+        1181,
+        1235
+      ],
+      "title": "Moves the large blue pentagon up"
+    },
+    {
+      "action_episode_id": "red_agent_action_episode_068",
+      "agent": "red_agent",
+      "time_range": [
+        124.77,
+        125.58
+      ],
+      "step_range": [
+        1236,
+        1244
+      ],
+      "title": "Rotates the large blue pentagon counterclockwise"
+    },
+    {
+      "action_episode_id": "red_agent_action_episode_069",
+      "agent": "red_agent",
+      "time_range": [
+        125.99,
+        126.59
+      ],
+      "step_range": [
+        1248,
+        1254
+      ],
+      "title": "Rotates the large blue pentagon counterclockwise"
+    },
+    {
+      "action_episode_id": "red_agent_action_episode_070",
+      "agent": "red_agent",
+      "time_range": [
+        126.59,
+        134.37
+      ],
+      "step_range": [
+        1254,
+        1331
+      ],
+      "title": "Moves the large blue pentagon left"
+    },
+    {
+      "action_episode_id": "red_agent_action_episode_071",
+      "agent": "red_agent",
+      "time_range": [
+        134.37,
+        135.58
+      ],
+      "step_range": [
+        1331,
+        1343
+      ],
+      "title": "Rotates the large blue pentagon clockwise"
+    },
+    {
+      "action_episode_id": "red_agent_action_episode_072",
+      "agent": "red_agent",
+      "time_range": [
+        135.58,
+        137.71
+      ],
+      "step_range": [
+        1343,
+        1364
+      ],
+      "title": "Moves the large blue pentagon left"
+    }
+  ],
+  "dependency_relations": [],
+  "agent_holding_intervals": [
+    {
+      "agent": "blue_agent",
+      "time_range": [
+        0.0,
+        0.000751
+      ],
+      "state": "unknown"
+    },
+    {
+      "agent": "blue_agent",
+      "time_range": [
+        0.000751,
+        18.18429975
+      ],
+      "state": "empty"
+    },
+    {
+      "agent": "blue_agent",
+      "time_range": [
+        18.18429975,
+        26.468830666
+      ],
+      "state": "holding"
+    },
+    {
+      "agent": "blue_agent",
+      "time_range": [
+        26.468830666,
+        38.694679833
+      ],
+      "state": "empty"
+    },
+    {
+      "agent": "blue_agent",
+      "time_range": [
+        38.694679833,
+        65.669722333
+      ],
+      "state": "holding"
+    },
+    {
+      "agent": "blue_agent",
+      "time_range": [
+        65.669722333,
+        76.883402041
+      ],
+      "state": "empty"
+    },
+    {
+      "agent": "blue_agent",
+      "time_range": [
+        76.883402041,
+        98.907984458
+      ],
+      "state": "holding"
+    },
+    {
+      "agent": "blue_agent",
+      "time_range": [
+        98.907984458,
+        111.132444541
+      ],
+      "state": "empty"
+    },
+    {
+      "agent": "blue_agent",
+      "time_range": [
+        111.132444541,
+        137.71
+      ],
+      "state": "holding"
+    },
+    {
+      "agent": "red_agent",
+      "time_range": [
+        0.0,
+        0.000751
+      ],
+      "state": "unknown"
+    },
+    {
+      "agent": "red_agent",
+      "time_range": [
+        0.000751,
+        21.013390541
+      ],
+      "state": "empty"
+    },
+    {
+      "agent": "red_agent",
+      "time_range": [
+        21.013390541,
+        27.176115291
+      ],
+      "state": "holding"
+    },
+    {
+      "agent": "red_agent",
+      "time_range": [
+        27.176115291,
+        41.725878041
+      ],
+      "state": "empty"
+    },
+    {
+      "agent": "red_agent",
+      "time_range": [
+        41.725878041,
+        45.867000958
+      ],
+      "state": "holding"
+    },
+    {
+      "agent": "red_agent",
+      "time_range": [
+        45.867000958,
+        46.574270791
+      ],
+      "state": "empty"
+    },
+    {
+      "agent": "red_agent",
+      "time_range": [
+        46.574270791,
+        66.275951041
+      ],
+      "state": "holding"
+    },
+    {
+      "agent": "red_agent",
+      "time_range": [
+        66.275951041,
+        79.004009208
+      ],
+      "state": "empty"
+    },
+    {
+      "agent": "red_agent",
+      "time_range": [
+        79.004009208,
+        99.817364208
+      ],
+      "state": "holding"
+    },
+    {
+      "agent": "red_agent",
+      "time_range": [
+        99.817364208,
+        111.738728875
+      ],
+      "state": "empty"
+    },
+    {
+      "agent": "red_agent",
+      "time_range": [
+        111.738728875,
+        137.71
+      ],
+      "state": "holding"
+    }
+  ]
+}

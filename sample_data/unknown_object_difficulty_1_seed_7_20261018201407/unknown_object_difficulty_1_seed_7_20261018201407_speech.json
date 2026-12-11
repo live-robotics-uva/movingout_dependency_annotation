@@ -1,0 +1,207 @@
+{
+  "metadata": {
+    "schema_version": 3,
+    "source": "unknown_object_difficulty_1_seed_7_20261018201407",
+    "trajectory_path": "unknown_object_difficulty_1_seed_7_20261018201407.json",
+    "audio_path": "unknown_object_difficulty_1_seed_7_20261018201407.wav",
+    "duration_s": 37.08,
+    "total_steps": 368,
+    "speakers": {
+      "Speaker 1": "blue_agent",
+      "Speaker 2": "red_agent"
+    },
+    "asr_model": "whisper-medium",
+    "response_merge_window_s": 3.0,
+    "default_action_window_tail_s": 5.0,
+    "audio_sources": [
+      "unknown_object_difficulty_1_seed_7_20261018201407_red.wav",
+      "unknown_object_difficulty_1_seed_7_20261018201407_blue.wav"
+    ]
+  },
+  "conversations": [
+    {
+      "conversation_id": "conv_000",
+      "time_range": [
+        1.86,
+        13.62
+      ],
+      "action_window": [
+        1.86,
+        18.62
+      ],
+      "follow_label": "unclear",
+      "collapsed": true,
+      "sentences": [
+        {
+          "speaker": "red_agent",
+          "text": "I want to grab the object like at the bottom left and then yeah no yeah",
+          "time_range": [
+            1.86,
+            10.52
+          ],
+          "communication_category": "Synchronize high-level plan",
+          "conversation_role": "response",
+          "communication_function": "refuse",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_000"
+        },
+        {
+          "speaker": "blue_agent",
+          "text": "I thought I'm always blue.",
+          "time_range": [
+            8.1,
+            11.8
+          ],
+          "communication_category": "knowledge share",
+          "conversation_role": "response",
+          "communication_function": "share_information",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "recovered": true,
+          "alt_text": "I want to grab the object like at the bottom left and then yeah no yeah I'm always blue.",
+          "conversation_id": "conv_000"
+        },
+        {
+          "speaker": "blue_agent",
+          "text": "I'm blue agent always.",
+          "time_range": [
+            11.8,
+            13.62
+          ],
+          "communication_category": "knowledge share",
+          "conversation_role": "response",
+          "communication_function": "share_information",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_000"
+        }
+      ]
+    },
+    {
+      "conversation_id": "conv_001",
+      "time_range": [
+        21.46,
+        22.36
+      ],
+      "action_window": [
+        21.46,
+        27.36
+      ],
+      "follow_label": "unclear",
+      "collapsed": false,
+      "sentences": [
+        {
+          "speaker": "red_agent",
+          "text": "I'm gonna grab it.",
+          "time_range": [
+            21.46,
+            22.36
+          ],
+          "communication_category": "Synchronize low-level plan",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "request_action",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_001"
+        }
+      ]
+    }
+  ],
+  "paragraphs": [
+    {
+      "time_range": [
+        1.86,
+        13.62
+      ],
+      "communication_category": "Synchronize high-level plan",
+      "follow_label": "unclear",
+      "action_window": [
+        1.86,
+        18.62
+      ],
+      "sentences": [
+        {
+          "speaker": "red_agent",
+          "text": "I want to grab the object like at the bottom left and then yeah no yeah",
+          "time_range": [
+            1.86,
+            10.52
+          ],
+          "communication_category": "Synchronize high-level plan",
+          "conversation_role": "response",
+          "communication_function": "refuse",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_000"
+        },
+        {
+          "speaker": "blue_agent",
+          "text": "I thought I'm always blue.",
+          "time_range": [
+            8.1,
+            11.8
+          ],
+          "communication_category": "knowledge share",
+          "conversation_role": "response",
+          "communication_function": "share_information",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "recovered": true,
+          "alt_text": "I want to grab the object like at the bottom left and then yeah no yeah I'm always blue.",
+          "conversation_id": "conv_000"
+        },
+        {
+          "speaker": "blue_agent",
+          "text": "I'm blue agent always.",
+          "time_range": [
+            11.8,
+            13.62
+          ],
+          "communication_category": "knowledge share",
+          "conversation_role": "response",
+          "communication_function": "share_information",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_000"
+        }
+      ]
+    },
+    {
+      "time_range": [
+        21.46,
+        22.36
+      ],
+      "communication_category": "Synchronize low-level plan",
+      "follow_label": "unclear",
+      "action_window": [
+        21.46,
+        27.36
+      ],
+      "sentences": [
+        {
+          "speaker": "red_agent",
+          "text": "I'm gonna grab it.",
+          "time_range": [
+            21.46,
+            22.36
+          ],
+          "communication_category": "Synchronize low-level plan",
+          "conversation_role": "initiating_conversation",
+          "communication_function": "request_action",
+          "conversation_confidence": 0.0,
+          "success": "unknown",
+          "is_filler_like": false,
+          "conversation_id": "conv_001"
+        }
+      ]
+    }
+  ]
+}
