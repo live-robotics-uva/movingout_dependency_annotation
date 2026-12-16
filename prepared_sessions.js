@@ -1,95 +1,118 @@
-import { createElement as h, useEffect, useState } from "react";
+// Session links work at the server root and under a GitHub Pages project prefix.
+const appBase = new URL("./", import.meta.url);
+const indexUrl = new URL("sample_data/index.json", appBase);
+const query = new URLSearchParams(location.search);
+export const IS_STATIC_MODE = query.get("static") === "1" || location.hostname.endsWith(".github.io");
+export const sessionId = query.get("session");
+export const initialReplay = query.get("replay") === "partial" ? "partial" : "full";
 
-export function usePreparedOnly(staticMode) {
-  const [preparedOnly, setPreparedOnly] = useState(staticMode ? false : null);
-  useEffect(() => {
-    if (staticMode) return;
-    fetch("/api/pipeline/health")
-      .then((response) => response.json())
-      .then((data) => setPreparedOnly(data.mode === "prepared_only"))
-      .catch(() => setPreparedOnly(false));
-  }, [staticMode]);
-  return preparedOnly;
+export function pageUrl(editor = "", stem = "", replay = "full") {
+  const url = new URL(editor ? editor + "/" : "./", appBase);
+  if (IS_STATIC_MODE) url.searchParams.set("static", "1");
+  if (stem) url.searchParams.set("session", stem);
+  if (replay === "partial") url.searchParams.set("replay", "partial");
+  return url.href;
 }
 
-export function PreparedSessionPicker({ onOpen, disabled }) {
-  const [sessions, setSessions] = useState([]);
-  const [stem, setStem] = useState("");
-  const [observation, setObservation] = useState("full");
-  const [files, setFiles] = useState([]);
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState("");
+export function changeReplay(mode) {
+  const url = new URL(location.href);
+  url.searchParams.set("replay", mode);
+  history.replaceState(history.state, "", url);
+}
 
-  async function refreshSessions() {
-    const response = await fetch("/api/sessions", { cache: "no-store" });
-    if (!response.ok) throw new Error("Could not load saved sessions.");
-    setSessions((await response.json()).sessions);
-  }
-
-  useEffect(() => {
-    refreshSessions().catch((err) => setError(err.message));
-  }, []);
-
-  async function openSession(importFolder) {
-    setError("");
-    setLoading(true);
-    try {
-      let options;
-      if (importFolder) {
-        const labels = files.filter((file) => file.name.endsWith("_labeled.json"));
-        if (labels.length !== 1) throw new Error("Choose one folder with a single *_labeled.json file.");
-        const sessionStem = labels[0].name.slice(0, -"_labeled.json".length);
-        const allowed = ["_speech.json", "_labeled.json", "_full_replay.mp4", "_partial_replay.mp4"];
-        const form = new FormData();
-        form.append("observation", observation);
-        files.filter((file) => allowed.some((suffix) => file.name === sessionStem + suffix))
-          .forEach((file, index) => form.append(`session_file_${index}`, file, file.name));
-        options = { method: "POST", body: form };
-      } else {
-        options = {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ stem, observation }),
-        };
-      }
-      const response = await fetch("/api/pipeline/run", options);
-      if (response.status === 413) throw new Error("The prepared session exceeds the server upload limit.");
-      const result = await response.json();
-      if (!response.ok) throw new Error(result.error || "Could not open the session.");
-      setStem(result.stem);
-      if (importFolder) {
-        setSessions((previous) => [...previous.filter((session) => session.stem !== result.stem), { stem: result.stem }]
-          .sort((a, b) => a.stem.localeCompare(b.stem)));
-      }
-      await onOpen(result);
-    } catch (err) {
-      setError(err.message);
-    } finally {
-      setLoading(false);
+export async function readResponseJson(response, name) {
+  if (!response.headers.get("content-type")?.includes("json")) {
+    if (response.redirected || response.status === 401 || response.status === 403) {
+      throw new Error("Your sign-in has expired or access is restricted. Sign in again to continue.");
     }
+    throw new Error("Could not load " + name + " (HTTP " + response.status + ").");
+  }
+  return response.json();
+}
+
+async function requestJson(url, options = {}) {
+  const response = await fetch(url, { cache: "no-store", ...options });
+  const result = await readResponseJson(response, "session data");
+  if (!response.ok) throw new Error(result.error || "Could not open this session.");
+  return result;
+}
+
+export async function listSessions() {
+  const { sessions } = await requestJson(IS_STATIC_MODE ? indexUrl : "/api/sessions");
+  if (!Array.isArray(sessions)) throw new Error("Invalid session list.");
+  if (!IS_STATIC_MODE) return sessions;
+  return sessions
+    .filter((item) => item.id && item.manifest && (item.video_paths?.full || item.video))
+    .map((item) => ({ ...item, stem: item.id }));
+}
+
+async function resolveSession() {
+  if (!IS_STATIC_MODE) {
+    const data = await requestJson("/api/sessions/open", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ stem: sessionId, observation: initialReplay }),
+    });
+    return {
+      manifest: data.manifest,
+      manifestPath: data.manifest_path,
+      videoUrls: {
+        full: new URL(data.video_paths.full, appBase).href,
+        partial: new URL(data.video_paths.partial, appBase).href,
+      },
+    };
   }
 
-  const busy = disabled || loading;
-  return h("section", { className: "pipeline-panel" },
-    h("h2", null, "Prepared sessions"),
-    h("p", null,
-      h("label", { htmlFor: "prepared-saved-session" }, "Saved sessions "),
-      h("select", { id: "prepared-saved-session", value: stem, disabled: busy, onChange: (event) => setStem(event.target.value) },
-        h("option", { value: "" }, "Select a session"),
-        sessions.map((session) => h("option", { key: session.stem, value: session.stem }, session.stem))),
-      " ",
-      h("label", { htmlFor: "prepared-replay" }, "Replay "),
-      h("select", { id: "prepared-replay", value: observation, disabled: busy, onChange: (event) => setObservation(event.target.value) },
-        h("option", { value: "full" }, "Full"),
-        h("option", { value: "partial" }, "Partial")),
-      " ",
-      h("button", { type: "button", className: "btn-primary", disabled: busy || !stem, onClick: () => openSession(false) }, "Open saved session")),
-    h("p", null,
-      h("label", null, "Prepared session folder ",
-        h("input", { type: "file", webkitdirectory: "", multiple: true, disabled: busy, onChange: (event) => setFiles(Array.from(event.target.files)) })),
-      " ",
-      h("button", { type: "button", className: "btn-secondary", disabled: busy || !files.length, onClick: () => openSession(true) }, "Import and open")),
-    loading && h("p", { role: "status" }, "Opening session…"),
-    error && h("p", { role: "alert", className: "status-error" }, error)
-  );
+  const item = (await listSessions()).find((session) => session.stem === sessionId);
+  if (!item) throw new Error("This session is not available.");
+  const full = item.video_paths?.full || item.video;
+  const partial = item.video_paths?.partial;
+  return {
+    manifest: await requestJson(new URL(item.manifest, indexUrl)),
+    manifestPath: item.manifest,
+    videoUrls: {
+      full: new URL(full, indexUrl).href,
+      partial: partial ? new URL(partial, indexUrl).href : null,
+    },
+  };
+}
+
+export async function openSessionPage(render) {
+  const root = document.getElementById("root");
+  if (!sessionId) {
+    location.replace(pageUrl("", "", initialReplay));
+    return;
+  }
+  document.title = sessionId + " · " + document.title;
+  root.textContent = "Opening session…";
+  try {
+    const session = await resolveSession();
+    if (!Array.isArray(session.manifest?.conversations) || !Array.isArray(session.manifest.action_episodes)) {
+      throw new Error("This session is missing prepared annotations.");
+    }
+    if (!session.videoUrls[initialReplay]) throw new Error("The selected replay is unavailable.");
+    render(root, session);
+  } catch (error) {
+    root.className = "app";
+    const message = document.createElement("p");
+    message.setAttribute("role", "alert");
+    message.textContent = error.message;
+    const back = document.createElement("a");
+    back.href = pageUrl();
+    back.className = "sessions-link";
+    back.textContent = "← All sessions";
+    root.replaceChildren(message, back);
+  }
+}
+
+export function downloadJson(filename, data) {
+  const blob = new Blob([JSON.stringify(data, null, 2) + "\n"], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = filename;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  URL.revokeObjectURL(url);
 }

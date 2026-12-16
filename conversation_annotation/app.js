@@ -8,7 +8,10 @@ import {
   Fragment,
 } from "react";
 import { createRoot } from "react-dom/client";
-import { PreparedSessionPicker, usePreparedOnly } from "../prepared_sessions.js";
+import {
+  IS_STATIC_MODE, sessionId, initialReplay, pageUrl, changeReplay,
+  openSessionPage, downloadJson, readResponseJson,
+} from "../prepared_sessions.js";
 import {
   flattenUtterances,
   categoryColor,
@@ -33,38 +36,6 @@ function repoAssetUrl(relPath, cacheBust) {
   if (!norm) return null;
   const qs = cacheBust != null ? `?t=${cacheBust}` : "";
   return `/${norm}${qs}`;
-}
-
-const STATIC_CONFIG = window.WEB_VIZ_STATIC_CONFIG || {};
-const IS_STATIC_MODE = Boolean(STATIC_CONFIG.enabled);
-
-function cacheBustUrl(url, cacheBust) {
-  if (cacheBust == null || !url) return url;
-  const out = new URL(url, window.location.href);
-  out.searchParams.set("t", String(cacheBust));
-  return out.toString();
-}
-
-function staticDataIndexUrl(cacheBust) {
-  return cacheBustUrl(STATIC_CONFIG.dataIndexUrl || "../sample_data/index.json", cacheBust);
-}
-
-function staticAssetUrl(path, baseUrl, cacheBust) {
-  if (!path) return null;
-  const url = new URL(String(path), baseUrl || staticDataIndexUrl()).toString();
-  return cacheBustUrl(url, cacheBust);
-}
-
-function downloadJson(filename, data) {
-  const blob = new Blob([JSON.stringify(data, null, 2) + "\n"], { type: "application/json" });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = filename;
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-  URL.revokeObjectURL(url);
 }
 
 function readManifestObject(raw) {
@@ -344,29 +315,6 @@ function applyStaticConversationPayload(manifest, editPayload) {
   return next;
 }
 
-function canonicalSessionStem(name) {
-  let stem = String(name || "").replace(/\.[^.]+$/, "");
-  while (stem.endsWith("_labeled")) {
-    stem = stem.slice(0, -"_labeled".length);
-  }
-  if (stem.endsWith("_speech")) {
-    stem = stem.slice(0, -"_speech".length);
-  }
-  return stem;
-}
-
-function detectSessionStem(files) {
-  const trajectories = Array.from(files || [])
-    .map((f) => f.name || "")
-    .filter((name) => /\.json$/i.test(name))
-    .filter((name) => {
-      const stem = name.replace(/\.json$/i, "");
-      return !/_(?:speech|labeled|(?:audio_)?config)$/i.test(stem);
-    });
-  if (trajectories.length !== 1) return "";
-  return trajectories[0].replace(/\.json$/i, "");
-}
-
 const CLIP_TAIL_PAD_S = 5;
 
 function clipRangeForItem(item) {
@@ -383,33 +331,7 @@ function clipRangeForItem(item) {
   };
 }
 
-/** Read fetch() response body as JSON; surface HTML error pages as a clear message. */
-async function readResponseJson(resp, urlLabel) {
-  const text = await resp.text();
-  const trimmed = text.trimStart();
-  if (trimmed.startsWith("<") || trimmed.toLowerCase().startsWith("<!doctype")) {
-    throw new Error(
-      `Server returned HTML instead of JSON for ${urlLabel} (HTTP ${resp.status}). ` +
-        `Use the repo visualization server from the project root and restart it after updates: ` +
-        `PYTHONPATH=. python scripts/web_visualization_server.py`
-    );
-  }
-  if (!trimmed) {
-    return null;
-  }
-  try {
-    return JSON.parse(text);
-  } catch (e) {
-    const msg = e instanceof Error ? e.message : String(e);
-    throw new Error(`Invalid JSON from ${urlLabel}: ${msg}`);
-  }
-}
-
-// ---------------------------------------------------------------------------
-// Components
-// ---------------------------------------------------------------------------
-
-function ObservationControl({ value, onChange, disabled }) {
+function ObservationControl({ value, onChange, videoUrls }) {
   return h(
     "div",
     { className: "observation-control", role: "group", "aria-label": "Replay observation" },
@@ -420,7 +342,7 @@ function ObservationControl({ value, onChange, disabled }) {
           key: mode,
           type: "button",
           className: `observation-option${value === mode ? " is-active" : ""}`,
-          disabled,
+          disabled: !videoUrls[mode],
           "aria-pressed": value === mode,
           onClick: () => onChange(mode),
         },
@@ -430,225 +352,12 @@ function ObservationControl({ value, onChange, disabled }) {
   );
 }
 
-function PipelineRunControls({ optionId, disabled, runningRequest, onRun }) {
-  const levels = [
-    ["low", "Low-Level Action"],
-    ["high", "High-Level Action"],
-  ];
-  return h(
-    "div",
-    {
-      className: "pipeline-run-controls",
-      role: "group",
-      "aria-label": `Run pipeline for ${optionId}`,
-    },
-    h("span", { className: "pipeline-run-label" }, "Run pipeline"),
-    levels.map(([level, label]) => {
-      const running =
-        runningRequest?.optionId === optionId && runningRequest?.actionLevel === level;
-      return h(
-        "button",
-        {
-          key: level,
-          type: "button",
-          disabled,
-          "aria-label": `${label}, ${optionId}`,
-          onClick: () => onRun(level),
-        },
-        running ? "Running..." : label
-      );
-    })
-  );
-}
-
-function pipelineCompletionStatus(data) {
-  if (data?.preserved_existing) {
-    const level = data.effective_action_level;
-    return level
-      ? `done | existing ${level}-level action annotations preserved`
-      : "done | existing action annotations preserved";
-  }
-  const level = data?.effective_action_level || data?.action_level;
-  const result = data?.action_episode_initialization;
-  return level && result ? `done | ${level}-level actions ${result}` : "done";
-}
-
-function SessionUpload({
-  onSubmit,
-  onError,
-  disabled,
-  observation,
-  onObservationChange,
-  runningRequest,
-}) {
-  const folderRef = useRef(null);
-  return h(
-    "section",
-    { className: "pipeline-panel" },
-    h("h2", null, "Run pipeline"),
-    h(ObservationControl, {
-      value: observation,
-      onChange: onObservationChange,
-      disabled,
-    }),
-    h(
-      "div",
-      { className: "pipeline-row" },
-      h(
-        "div",
-        { className: "pipeline-option-info" },
-        h("div", { className: "pipeline-option-title" }, "Option 1"),
-        h("p", null, "Upload a folder containing trajectory file and audio file.")
-      ),
-      h(
-        "div",
-        { className: "pipeline-option-controls" },
-        h(
-          "label",
-          { className: "file-picker" },
-          h("span", null, "map_timestamp folder"),
-          h("input", {
-            type: "file",
-            ref: folderRef,
-            disabled,
-            multiple: true,
-            webkitdirectory: "",
-          })
-        ),
-        h(PipelineRunControls, {
-          optionId: "Option 1",
-          disabled,
-          runningRequest,
-          onRun: (actionLevel) =>
-            onSubmit(
-              Array.from(folderRef.current?.files || []),
-              null,
-              actionLevel,
-              "Option 1"
-            ),
-        })
-      )
-    ),
-    h(SessionDatasetUpload, { onSubmit, onError, disabled, runningRequest })
-  );
-}
-
-function SessionDatasetUpload({ onSubmit, onError, disabled, runningRequest }) {
-  const datasetRef = useRef(null);
-  const speechRef = useRef(null);
-
-  const handleSubmit = (actionLevel) => {
-    const datasetFiles = Array.from(datasetRef.current?.files || []);
-    const speechFile = speechRef.current?.files?.[0];
-    if (!speechFile) {
-      throw new Error("Provide speech_path (.json).");
-    }
-    if (!datasetFiles.length) {
-      throw new Error("Provide a dataset folder.");
-    }
-    const stem = detectSessionStem(datasetFiles);
-    if (!stem) {
-      throw new Error("Could not find <map>_<timestamp>.json in the selected folder.");
-    }
-    const speechStem = canonicalSessionStem(speechFile.name);
-    if (speechStem !== stem) {
-      throw new Error(`speech_path basename (${speechStem}) must match ${stem}.`);
-    }
-    onSubmit(datasetFiles, speechFile, actionLevel, "Option 2");
-  };
-
-  return h(
-    "div",
-    { className: "pipeline-row pipeline-row-secondary" },
-    h(
-      "div",
-      { className: "pipeline-option-info" },
-      h("div", { className: "pipeline-option-title" }, "Option 2"),
-      h("p", null, "Upload a folder containing trajectory file and audio file, plus an external speech file.")
-    ),
-    h(
-      "div",
-      { className: "pipeline-option-controls" },
-      h(
-        "label",
-        { className: "file-picker" },
-        h("span", null, "map_timestamp folder"),
-        h("input", {
-          type: "file",
-          ref: datasetRef,
-          disabled,
-          multiple: true,
-          webkitdirectory: "",
-        })
-      ),
-      h(
-        "label",
-        { className: "file-picker" },
-        h("span", null, "speech_path (.json)"),
-        h("input", {
-          type: "file",
-          accept: ".json,application/json",
-          ref: speechRef,
-          disabled,
-        })
-      ),
-      h(PipelineRunControls, {
-        optionId: "Option 2",
-        disabled,
-        runningRequest,
-        onRun: (actionLevel) => {
-          try {
-            handleSubmit(actionLevel);
-          } catch (e) {
-            onError(e instanceof Error ? e.message : String(e));
-          }
-        },
-      })
-    )
-  );
-}
-
-function StaticSessionPicker({ sessions, selectedId, onSelect }) {
-  if (!IS_STATIC_MODE) return null;
-  return h(
-    "section",
-    { className: "pipeline-panel" },
-    h("h2", null, "Sample sessions"),
-    sessions.length
-      ? h(
-          "div",
-          { className: "pipeline-row" },
-          h(
-            "div",
-            { className: "pipeline-option-info" },
-            h("div", { className: "pipeline-option-title" }, "Sample Mode"),
-            h("p", null, "Select a sample session.")
-          ),
-          h(
-            "div",
-            { className: "pipeline-option-controls" },
-            h(
-              "select",
-              {
-                value: selectedId || "",
-                onChange: (e) => onSelect(e.target.value),
-              },
-              sessions.map((session) =>
-                h("option", { key: session.id, value: session.id }, session.label || session.id)
-              )
-            )
-          )
-        )
-      : h("p", null, "No published sessions yet.")
-  );
-}
-
-function SessionVideo({ src, onMediaError }) {
+function SessionVideo({ src, onMediaError, observation }) {
   if (!src) return null;
   return h(
     "section",
     { className: "video-panel" },
-    h("h2", null, "Full session replay"),
+    h("h2", null, observation === "partial" ? "Partial session replay" : "Full session replay"),
     h(
       "div",
       { className: "video-wrap" },
@@ -660,16 +369,7 @@ function SessionVideo({ src, onMediaError }) {
         controls: true,
         preload: "metadata",
         playsInline: true,
-        onError: (e) => {
-          if (!onMediaError) return;
-          const el = e.target;
-          const code = el && el.error ? el.error.code : 0;
-          const msg =
-            code === 4
-              ? "Replay is not H.264 (ffmpeg did not run or failed). Delete web_visualization/generated/*.mp4, fix ffmpeg on PATH with libx264, restart the server, then re-run the pipeline."
-              : "Could not load replay video (check the browser Network tab for the MP4 request).";
-          onMediaError(msg);
-        },
+        onError: () => onMediaError?.("Could not play the selected replay."),
       })
     )
   );
@@ -860,7 +560,7 @@ function SegmentList({ videoSrc, items, collapsedCount, totalCount, onSelect }) 
     });
   }, []);
 
-  if (!videoSrc) return h("p", { className: "empty" }, "Run pipeline to generate replay + segments.");
+  if (!videoSrc) return h("p", { className: "empty" }, "Replay unavailable.");
 
   if (!items.length) {
     return h(
@@ -957,7 +657,7 @@ function allocateRangesByText(parts, start, end) {
   });
 }
 
-function ParagraphEditor({ item, onClose, onSave, onRefine, videoSrc }) {
+function ParagraphEditor({ item, onClose, onSave, videoSrc }) {
   const [followLabel, setFollowLabel] = useState(item.follow_label || "unclear");
   const [actionWindow, setActionWindow] = useState(() => {
     const aw = item.action_window || [item.time_range?.[0] || 0, (item.time_range?.[1] || 0) + 5];
@@ -987,7 +687,6 @@ function ParagraphEditor({ item, onClose, onSave, onRefine, videoSrc }) {
       };
     })
   );
-  const [refining, setRefining] = useState(false);
   const [editorError, setEditorError] = useState("");
   const [cursorByRowId, setCursorByRowId] = useState({});
   const [mergeMode, setMergeMode] = useState(false);
@@ -1117,37 +816,6 @@ function ParagraphEditor({ item, onClose, onSave, onRefine, videoSrc }) {
       setEditorError("");
       return out;
     });
-  };
-
-  const refineWithWhisper = async () => {
-    if (!onRefine) return;
-    setRefining(true);
-    try {
-      const refined = await onRefine({
-        conversation_index: item.conversation_index ?? item.paragraph_index,
-        edited_sentences: localEdits.map((e) => ({
-          sentence_key: e.sentence_key,
-          original_sentence_key: e.original_sentence_key || e.sentence_key,
-          speaker: e.speaker || "",
-          text: String(e.text || "").trim(),
-          communication_category: e.new_label,
-          conversation_role: e.conversation_role,
-          communication_function: e.communication_function,
-          success: e.new_success,
-          time_range: e.time_range || [],
-        })),
-      });
-      if (Array.isArray(refined) && refined.length === localEdits.length) {
-        setLocalEdits((prev) =>
-          prev.map((e, i) => ({
-            ...e,
-            time_range: Array.isArray(refined[i]?.time_range) ? refined[i].time_range : e.time_range,
-          }))
-        );
-      }
-    } finally {
-      setRefining(false);
-    }
   };
 
   const buildConversationEditPayload = () => {
@@ -1303,16 +971,6 @@ function ParagraphEditor({ item, onClose, onSave, onRefine, videoSrc }) {
               disabled: !item.has_next,
             },
             "Merge next"
-          ),
-          onRefine && h(
-            "button",
-            {
-              type: "button",
-              className: "btn-secondary",
-              onClick: refineWithWhisper,
-              disabled: refining,
-            },
-            refining ? "Refining..." : "Refine with Whisper"
           ),
           h(
             "button",
@@ -1499,187 +1157,32 @@ function ParagraphEditor({ item, onClose, onSave, onRefine, videoSrc }) {
   );
 }
 
-function App() {
-  const preparedOnly = usePreparedOnly(IS_STATIC_MODE);
-  const [status, setStatus] = useState("");
-  const [pipelineStep, setPipelineStep] = useState("");
+function App({ session }) {
   const [error, setError] = useState("");
-  const [videoUrl, setVideoUrl] = useState(null);
-  const [jobId, setJobId] = useState(null);
-  const [runningRequest, setRunningRequest] = useState(null);
-  const [observation, setObservation] = useState("full");
-  const [manifest, setManifest] = useState(null);
-  const [allItems, setAllItems] = useState([]);
-  const [manifestPath, setManifestPath] = useState(null);
-  const [speakers, setSpeakers] = useState({});
-  const [speakerFallbackLabels, setSpeakerFallbackLabels] = useState([]);
+  const [observation, setObservation] = useState(initialReplay);
+  const videoUrl = session.videoUrls[observation];
+  const manifestPath = session.manifestPath;
+  const [manifest, setManifest] = useState(session.manifest);
+  const allItems = useMemo(() => flattenUtterances(manifest), [manifest]);
+  const speakerFallbackLabels = useMemo(() => collectUniqueSpeakerLabels(manifest), [manifest]);
+  const speakers = useMemo(
+    () => normalizeSpeakerMapping(manifest.metadata?.speakers || {}, speakerFallbackLabels),
+    [manifest, speakerFallbackLabels]
+  );
   const [selectedItem, setSelectedItem] = useState(null);
   const [metricsReport, setMetricsReport] = useState(null);
   const [metricsComputing, setMetricsComputing] = useState(false);
-  const [staticSessions, setStaticSessions] = useState([]);
-  const [staticIndexBaseUrl, setStaticIndexBaseUrl] = useState(null);
-  const [selectedStaticSessionId, setSelectedStaticSessionId] = useState("");
-  const selectedStaticSession = useMemo(
-    () => staticSessions.find((session) => session.id === selectedStaticSessionId) || null,
-    [selectedStaticSessionId, staticSessions]
-  );
   const collapsedCount = useMemo(
     () => allItems.filter((u) => u.collapsed).length,
     [allItems]
   );
-
-  const submitFiles = useCallback(async (
-    sessionFiles,
-    speechFile = null,
-    actionLevel = "high",
-    optionId = "Option 1"
-  ) => {
-    setError("");
-    setPipelineStep("");
-    const files = Array.from(sessionFiles || []);
-    if (!files.length) {
-      setError("Provide a map_timestamp folder.");
-      return;
-    }
-    const stem = detectSessionStem(files);
-    if (!stem) {
-      setError("Folder must contain exactly one <map>_<timestamp>.json trajectory file.");
-      return;
-    }
-    const audioFile = files.find((f) => f.name === `${stem}.wav`);
-    if (!audioFile) {
-      setError(`Folder must contain ${stem}.wav.`);
-      return;
-    }
-    if (speechFile) {
-      const speechStem = canonicalSessionStem(speechFile.name);
-      if (speechStem !== stem) {
-        setError(`speech_path basename (${speechStem}) must match ${stem}.`);
-        return;
-      }
-    }
-    setRunningRequest({ optionId, actionLevel });
-    try {
-      const fd = new FormData();
-      files.forEach((file, idx) => {
-        fd.append(`session_file_${idx}`, file, file.webkitRelativePath || file.name);
-      });
-      if (speechFile) {
-        fd.append("speech", speechFile);
-      }
-      fd.append("observation", observation);
-      fd.append("action_level", actionLevel);
-      const resp = await fetch("/api/pipeline/run", { method: "POST", body: fd });
-      const data = await readResponseJson(resp, "/api/pipeline/run");
-      if (!resp.ok) {
-        setError((data && data.error) || `Pipeline request failed (${resp.status}).`);
-        setRunningRequest(null);
-        return;
-      }
-      setJobId(data.job_id);
-      setStatus("queued");
-    } catch (e) {
-      setError(e instanceof Error ? e.message : String(e));
-      setRunningRequest(null);
-    }
-  }, [observation]);
-
-  const applyManifest = useCallback((manifest, nextManifestPath = null) => {
-    const flat = flattenUtterances(manifest);
-    setManifest(manifest);
-    setAllItems(flat);
-    const fallbackLabels = collectUniqueSpeakerLabels(manifest);
-    setSpeakerFallbackLabels(fallbackLabels);
-    setSpeakers(normalizeSpeakerMapping(manifest?.metadata?.speakers || {}, fallbackLabels));
-    if (nextManifestPath) {
-      setManifestPath(nextManifestPath);
-    }
-  }, []);
-
-  const openPreparedSession = (data) => {
-    const nextManifest = readManifestObject(data.manifest);
-    if (!nextManifest || !data.manifest_path || !data.video_path) {
-      throw new Error("The prepared session did not include a manifest and replay.");
-    }
-    closeEditor();
-    setError("");
-    setMetricsReport(null);
-    setStatus(pipelineCompletionStatus(data));
-    setVideoUrl(repoAssetUrl(data.video_path, Date.now()));
-    applyManifest(nextManifest, data.manifest_path);
-  };
-
-  const loadStaticSession = useCallback(
-    async (session, indexBaseUrl = staticIndexBaseUrl) => {
-      if (!session || !indexBaseUrl) return false;
-      setError("");
-      setPipelineStep("");
-      setMetricsReport(null);
-      const manifestUrl = staticAssetUrl(session.manifest, indexBaseUrl, Date.now());
-      const mresp = await fetch(manifestUrl, { cache: "no-store" });
-      if (!mresp.ok) {
-        setError(`Could not load sample manifest: ${session.id}`);
-        return false;
-      }
-      const rawManifest = await mresp.json();
-      const nextManifest = readManifestObject(rawManifest);
-      if (!nextManifest) {
-        setError(`Invalid sample manifest: ${session.id}`);
-        return false;
-      }
-      applyManifest(nextManifest, session.manifest || `${session.id}_labeled.json`);
-      setVideoUrl(staticAssetUrl(session.video, indexBaseUrl, Date.now()));
-      setStatus(`sample: ${session.label || session.id}`);
-      setSelectedItem(null);
-      const url = new URL(window.location.href);
-      url.searchParams.set("session", session.id);
-      window.history.replaceState({}, "", url);
-      return true;
-    },
-    [applyManifest, staticIndexBaseUrl]
-  );
-
-  useEffect(() => {
-    if (!IS_STATIC_MODE) return undefined;
-    let cancelled = false;
-    const run = async () => {
-      try {
-        const indexUrl = staticDataIndexUrl(Date.now());
-        const resp = await fetch(indexUrl, { cache: "no-store" });
-        if (!resp.ok) {
-          setError("Could not load sample_data/index.json.");
-          return;
-        }
-        const data = await resp.json();
-        const sessions = Array.isArray(data?.sessions) ? data.sessions : [];
-        if (cancelled) return;
-        const baseUrl = new URL(STATIC_CONFIG.dataIndexUrl || "../sample_data/index.json", window.location.href).toString();
-        setStaticIndexBaseUrl(baseUrl);
-        setStaticSessions(sessions);
-        const requestedId = new URLSearchParams(window.location.search).get("session") || STATIC_CONFIG.defaultSessionId || sessions[0]?.id || "";
-        setSelectedStaticSessionId(requestedId);
-        const session = sessions.find((item) => item.id === requestedId) || sessions[0];
-        if (session) {
-          await loadStaticSession(session, baseUrl);
-        } else {
-          setStatus("Sample Mode");
-        }
-      } catch (e) {
-        if (!cancelled) setError(e instanceof Error ? e.message : String(e));
-      }
-    };
-    void run();
-    return () => {
-      cancelled = true;
-    };
-  }, [loadStaticSession]);
 
   const loadManifestFromPath = useCallback(
     async (nextManifestPath) => {
       const url = repoAssetUrl(nextManifestPath, Date.now());
       const mresp = await fetch(url, { cache: "no-store" });
       if (!mresp.ok) {
-        setError("Could not load generated speech manifest.");
+        setError("Could not reload the saved annotations.");
         return false;
       }
       const rawManifest = await mresp.json();
@@ -1688,62 +1191,11 @@ function App() {
         setError("Invalid speech manifest format.");
         return false;
       }
-      applyManifest(manifest, nextManifestPath);
+      setManifest(manifest);
       return true;
     },
-    [applyManifest]
+    []
   );
-
-  useEffect(() => {
-    if (!jobId) return undefined;
-    const tick = async () => {
-      try {
-        const resp = await fetch(`/api/pipeline/status?job_id=${encodeURIComponent(jobId)}`);
-        const data = await readResponseJson(resp, "/api/pipeline/status");
-        if (!resp.ok) {
-          setError((data && data.error) || "Status request failed.");
-          setJobId(null);
-          setPipelineStep("");
-          setRunningRequest(null);
-          return;
-        }
-        setStatus(String(data.status || ""));
-        setPipelineStep(data.step != null && data.step !== "" ? String(data.step) : "");
-        if (data.status === "error") {
-          setError(String(data.error || "Pipeline failed."));
-          setJobId(null);
-          setPipelineStep("");
-          setRunningRequest(null);
-          return;
-        }
-        // Server clears `error` while the job runs; mirror that so stale UI errors
-        // (metrics, video, earlier runs) do not stay visible during alignment/replay.
-        if (!data.error) {
-          setError("");
-        }
-        if (data.status === "done" && data.manifest_path && data.video_path) {
-          setJobId(null);
-          setPipelineStep("");
-          setStatus(pipelineCompletionStatus(data));
-          setVideoUrl(repoAssetUrl(data.video_path, Date.now()));
-          await loadManifestFromPath(data.manifest_path);
-          setRunningRequest(null);
-        } else if (data.status === "done") {
-          setError("Pipeline finished but manifest or video path is missing.");
-          setJobId(null);
-          setPipelineStep("");
-          setRunningRequest(null);
-        }
-      } catch (e) {
-        setError(e instanceof Error ? e.message : String(e));
-        setJobId(null);
-        setPipelineStep("");
-        setRunningRequest(null);
-      }
-    };
-    const id = setInterval(tick, 1500);
-    return () => clearInterval(id);
-  }, [jobId, loadManifestFromPath]);
 
   const computeLabeledVsSpeechMetrics = useCallback(async () => {
     if (IS_STATIC_MODE) {
@@ -1782,27 +1234,6 @@ function App() {
     window.history.pushState({}, "", url);
   }, []);
 
-  const refineSentenceTiming = useCallback(
-    async (payload) => {
-      if (IS_STATIC_MODE) {
-        return payload?.edited_sentences || null;
-      }
-      if (!manifestPath) return null;
-      const resp = await fetch("/api/labels/refine-timing", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ manifest_path: manifestPath, ...payload }),
-      });
-      const data = await readResponseJson(resp, "/api/labels/refine-timing");
-      if (!resp.ok) {
-        setError((data && data.error) || "Whisper refine failed.");
-        return null;
-      }
-      return data.edited_sentences || null;
-    },
-    [manifestPath]
-  );
-
   const saveEdits = useCallback(
     async (editPayload) => {
       const changedEdits = Array.isArray(editPayload?.edits) ? editPayload.edits : [];
@@ -1811,7 +1242,7 @@ function App() {
       const conversationOps = Array.isArray(editPayload?.conversation_ops) ? editPayload.conversation_ops : [];
       if (IS_STATIC_MODE) {
         if (manifest) {
-          applyManifest(applyStaticConversationPayload(manifest, editPayload), manifestPath);
+          setManifest(applyStaticConversationPayload(manifest, editPayload));
         }
         closeEditor();
         return;
@@ -1854,25 +1285,25 @@ function App() {
         setError(e instanceof Error ? e.message : String(e));
       }
     },
-    [manifest, manifestPath, closeEditor, loadManifestFromPath, applyManifest]
+    [manifest, manifestPath, closeEditor, loadManifestFromPath]
   );
 
   const saveSpeakers = useCallback(
     async (nextSpeakers) => {
       if (IS_STATIC_MODE) {
         if (manifest) {
-          applyManifest({
+          setManifest({
             ...manifest,
             metadata: {
               ...(manifest.metadata || {}),
               speakers: nextSpeakers,
             },
-          }, manifestPath);
+          });
         }
         return true;
       }
       if (!manifestPath) {
-        setError("Run pipeline first so there is a manifest to update.");
+        setError("The selected session has no editable manifest.");
         return false;
       }
       try {
@@ -1889,7 +1320,7 @@ function App() {
         if (data.manifest_path) {
           await loadManifestFromPath(data.manifest_path);
         } else {
-          setSpeakers(nextSpeakers);
+          setManifest({ ...manifest, metadata: { ...manifest.metadata, speakers: nextSpeakers } });
         }
         return true;
       } catch (e) {
@@ -1897,22 +1328,8 @@ function App() {
         return false;
       }
     },
-    [manifest, manifestPath, loadManifestFromPath, applyManifest]
+    [manifest, manifestPath, loadManifestFromPath]
   );
-
-  const selectStaticSession = useCallback(
-    (sessionId) => {
-      setSelectedStaticSessionId(sessionId);
-      const session = staticSessions.find((item) => item.id === sessionId);
-      if (session) void loadStaticSession(session, staticIndexBaseUrl);
-    },
-    [loadStaticSession, staticIndexBaseUrl, staticSessions]
-  );
-
-  const downloadCurrentManifest = useCallback(() => {
-    if (!manifest || !selectedStaticSession) return;
-    downloadJson(`${selectedStaticSession.id}_labeled.json`, manifest);
-  }, [manifest, selectedStaticSession]);
 
   // Handle browser back/forward for edit view
   useEffect(() => {
@@ -1929,33 +1346,26 @@ function App() {
   return h(
     "main",
     { className: "app" },
-    h("header", { className: "toolbar" }, h("h1", null, "Moving Out conversation annotation")),
-    IS_STATIC_MODE
-      ? h(StaticSessionPicker, {
-          sessions: staticSessions,
-          selectedId: selectedStaticSessionId,
-          onSelect: selectStaticSession,
-        })
-      : preparedOnly
-      ? h(PreparedSessionPicker, { onOpen: openPreparedSession, disabled: Boolean(selectedItem) })
-      : preparedOnly === null ? null
-      : h(SessionUpload, {
-          onSubmit: submitFiles,
-          onError: (msg) => setError(msg),
-          disabled: Boolean(jobId || runningRequest),
-          observation,
-          onObservationChange: setObservation,
-          runningRequest,
-        }),
+    h(
+      "header",
+      { className: "toolbar" },
+      h("a", { href: pageUrl("", "", observation), className: "sessions-link" }, "← All sessions"),
+      h("div", { className: "session-title" },
+        h("h1", null, "Conversation Annotation"),
+        h("span", null, sessionId)
+      ),
+      h(ObservationControl, {
+        value: observation,
+        videoUrls: session.videoUrls,
+        onChange: (mode) => {
+          changeReplay(mode);
+          setObservation(mode);
+        },
+      })
+    ),
     h(
       "section",
       { className: "status" },
-      status &&
-        h(
-          "div",
-          null,
-          pipelineStep ? `status: ${status} | step: ${pipelineStep}` : `status: ${status}`
-        ),
       error && h("div", { className: "status-error" }, error),
       IS_STATIC_MODE &&
         h(
@@ -1963,8 +1373,7 @@ function App() {
           {
             type: "button",
             className: "btn-primary",
-            disabled: !manifest || !selectedStaticSession,
-            onClick: downloadCurrentManifest,
+            onClick: () => downloadJson(sessionId + "_labeled.json", manifest),
           },
           "Download JSON"
         ),
@@ -2032,7 +1441,7 @@ function App() {
     h(
       "div",
       { className: "top-panels" },
-      h(SessionVideo, { src: videoUrl, onMediaError: (msg) => setError(msg) }),
+      h(SessionVideo, { src: videoUrl, observation, onMediaError: (msg) => setError(msg) }),
       h(SpeakerIdentification, {
         speakers,
         fallbackLabels: speakerFallbackLabels,
@@ -2061,11 +1470,10 @@ function App() {
           item: selectedItem,
           onClose: closeEditor,
           onSave: saveEdits,
-          onRefine: preparedOnly ? null : refineSentenceTiming,
           videoSrc: videoUrl,
         })
     )
   );
 }
 
-createRoot(document.getElementById("root")).render(h(App, null));
+openSessionPage((root, session) => createRoot(root).render(h(App, { session })));

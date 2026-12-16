@@ -8,7 +8,10 @@ import {
   Fragment,
 } from "react";
 import { createRoot } from "react-dom/client";
-import { PreparedSessionPicker, usePreparedOnly } from "../prepared_sessions.js";
+import {
+  IS_STATIC_MODE, sessionId, initialReplay, pageUrl, changeReplay,
+  openSessionPage, downloadJson, readResponseJson,
+} from "../prepared_sessions.js";
 
 const PX_PER_SECOND = 152 * (2 / 3);
 const LABEL_W = 136;
@@ -79,89 +82,6 @@ const COMMUNICATION_FUNCTION_OPTIONS = [
   "revise_plan",
   "other",
 ];
-
-function repoAssetUrl(relPath, cacheBust) {
-  if (!relPath) return null;
-  const norm = String(relPath).trim().replace(/\\/g, "/").replace(/^\/+/, "");
-  if (!norm) return null;
-  return `/${norm}${cacheBust != null ? `?t=${cacheBust}` : ""}`;
-}
-
-const STATIC_CONFIG = window.WEB_VIZ_STATIC_CONFIG || {};
-const IS_STATIC_MODE = Boolean(STATIC_CONFIG.enabled);
-
-function cacheBustUrl(url, cacheBust) {
-  if (cacheBust == null || !url) return url;
-  const out = new URL(url, window.location.href);
-  out.searchParams.set("t", String(cacheBust));
-  return out.toString();
-}
-
-function staticDataIndexUrl(cacheBust) {
-  return cacheBustUrl(STATIC_CONFIG.dataIndexUrl || "../sample_data/index.json", cacheBust);
-}
-
-function staticAssetUrl(path, baseUrl, cacheBust) {
-  if (!path) return null;
-  const url = new URL(String(path), baseUrl || staticDataIndexUrl()).toString();
-  return cacheBustUrl(url, cacheBust);
-}
-
-function downloadJson(filename, data) {
-  const blob = new Blob([JSON.stringify(data, null, 2) + "\n"], { type: "application/json" });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = filename;
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-  URL.revokeObjectURL(url);
-}
-
-async function readResponseJson(resp, urlLabel) {
-  const text = await resp.text();
-  const trimmed = text.trimStart();
-  if (trimmed.startsWith("<") || trimmed.toLowerCase().startsWith("<!doctype")) {
-    throw new Error(`Server returned HTML instead of JSON for ${urlLabel}. Restart scripts/web_visualization_server.py from the repo root.`);
-  }
-  if (!trimmed) return null;
-  try {
-    return JSON.parse(text);
-  } catch (e) {
-    const msg = e instanceof Error ? e.message : String(e);
-    throw new Error(`Invalid JSON from ${urlLabel}: ${msg}`);
-  }
-}
-
-function canonicalSessionStem(name) {
-  let stem = String(name || "").replace(/\.[^.]+$/, "");
-  while (stem.endsWith("_labeled")) stem = stem.slice(0, -"_labeled".length);
-  if (stem.endsWith("_speech")) stem = stem.slice(0, -"_speech".length);
-  return stem;
-}
-
-function detectSessionStem(files) {
-  const trajectories = Array.from(files || [])
-    .filter((file) => /\.json$/i.test(file.name || ""))
-    .filter((file) => {
-      const stem = file.name.replace(/\.json$/i, "");
-      return !/_(?:speech|labeled|(?:audio_)?config)$/i.test(stem);
-    });
-  const matchingFolder = trajectories.filter((file) => {
-    const parts = String(file.webkitRelativePath || "").replace(/\\/g, "/").split("/");
-    return parts.length === 2 && parts[0] === file.name.replace(/\.json$/i, "");
-  });
-  const candidates = matchingFolder.length ? matchingFolder : trajectories;
-  if (candidates.length !== 1) return "";
-  return candidates[0].name.replace(/\.json$/i, "");
-}
-
-function readManifestObject(raw) {
-  if (!raw || typeof raw !== "object") return null;
-  if (Array.isArray(raw.conversations) || Array.isArray(raw.paragraphs) || Array.isArray(raw.segments)) return raw;
-  return null;
-}
 
 function fmtTime(value) {
   const n = Number(value || 0);
@@ -1398,7 +1318,7 @@ function routeRelation(rel, src, dst, routeIndex, laneIndex = 0, bounds = null, 
   };
 }
 
-function ObservationControl({ value, onChange, disabled }) {
+function ObservationControl({ value, onChange, videoUrls }) {
   return h(
     "div",
     { className: "observation-control", role: "group", "aria-label": "Replay observation" },
@@ -1409,7 +1329,7 @@ function ObservationControl({ value, onChange, disabled }) {
           key: mode,
           type: "button",
           className: `observation-option${value === mode ? " is-active" : ""}`,
-          disabled,
+          disabled: !videoUrls[mode],
           "aria-pressed": value === mode,
           onClick: () => onChange(mode),
         },
@@ -1417,55 +1337,6 @@ function ObservationControl({ value, onChange, disabled }) {
       )
     )
   );
-}
-
-function PipelineRunControls({ optionId, disabled, runningRequest, onRun }) {
-  const running = runningRequest?.optionId === optionId;
-  return h(
-    "div",
-    {
-      className: "pipeline-run-controls",
-      role: "group",
-      "aria-label": `Run pipeline for ${optionId}`,
-    },
-    h(
-      "button",
-      {
-        type: "button",
-        disabled,
-        "aria-label": `Run pipeline, ${optionId}`,
-        onClick: () => onRun(),
-      },
-      running ? "Running..." : "Run pipeline"
-    )
-  );
-}
-
-function pipelineCompletionStatus(data, manifest) {
-  const level = [data?.effective_action_level, manifest?.metadata?.action_level, data?.action_level]
-    .find((value) => value === "low" || value === "high");
-  if (data?.preserved_existing) {
-    return level
-      ? `done | existing ${level}-level action annotations preserved`
-      : "done | existing action annotations preserved";
-  }
-  const result = data?.action_episode_initialization;
-  return level && result ? `done | ${level}-level actions ${result}` : "done";
-}
-
-function replayObservationFromPath(path) {
-  return /_partial_(?:auto_)?replay\.mp4(?:[?#]|$)/i.test(String(path || ""))
-    ? "partial"
-    : "full";
-}
-
-function pipelineReplay(data, request = {}) {
-  const observation = data?.observation === "partial" || data?.observation === "full"
-    ? data.observation
-    : request.observation || "full";
-  const videoPath = data?.video_paths?.[observation] ||
-    data?.[`${observation}_video_path`] || data?.video_path;
-  return { observation, videoPath };
 }
 
 function workspaceVideoLayout(availableWidth, observation) {
@@ -1482,173 +1353,6 @@ function videoDisplayDimensions(width, height, observation, fullEdge) {
     ? PARTIAL_VIDEO_EDGE / Math.max(sourceWidth / 2, sourceHeight)
     : fullEdge / Math.max(sourceWidth, sourceHeight);
   return { width: sourceWidth * scale, height: sourceHeight * scale };
-}
-
-function SessionUpload({
-  onSubmitFiles,
-  onError,
-  disabled,
-  observation,
-  onObservationChange,
-  runningRequest,
-  collapsed,
-  onToggleCollapsed,
-}) {
-  const folderRef = useRef(null);
-  const datasetRef = useRef(null);
-  const speechRef = useRef(null);
-
-  const submitDatasetWithSpeech = () => {
-    const datasetFiles = Array.from(datasetRef.current?.files || []);
-    const speechFile = speechRef.current?.files?.[0];
-    if (!speechFile) throw new Error("Provide speech_path (.json).");
-    if (!datasetFiles.length) throw new Error("Provide a dataset folder.");
-    const stem = detectSessionStem(datasetFiles);
-    if (!stem) throw new Error("Could not find <map>_<timestamp>.json in the selected folder.");
-    const speechStem = canonicalSessionStem(speechFile.name);
-    if (speechStem !== stem) throw new Error(`speech_path basename (${speechStem}) must match ${stem}.`);
-    onSubmitFiles(datasetFiles, speechFile, "Option 2");
-  };
-
-  return h(
-    "section",
-    { className: "pipeline-panel dependency-pipeline-panel" },
-    h(
-      "div",
-      { className: "dependency-pipeline-header" },
-      h("h2", null, "Run pipeline"),
-      h(
-        "button",
-        {
-          type: "button",
-          className: "pipeline-collapse-button",
-          "aria-expanded": !collapsed,
-          "aria-controls": "dependency-pipeline-body",
-          "aria-label": collapsed ? "Expand Run pipeline" : "Collapse Run pipeline",
-          title: collapsed ? "Expand Run pipeline" : "Collapse Run pipeline",
-          onClick: onToggleCollapsed,
-        },
-        h(
-          "svg",
-          { viewBox: "0 0 24 24", width: 20, height: 20, "aria-hidden": true },
-          h("path", { d: collapsed ? "M19 12H5m6-6-6 6 6 6" : "M12 5v14m-6-6 6 6 6-6" })
-        )
-      )
-    ),
-    h(
-      "div",
-      { id: "dependency-pipeline-body", hidden: collapsed, className: "dependency-pipeline-body" },
-      h(ObservationControl, {
-        value: observation,
-        onChange: onObservationChange,
-        disabled,
-      }),
-      h(
-        "div",
-        { className: "pipeline-row" },
-        h(
-          "div",
-          { className: "pipeline-option-info" },
-          h("div", { className: "pipeline-option-title" }, "Option 1"),
-          h("p", null, "Upload a session folder with trajectory, audio, and any prepared annotations or replays.")
-        ),
-        h(
-          "div",
-          { className: "pipeline-option-controls" },
-          h(
-            "label",
-            { className: "file-picker" },
-            h("span", null, "map_timestamp folder"),
-            h("input", { type: "file", ref: folderRef, disabled, multiple: true, webkitdirectory: "" })
-          ),
-          h(PipelineRunControls, {
-            optionId: "Option 1",
-            disabled,
-            runningRequest,
-            onRun: () =>
-              onSubmitFiles(
-                Array.from(folderRef.current?.files || []),
-                null,
-                "Option 1"
-              ),
-          })
-        )
-      ),
-      h(
-        "div",
-        { className: "pipeline-row pipeline-row-secondary" },
-        h(
-          "div",
-          { className: "pipeline-option-info" },
-          h("div", { className: "pipeline-option-title" }, "Option 2"),
-          h("p", null, "Upload a dataset folder plus an external speech file.")
-        ),
-        h(
-          "div",
-          { className: "pipeline-option-controls" },
-          h(
-            "label",
-            { className: "file-picker" },
-            h("span", null, "map_timestamp folder"),
-            h("input", { type: "file", ref: datasetRef, disabled, multiple: true, webkitdirectory: "" })
-          ),
-          h(
-            "label",
-            { className: "file-picker" },
-            h("span", null, "speech_path (.json)"),
-            h("input", { type: "file", accept: ".json,application/json", ref: speechRef, disabled })
-          ),
-          h(PipelineRunControls, {
-            optionId: "Option 2",
-            disabled,
-            runningRequest,
-            onRun: () => {
-              try {
-                submitDatasetWithSpeech();
-              } catch (e) {
-                onError(e instanceof Error ? e.message : String(e));
-              }
-            },
-          })
-        )
-      )
-    )
-  );
-}
-
-function StaticSessionPicker({ sessions, selectedId, onSelect }) {
-  if (!IS_STATIC_MODE) return null;
-  return h(
-    "section",
-    { className: "pipeline-panel" },
-    h("h2", null, "Sample sessions"),
-    sessions.length
-      ? h(
-          "div",
-          { className: "pipeline-row" },
-          h(
-            "div",
-            { className: "pipeline-option-info" },
-            h("div", { className: "pipeline-option-title" }, "Sample Mode"),
-            h("p", null, "Select a sample session.")
-          ),
-          h(
-            "div",
-            { className: "pipeline-option-controls" },
-            h(
-              "select",
-              {
-                value: selectedId || "",
-                onChange: (e) => onSelect(e.target.value),
-              },
-              sessions.map((session) =>
-                h("option", { key: session.id, value: session.id }, session.label || session.id)
-              )
-            )
-          )
-        )
-      : h("p", null, "No published sessions yet.")
-  );
 }
 
 function isEditableKeyTarget(target) {
@@ -3532,40 +3236,22 @@ function DependencyGraph({
   );
 }
 
-function App() {
-  const preparedOnly = usePreparedOnly(IS_STATIC_MODE);
+function App({ session }) {
   const videoRef = useRef(null);
-  const [status, setStatus] = useState("");
-  const [observation, setObservation] = useState("full");
-  const [loadedObservation, setLoadedObservation] = useState("full");
-  const [pipelineCollapsed, setPipelineCollapsed] = useState(false);
-  const [pipelineStep, setPipelineStep] = useState("");
+  const [observation, setObservation] = useState(initialReplay);
+  const videoUrl = session.videoUrls[observation];
   const [error, setError] = useState("");
   const [saveStatus, setSaveStatus] = useState("");
-  const [jobId, setJobId] = useState(null);
-  const [runningRequest, setRunningRequest] = useState(null);
-  const [videoUrl, setVideoUrl] = useState(null);
-  const [manifestPath, setManifestPath] = useState(null);
-  const [manifest, setManifest] = useState(null);
-  const [actionEpisodes, setActionEpisodes] = useState([]);
-  const [relations, setRelations] = useState([]);
+  const manifestPath = session.manifestPath;
+  const [manifest, setManifest] = useState(session.manifest);
+  const [actionEpisodes, setActionEpisodes] = useState(session.manifest.action_episodes);
+  const [relations, setRelations] = useState(() => filterAllowedRelations(session.manifest.dependency_relations || []));
   const [currentTime, setCurrentTime] = useState(0);
   const [dirtyVersion, setDirtyVersion] = useState(0);
-  const [staticSessions, setStaticSessions] = useState([]);
-  const [staticIndexBaseUrl, setStaticIndexBaseUrl] = useState(null);
-  const [selectedStaticSessionId, setSelectedStaticSessionId] = useState("");
   const dirtyVersionRef = useRef(0);
   const lastSavedDirtyVersionRef = useRef(0);
   const saveInFlightRef = useRef(false);
   const pendingSaveRef = useRef(false);
-  const completedPipelineJobsRef = useRef(new Set());
-  const pipelineRequestCounterRef = useRef(0);
-  const activePipelineRequestRef = useRef(null);
-  const selectedStaticSession = useMemo(
-    () => staticSessions.find((session) => session.id === selectedStaticSessionId) || null,
-    [selectedStaticSessionId, staticSessions]
-  );
-
   const conversations = useMemo(() => conversationsFromManifest(manifest), [manifest]);
   const duration = useMemo(
     () => manifestDuration(manifest, conversations, actionEpisodes),
@@ -3616,218 +3302,6 @@ function App() {
     [duration]
   );
 
-  const loadManifestAndGraph = useCallback(async (nextManifestPath) => {
-    const graphParams = new URLSearchParams({
-      manifest_path: nextManifestPath,
-    });
-    const graphResp = await fetch(`/api/dependency/graph?${graphParams.toString()}`);
-    const graphData = await readResponseJson(graphResp, "/api/dependency/graph");
-    if (!graphResp.ok) {
-      throw new Error((graphData && graphData.error) || "Dependency graph request failed.");
-    }
-    const labeledManifestPath = graphData.manifest_path || nextManifestPath;
-    let nextManifest = readManifestObject(graphData.manifest);
-    if (!nextManifest) {
-      const manifestResp = await fetch(repoAssetUrl(labeledManifestPath, Date.now()), { cache: "no-store" });
-      if (!manifestResp.ok) throw new Error("Could not load labeled manifest.");
-      nextManifest = readManifestObject(await manifestResp.json());
-    }
-    if (!nextManifest) throw new Error("Invalid manifest format.");
-    return {
-      manifest: {
-        ...nextManifest,
-        action_episodes: graphData.action_episodes || nextManifest.action_episodes || [],
-        dependency_relations: graphData.dependency_relations || nextManifest.dependency_relations || [],
-      },
-      manifestPath: labeledManifestPath,
-    };
-  }, []);
-
-  const applyDependencyManifest = useCallback((nextManifest, nextManifestPath = null) => {
-    setManifest(nextManifest);
-    if (nextManifestPath) setManifestPath(nextManifestPath);
-    setActionEpisodes(nextManifest.action_episodes || []);
-    setRelations(filterAllowedRelations(nextManifest.dependency_relations || []));
-    dirtyVersionRef.current = 0;
-    lastSavedDirtyVersionRef.current = 0;
-    setDirtyVersion(0);
-    setSaveStatus("");
-  }, []);
-
-  const applyPipelineResult = useCallback(async (data, request, completionToken) => {
-    if (activePipelineRequestRef.current !== request || completedPipelineJobsRef.current.has(completionToken)) return;
-    // Reserve before fetching a legacy manifest so overlapping status responses
-    // cannot reload the video and start another thumbnail extraction.
-    completedPipelineJobsRef.current.add(completionToken);
-    setJobId(null);
-    setPipelineStep("");
-    try {
-      const replay = pipelineReplay(data, request);
-      if (!data.manifest_path || !replay.videoPath) throw new Error("Pipeline completed without a manifest or replay path.");
-      let nextManifest = readManifestObject(data.manifest);
-      let nextManifestPath = data.manifest_path;
-      if (!nextManifest) {
-        const loaded = await loadManifestAndGraph(nextManifestPath);
-        nextManifest = loaded.manifest;
-        nextManifestPath = loaded.manifestPath;
-      }
-      if (activePipelineRequestRef.current !== request) return;
-      applyDependencyManifest(nextManifest, nextManifestPath);
-      setLoadedObservation(replay.observation);
-      setVideoUrl(repoAssetUrl(replay.videoPath, Date.now()));
-      setCurrentTime(0);
-      setStatus(pipelineCompletionStatus(data, nextManifest));
-      setError("");
-      setPipelineCollapsed(true);
-    } catch (e) {
-      if (activePipelineRequestRef.current !== request) return;
-      setError(e instanceof Error ? e.message : String(e));
-      setPipelineCollapsed(false);
-    } finally {
-      if (activePipelineRequestRef.current === request) setRunningRequest(null);
-    }
-  }, [applyDependencyManifest, loadManifestAndGraph]);
-
-  const openPreparedSession = (data) => {
-    const request = { observation: data.observation, requestId: ++pipelineRequestCounterRef.current };
-    activePipelineRequestRef.current = request;
-    return applyPipelineResult(data, request, `prepared:${request.requestId}`);
-  };
-
-  const loadStaticSession = useCallback(
-    async (session, indexBaseUrl = staticIndexBaseUrl) => {
-      if (!session || !indexBaseUrl) return false;
-      setError("");
-      setPipelineStep("");
-      const manifestUrl = staticAssetUrl(session.manifest, indexBaseUrl, Date.now());
-      const manifestResp = await fetch(manifestUrl, { cache: "no-store" });
-      if (!manifestResp.ok) {
-        setError(`Could not load sample manifest: ${session.id}`);
-        return false;
-      }
-      const rawManifest = await manifestResp.json();
-      const nextManifest = readManifestObject(rawManifest);
-      if (!nextManifest) {
-        setError(`Invalid sample manifest: ${session.id}`);
-        return false;
-      }
-      applyDependencyManifest(nextManifest, session.manifest || `${session.id}_labeled.json`);
-      setLoadedObservation(replayObservationFromPath(session.video));
-      setVideoUrl(staticAssetUrl(session.video, indexBaseUrl, Date.now()));
-      setStatus(`sample: ${session.label || session.id}`);
-      const url = new URL(window.location.href);
-      url.searchParams.set("session", session.id);
-      window.history.replaceState({}, "", url);
-      return true;
-    },
-    [applyDependencyManifest, staticIndexBaseUrl]
-  );
-
-  useEffect(() => {
-    if (!IS_STATIC_MODE) return undefined;
-    let cancelled = false;
-    const run = async () => {
-      try {
-        const indexUrl = staticDataIndexUrl(Date.now());
-        const resp = await fetch(indexUrl, { cache: "no-store" });
-        if (!resp.ok) {
-          setError("Could not load sample_data/index.json.");
-          return;
-        }
-        const data = await resp.json();
-        const sessions = Array.isArray(data?.sessions) ? data.sessions : [];
-        if (cancelled) return;
-        const baseUrl = new URL(STATIC_CONFIG.dataIndexUrl || "../sample_data/index.json", window.location.href).toString();
-        setStaticIndexBaseUrl(baseUrl);
-        setStaticSessions(sessions);
-        const requestedId = new URLSearchParams(window.location.search).get("session") || STATIC_CONFIG.defaultSessionId || sessions[0]?.id || "";
-        setSelectedStaticSessionId(requestedId);
-        const session = sessions.find((item) => item.id === requestedId) || sessions[0];
-        if (session) {
-          await loadStaticSession(session, baseUrl);
-        } else {
-          setStatus("Sample Mode");
-        }
-      } catch (e) {
-        if (!cancelled) setError(e instanceof Error ? e.message : String(e));
-      }
-    };
-    void run();
-    return () => {
-      cancelled = true;
-    };
-  }, [loadStaticSession]);
-
-  const submitFiles = useCallback(async (
-    sessionFiles,
-    speechFile = null,
-    optionId = "Option 1"
-  ) => {
-    setError("");
-    setPipelineStep("");
-    setSaveStatus("");
-    dirtyVersionRef.current = 0;
-    lastSavedDirtyVersionRef.current = 0;
-    setDirtyVersion(0);
-    const files = Array.from(sessionFiles || []);
-    if (!files.length) {
-      setError("Provide a map_timestamp folder.");
-      return;
-    }
-    const stem = detectSessionStem(files);
-    if (!stem) {
-      setError("Folder must contain exactly one <map>_<timestamp>.json trajectory file.");
-      return;
-    }
-    if (speechFile && canonicalSessionStem(speechFile.name) !== stem) {
-      setError(`speech_path basename (${canonicalSessionStem(speechFile.name)}) must match ${stem}.`);
-      return;
-    }
-    setPipelineCollapsed(false);
-    const request = { optionId, observation, requestId: ++pipelineRequestCounterRef.current };
-    activePipelineRequestRef.current = request;
-    setJobId(null);
-    setRunningRequest(request);
-    try {
-      const fd = new FormData();
-      files.forEach((file, idx) => {
-        fd.append(`session_file_${idx}`, file, file.webkitRelativePath || file.name);
-      });
-      if (speechFile) fd.append("speech", speechFile);
-      fd.append("observation", observation);
-      fd.append("action_level", "auto");
-      const resp = await fetch("/api/pipeline/run", { method: "POST", body: fd });
-      if (resp.status === 413) {
-        throw new Error("The selected folder exceeds the server upload size limit (413). Upload a smaller session folder or increase the server upload limit.");
-      }
-      const data = await readResponseJson(resp, "/api/pipeline/run");
-      if (activePipelineRequestRef.current !== request) return;
-      if (!resp.ok) {
-        setError((data && data.error) || `Pipeline request failed (${resp.status}).`);
-        setRunningRequest(null);
-        return;
-      }
-      if (data?.status === "error") throw new Error(data.error || "Pipeline failed.");
-      if (data?.status === "done") {
-        await applyPipelineResult(data, request, data.job_id || `request:${request.requestId}`);
-        return;
-      }
-      if (!data?.job_id) throw new Error("Pipeline response did not include a job ID.");
-      completedPipelineJobsRef.current.delete(data.job_id);
-      setJobId(data.job_id);
-      setStatus(data.status || "queued");
-      setManifest(null);
-      setManifestPath(null);
-      setVideoUrl(null);
-      setActionEpisodes([]);
-      setRelations([]);
-    } catch (e) {
-      if (activePipelineRequestRef.current !== request) return;
-      setError(e instanceof Error ? e.message : String(e));
-      setRunningRequest(null);
-    }
-  }, [applyPipelineResult, observation]);
-
   const updateConversations = useCallback((nextConversations) => {
     setManifest((prev) => {
       if (!prev) return prev;
@@ -3839,56 +3313,7 @@ function App() {
     markDirty();
   }, [markDirty]);
 
-  useEffect(() => {
-    if (!jobId || !runningRequest) return undefined;
-    const request = runningRequest;
-    let polling = false;
-    const tick = async () => {
-      if (polling || activePipelineRequestRef.current !== request || completedPipelineJobsRef.current.has(jobId)) return;
-      polling = true;
-      try {
-        const resp = await fetch(`/api/pipeline/status?job_id=${encodeURIComponent(jobId)}`);
-        const data = await readResponseJson(resp, "/api/pipeline/status");
-        if (activePipelineRequestRef.current !== request || completedPipelineJobsRef.current.has(jobId)) return;
-        if (!resp.ok) {
-          setError((data && data.error) || "Status request failed.");
-          setPipelineCollapsed(false);
-          setJobId(null);
-          setRunningRequest(null);
-          return;
-        }
-        setStatus(String(data.status || ""));
-        setPipelineStep(data.step != null && data.step !== "" ? String(data.step) : "");
-        if (data.status === "error") {
-          setError(String(data.error || "Pipeline failed."));
-          setPipelineCollapsed(false);
-          setJobId(null);
-          setRunningRequest(null);
-          return;
-        }
-        if (!data.error) setError("");
-        if (data.status === "done") {
-          await applyPipelineResult(data, request, jobId);
-        }
-      } catch (e) {
-        if (activePipelineRequestRef.current !== request) return;
-        setError(e instanceof Error ? e.message : String(e));
-        setPipelineCollapsed(false);
-        setJobId(null);
-        setRunningRequest(null);
-      } finally {
-        polling = false;
-      }
-    };
-    const id = setInterval(tick, 1500);
-    return () => clearInterval(id);
-  }, [applyPipelineResult, jobId, runningRequest]);
-
   const saveGraph = useCallback(async (options = {}) => {
-    if (!manifestPath) {
-      setError("Run pipeline first so there is a manifest to save.");
-      return;
-    }
     if (IS_STATIC_MODE) {
       const currentConversations = conversationsFromManifest(manifest);
       const allowedRelations = filterAllowedRelations(relations);
@@ -3905,8 +3330,7 @@ function App() {
       };
       setManifest(nextManifest);
       setRelations(allowedRelations);
-      const stem = selectedStaticSession?.id || canonicalSessionStem(manifestPath) || "session";
-      downloadJson(`${stem}_labeled.json`, nextManifest);
+      downloadJson(`${sessionId}_labeled.json`, nextManifest);
       lastSavedDirtyVersionRef.current = dirtyVersionRef.current;
       setSaveStatus("saved");
       return;
@@ -3942,7 +3366,6 @@ function App() {
       }
       lastSavedDirtyVersionRef.current = versionAtStart;
       if (dirtyVersionRef.current === versionAtStart) {
-        setManifestPath(data.manifest_path || manifestPath);
         setActionEpisodes(data.action_episodes || actionEpisodes);
         setRelations(filterAllowedRelations(data.dependency_relations || allowedRelations));
         setSaveStatus("saved");
@@ -3963,7 +3386,7 @@ function App() {
         }, 1200);
       }
     }
-  }, [actionEpisodes, manifest, manifestPath, relations, selectedStaticSession]);
+  }, [actionEpisodes, manifest, manifestPath, relations]);
 
   useEffect(() => {
     if (IS_STATIC_MODE || !manifestPath || dirtyVersion === 0 || dirtyVersion === lastSavedDirtyVersionRef.current) {
@@ -3975,22 +3398,23 @@ function App() {
     return () => clearTimeout(id);
   }, [dirtyVersion, manifestPath, saveGraph]);
 
-  const selectStaticSession = useCallback(
-    (sessionId) => {
-      setSelectedStaticSessionId(sessionId);
-      const session = staticSessions.find((item) => item.id === sessionId);
-      if (session) void loadStaticSession(session, staticIndexBaseUrl);
-    },
-    [loadStaticSession, staticIndexBaseUrl, staticSessions]
-  );
+  useEffect(() => {
+    if (dirtyVersion === lastSavedDirtyVersionRef.current) return;
+    const warnBeforeLeaving = (event) => {
+      if (dirtyVersionRef.current !== lastSavedDirtyVersionRef.current) {
+        event.preventDefault();
+        event.returnValue = true;
+      }
+    };
+    window.addEventListener("beforeunload", warnBeforeLeaving);
+    return () => window.removeEventListener("beforeunload", warnBeforeLeaving);
+  }, [dirtyVersion, saveStatus]);
 
   const isSaving = !IS_STATIC_MODE && (saveStatus === "saving" || saveStatus === "auto-saving");
   const hasWorkspace = Boolean(manifest && seekableVideoUrl);
   const statusPanel = h(
     "section",
     { className: "status dependency-status" },
-    status && h("div", null, pipelineStep ? `status: ${status} | step: ${pipelineStep}` : `status: ${status}`),
-    manifestPath && h("div", { className: "manifest-line" }, `manifest: ${manifestPath}`),
     error && h("div", { className: "status-error" }, error),
     videoPrepareError && h("div", { className: "status-error" }, videoPrepareError),
     h(
@@ -4009,37 +3433,27 @@ function App() {
     { className: "app dependency-app" },
     h(
       "header",
-      { className: "toolbar dependency-toolbar" },
-      h("h1", null, "Moving Out Dependency Parsing")
+      { className: "toolbar" },
+      h("a", { href: pageUrl("", "", observation), className: "sessions-link" }, "← All sessions"),
+      h("div", { className: "session-title" },
+        h("h1", null, "Dependency Parsing"),
+        h("span", null, sessionId)
+      ),
+      h(ObservationControl, {
+        value: observation,
+        videoUrls: session.videoUrls,
+        onChange: (mode) => {
+          changeReplay(mode);
+          setObservation(mode);
+        },
+      })
     ),
-    IS_STATIC_MODE
-      ? h(StaticSessionPicker, {
-          sessions: staticSessions,
-          selectedId: selectedStaticSessionId,
-          onSelect: selectStaticSession,
-        })
-      : preparedOnly
-      ? h(PreparedSessionPicker, {
-          onOpen: openPreparedSession,
-          disabled: dirtyVersion !== lastSavedDirtyVersionRef.current,
-        })
-      : preparedOnly === null ? null
-      : h(SessionUpload, {
-          onSubmitFiles: submitFiles,
-          onError: (msg) => setError(msg),
-          disabled: Boolean(jobId || runningRequest),
-          observation,
-          onObservationChange: setObservation,
-          runningRequest,
-          collapsed: pipelineCollapsed,
-          onToggleCollapsed: () => setPipelineCollapsed((value) => !value),
-        }),
     !hasWorkspace && statusPanel,
     hasWorkspace
       ? h(DependencyGraph, {
           manifest,
           statusPanel,
-          observation: loadedObservation,
+          observation,
           actionEpisodes,
           relations,
           videoSrc: seekableVideoUrl,
@@ -4059,8 +3473,8 @@ function App() {
             markDirty();
           },
         })
-      : h("section", { className: "dependency-panel empty-panel" }, h("p", { className: "empty" }, videoPreparing ? "Preparing seekable replay..." : preparedOnly ? "Open or import a prepared session." : "Run a pipeline or saved dataset to build the dependency graph."))
+      : h("section", { className: "dependency-panel empty-panel" }, h("p", { className: "empty" }, videoPreparing ? "Loading replay…" : "Replay unavailable."))
   );
 }
 
-createRoot(document.getElementById("root")).render(h(App, null));
+openSessionPage((root, session) => createRoot(root).render(h(App, { session })));

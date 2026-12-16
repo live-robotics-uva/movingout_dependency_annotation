@@ -1,6 +1,6 @@
 # Deploy the Moving Out annotation app
 
-The image serves conversation annotation and dependency parsing in `prepared_only` mode. Import an offline-prepared session or reopen one saved on the server. The browser loads React from the same CDN as the existing UI.
+The image serves conversation annotation and dependency parsing for prepared sessions. The browser loads React from the same CDN as the existing UI.
 
 ## Local smoke test
 
@@ -14,9 +14,9 @@ docker run --rm --name movingout-annotation -p 127.0.0.1:8000:8000 `
   movingout-annotation:local
 ```
 
-Open [the local annotation app](http://127.0.0.1:8000/?server=1). Under **Dependency parsing**, open a bundled session from **Saved sessions** or use **Import and open** with a new prepared session folder. A session contains `<stem>_speech.json`, `<stem>_labeled.json`, `<stem>_full_replay.mp4` and `<stem>_partial_replay.mp4`. Raw WAV files and trajectory JSON are unnecessary for import.
+Open [the session list](http://127.0.0.1:8000/?server=1) and select **Dependency Parsing** beside a session. A prepared session folder contains `<stem>_speech.json`, `<stem>_labeled.json`, `<stem>_full_replay.mp4` and `<stem>_partial_replay.mp4`.
 
-The bundled session `choose_target_area_two_full_difficulty_1_seed_12_20260726145256` has both replays and four dependency relations. Edit an action or relation, click **Save graph**, then stop the container and run the same `docker run` again. Select the session and **Partial** replay, open it, and confirm the edit. The same session is available in **Conversation annotation**. A second import with the same stem returns HTTP 409. Use **Open saved session** to resume it.
+The bundled session `choose_target_area_two_full_difficulty_1_seed_12_20260726145256` has both replays and four dependency relations. Edit an action or relation, click **Save graph**, then stop the container and run the same `docker run` again. Open the session, switch to **Partial**, and confirm the edit. The same row also opens **Conversation Annotation**.
 
 ## Azure setup
 
@@ -43,4 +43,4 @@ $annotationAzure = @{
 
 The script prompts for the secret value, builds in Azure Container Registry, deploys one Consumption replica and enables external HTTPS ingress after Entra authentication is configured. Use `-BuildLocally` if your subscription lacks ACR cloud builds and you have Docker and image push permissions. A redeployment temporarily switches ingress to internal while Azure updates the auth configuration. The Azure Files shares persist when the image or revision changes.
 
-Before importing a real session, verify that anonymous visitors are redirected to sign-in, an account outside the configured editor list cannot open the app, and an editor can open and save a session. Use the app URL printed by the script. The app maintains one shared copy of each session. Coordinate edits if two annotators need to work on the same session.
+Verify that anonymous visitors are redirected to sign-in, an account outside the configured editor list cannot open the app, and an editor can open and save a session. Use the app URL printed by the script. The app maintains one shared copy of each session. Coordinate edits if two annotators need to work on the same session.

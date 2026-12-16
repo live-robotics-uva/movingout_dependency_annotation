@@ -11,13 +11,11 @@ import re
 import shutil
 import tempfile
 import threading
-from email.parser import BytesParser
-from email.policy import default as email_policy
 from http import HTTPStatus
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import Any, Iterable
-from urllib.parse import parse_qs, urlparse
+from urllib.parse import parse_qs, unquote, urlsplit
 
 from .manifest import (
     DEFAULT_ACTION_WINDOW_TAIL_S,
@@ -43,12 +41,13 @@ from .range_static_files import ByteRangeStaticFileMixin
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 SAMPLE_DATA = REPO_ROOT / "sample_data"
-SAVED_DATASETS = REPO_ROOT / "saved_datasets"
-EVAL_DATA = REPO_ROOT / "eval_data"
+DATA_ROOT = Path(os.environ.get("ANNOTATION_DATA_ROOT", REPO_ROOT)).resolve()
+SAVED_DATASETS = DATA_ROOT / "saved_datasets"
+EVAL_DATA = DATA_ROOT / "eval_data"
 REQUIRED_SUFFIXES = ("_speech.json", "_labeled.json", "_full_replay.mp4", "_partial_replay.mp4")
 SESSION_STEM = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]*")
 MAX_UPLOAD_BYTES = int(os.environ.get("WEB_VIZ_MAX_UPLOAD_MB", "128")) * 1024 * 1024
-SESSION_IMPORT_LOCK = threading.Lock()
+SESSION_OPEN_LOCK = threading.Lock()
 log = logging.getLogger(__name__)
 
 def _session_stem_from_manifest_path(manifest_path: Path) -> str:
@@ -62,14 +61,6 @@ def _session_stem_from_manifest_path(manifest_path: Path) -> str:
     if name.endswith("_speech"):
         name = name[: -len("_speech")]
     return name
-
-def _is_path_under(path: Path, directory: Path) -> bool:
-    """True if ``path`` is inside ``directory`` (resolved)."""
-    try:
-        path.resolve().relative_to(directory.resolve())
-        return True
-    except ValueError:
-        return False
 
 def _session_dir(stem: str) -> Path:
     return SAVED_DATASETS / stem
@@ -772,7 +763,7 @@ def _compute_metrics_labeled_vs_speech() -> dict[str, Any]:
     for lf in labeled_files:
         stem = _session_stem_from_manifest_path(lf)
         sp = _speech_path_for_stem(stem)
-        rel_lf = str(lf.relative_to(REPO_ROOT))
+        rel_lf = _repo_asset_path(lf)
         if not sp.is_file():
             err = f"missing {sp.name}"
             log.warning("compute-from-labeled skip stem=%s labeled=%s reason=%s", stem, rel_lf, err)
@@ -894,12 +885,12 @@ def _compute_metrics_labeled_vs_speech() -> dict[str, Any]:
             labeled_with_category,
             unmatched_labeled,
             rel_lf,
-            str(sp.relative_to(REPO_ROOT)),
+            _repo_asset_path(sp),
         )
         file_results.append({
             "stem": stem,
             "labeled_file": rel_lf,
-            "speech_file": str(sp.relative_to(REPO_ROOT)),
+            "speech_file": _repo_asset_path(sp),
             "pairs": len(file_rows),
             "accuracy": mfile.get("accuracy"),
             "macro_f1": mfile.get("macro_f1"),
@@ -964,7 +955,9 @@ def _save_dependency_graph(
     return _normalize_manifest_file(labeled_path), labeled_path
 
 def _repo_asset_path(path: Path) -> str:
-    return str(Path(path).relative_to(REPO_ROOT)).replace("\\", "/")
+    """Use the public session URL even when the working files live outside the app."""
+    return "saved_datasets/" + path.relative_to(SAVED_DATASETS).as_posix()
+
 
 def _prepared_job_payload(
     result: dict[str, Any],
@@ -1006,41 +999,13 @@ def _prepared_job_payload(
         "removed_action_relation_count": result.get("removed_action_relation_count", 0),
     }
 
-def _parse_multipart_form(
-    body: bytes,
-    content_type: str,
-) -> tuple[dict[str, tuple[str, bytes]], dict[str, str]]:
-    files: dict[str, tuple[str, bytes]] = {}
-    fields: dict[str, str] = {}
-    raw_message = (
-        f"Content-Type: {content_type}\r\n"
-        "MIME-Version: 1.0\r\n"
-        "\r\n"
-    ).encode("utf-8") + body
-    message = BytesParser(policy=email_policy).parsebytes(raw_message)
-    if not message.is_multipart():
-        return files, fields
-    for part in message.iter_parts():
-        if part.get_content_disposition() != "form-data":
-            continue
-        field_name = part.get_param("name", header="content-disposition") or ""
-        if not field_name:
-            continue
-        payload = part.get_payload(decode=True) or b""
-        file_name = part.get_filename()
-        if file_name:
-            files[str(field_name)] = (str(file_name), payload)
-        else:
-            fields[str(field_name)] = payload.decode("utf-8", errors="replace")
-    return files, fields
-
-
 def _editable_manifest_path(relative: str) -> Path:
     parts = Path(relative).parts
     if len(parts) == 3 and parts[0] == "saved_datasets" and SESSION_STEM.fullmatch(parts[1]):
         directory = SAVED_DATASETS / parts[1]
         labeled = directory / f"{directory.name}_labeled.json"
-        if not directory.is_symlink() and labeled.is_file() and not labeled.is_symlink() and parts[2] == labeled.name:
+        if parts[2] == labeled.name:
+            _inspect_prepared_session(directory)
             return labeled
     raise ValueError("Select the labeled manifest of an opened session.")
 
@@ -1058,79 +1023,43 @@ def _inspect_prepared_session(directory: Path) -> dict[str, Any]:
 
 
 def _list_sessions() -> list[dict[str, str]]:
-    stems = set()
+    # A saved copy always takes precedence over the bundled version, as in _open_session.
+    folders = {}
     for root in (SAMPLE_DATA, SAVED_DATASETS):
-        if not root.is_dir():
+        if root.is_dir():
+            for folder in root.iterdir():
+                if SESSION_STEM.fullmatch(folder.name) and folder.is_dir():
+                    folders[folder.name] = folder
+
+    sessions = []
+    for stem, folder in sorted(folders.items()):
+        try:
+            _inspect_prepared_session(folder)
+        except (OSError, ValueError, TypeError) as exc:
+            log.warning("Skipping unavailable session %s: %s", stem, exc)
             continue
-        for folder in root.iterdir():
-            stem = folder.name
-            if SESSION_STEM.fullmatch(stem) and not folder.is_symlink() and all(
-                (folder / f"{stem}{suffix}").is_file() for suffix in REQUIRED_SUFFIXES
-            ):
-                stems.add(stem)
-    return [{"stem": stem} for stem in sorted(stems)]
-
-
-def _install_session(stem: str, populate) -> dict[str, Any]:
-    destination = SAVED_DATASETS / stem
-    with SESSION_IMPORT_LOCK:
-        if destination.exists() or destination.is_symlink():
-            raise FileExistsError("Session is already saved. Open it from Saved sessions.")
-        SAVED_DATASETS.mkdir(parents=True, exist_ok=True)
-        with tempfile.TemporaryDirectory(prefix=".import-", dir=SAVED_DATASETS) as staging:
-            directory = Path(staging) / stem
-            directory.mkdir()
-            populate(directory)
-            _inspect_prepared_session(directory)
-            directory.rename(destination)
-    return _inspect_prepared_session(destination)
+        sessions.append({"stem": stem})
+    return sessions
 
 
 def _open_session(stem: str) -> dict[str, Any]:
     if not SESSION_STEM.fullmatch(stem):
-        raise ValueError("Select a saved session.")
+        raise ValueError("Select a valid session.")
     destination = SAVED_DATASETS / stem
-    if destination.exists() or destination.is_symlink():
-        return _inspect_prepared_session(destination)
-
-    source = SAMPLE_DATA / stem
-    _inspect_prepared_session(source)
-
-    def copy_sample(directory: Path) -> None:
-        for suffix in REQUIRED_SUFFIXES:
-            name = f"{stem}{suffix}"
-            shutil.copyfile(source / name, directory / name)
-
-    try:
-        return _install_session(stem, copy_sample)
-    except FileExistsError:
-        return _inspect_prepared_session(destination)
-
-
-def _import_session(parts: dict[str, tuple[str, bytes]]) -> dict[str, Any]:
-    files: dict[str, bytes] = {}
-    for field, (name, data) in parts.items():
-        if field.startswith("session_file_"):
-            filename = Path(name.replace("\\", "/")).name
-            if filename in files:
-                raise ValueError(f"Duplicate session file: {filename}")
-            files[filename] = data
-    labels = [name for name in files if name.endswith("_labeled.json")]
-    if len(labels) != 1:
-        raise ValueError("Choose a prepared session folder with one *_labeled.json file.")
-    stem = labels[0].removesuffix("_labeled.json")
-    if not SESSION_STEM.fullmatch(stem):
-        raise ValueError("Invalid session name.")
-    if (SAMPLE_DATA / stem).exists():
-        raise FileExistsError("This session is included with the app. Open it from Saved sessions.")
-
-    def write_upload(directory: Path) -> None:
-        for suffix in REQUIRED_SUFFIXES:
-            name = f"{stem}{suffix}"
-            if name in files:
-                (directory / name).write_bytes(files[name])
-
-    return _install_session(stem, write_upload)
+    with SESSION_OPEN_LOCK:
+        if not destination.exists() and not destination.is_symlink():
+            source = SAMPLE_DATA / stem
+            _inspect_prepared_session(source)
+            SAVED_DATASETS.mkdir(parents=True, exist_ok=True)
+            with tempfile.TemporaryDirectory(prefix=".opening-", dir=SAVED_DATASETS) as staging:
+                directory = Path(staging) / stem
+                directory.mkdir()
+                for suffix in REQUIRED_SUFFIXES:
+                    name = f"{stem}{suffix}"
+                    shutil.copyfile(source / name, directory / name)
+                _inspect_prepared_session(directory)
+                directory.rename(destination)
+    return _inspect_prepared_session(destination)
 
 
 def _list_field(body: dict, name: str) -> list:
@@ -1140,32 +1069,148 @@ def _list_field(body: dict, name: str) -> list:
     return value
 
 
+def _save_annotation(api: str, path: Path, body: dict) -> dict:
+    if api == "/api/dependency/save":
+        if "action_episodes" not in body or "dependency_relations" not in body:
+            raise ValueError("action_episodes and dependency_relations are required.")
+        manifest, path = _save_dependency_graph(
+            path, _list_field(body, "action_episodes"), _list_field(body, "dependency_relations"),
+            conversations=_list_field(body, "conversations") if "conversations" in body else None,
+        )
+        return {
+            "ok": True, "manifest_path": _repo_asset_path(path),
+            "action_episodes": manifest.get("action_episodes") or [],
+            "dependency_relations": manifest.get("dependency_relations") or [],
+        }
+    if api == "/api/speakers/update":
+        speakers = body.get("speakers")
+        if not isinstance(speakers, dict):
+            raise ValueError("speakers must be an object.")
+        path = _update_manifest_speakers(path, speakers)
+    else:
+        conversations = _list_field(body, "conversation_edits")
+        ops = _list_field(body, "conversation_ops")
+        if conversations or ops:
+            path = _apply_conversation_edits(path, conversations, conversation_ops=ops)
+        else:
+            path, _ = _apply_label_edits(path, _list_field(body, "edits"), sentence_edits=_list_field(body, "sentence_edits"))
+    return {"ok": True, "manifest_path": _repo_asset_path(path)}
+
+
+EDITOR_DIRS = ("conversation_annotation", "dependency_parsing")
+
+
+def public_file(relative: str) -> Path | None:
+    """Only publish the editor assets, labeled manifests and recorded replays."""
+    if not relative or (relative.endswith("/") and relative[:-1] in EDITOR_DIRS):
+        relative += "index.html"
+    parts = relative.split("/")
+    if relative in ("index.html", "prepared_sessions.js", "sample_data/index.json"):
+        path = REPO_ROOT / relative
+    elif len(parts) == 2 and parts[0] in EDITOR_DIRS and parts[1] in (
+        "index.html", "app.js", "styles.css", "components.js"
+    ):
+        path = REPO_ROOT / relative
+    elif len(parts) == 3 and parts[0] in ("saved_datasets", "sample_data"):
+        prefix, stem, name = parts
+        if not SESSION_STEM.fullmatch(stem) or name not in (
+            f"{stem}_labeled.json", f"{stem}_full_replay.mp4", f"{stem}_partial_replay.mp4"
+        ):
+            return None
+        root = SAVED_DATASETS if prefix == "saved_datasets" else SAMPLE_DATA
+        path = root / stem / name
+    else:
+        return None
+    if path.resolve() != path or not path.is_file():
+        return None
+    return path
+
+
+def _read_api(api: str, manifest_path: str) -> dict:
+    if api == "/api/pipeline/health":
+        return {"ok": True, "mode": "prepared_only"}
+    if api == "/api/sessions":
+        return {"sessions": _list_sessions()}
+    if api == "/api/dependency/graph":
+        manifest, path = _read_dependency_graph_manifest(_editable_manifest_path(manifest_path))
+        return {
+            "ok": True,
+            "manifest_path": _repo_asset_path(path),
+            "manifest": manifest,
+            "action_episodes": manifest.get("action_episodes") or [],
+            "dependency_relations": manifest.get("dependency_relations") or [],
+            "agent_holding_intervals": manifest.get("agent_holding_intervals"),
+        }
+    if api == "/api/metrics/summary":
+        return _metrics_summary()
+    if api == "/api/metrics/compute-from-labeled":
+        return _compute_metrics_labeled_vs_speech()
+    raise FileNotFoundError
+
+
+def handle_api(
+    api: str,
+    *,
+    manifest_path: str = "",
+    body: bytes | None = None,
+    content_type: str = "",
+) -> tuple[dict, HTTPStatus]:
+    """Share session and annotation operations between the local and WSGI servers."""
+    try:
+        if body is None:
+            return _read_api(api, manifest_path), HTTPStatus.OK
+        if api not in (
+            "/api/sessions/open", "/api/pipeline/run", "/api/dependency/save",
+            "/api/labels/update", "/api/speakers/update",
+        ):
+            return {"error": "Unknown endpoint."}, HTTPStatus.NOT_FOUND
+        if content_type != "application/json":
+            return {"error": "Select an existing session."}, HTTPStatus.UNSUPPORTED_MEDIA_TYPE
+        data = json.loads(body)
+        if not isinstance(data, dict):
+            raise ValueError("Expected a JSON object.")
+        # Older clients open a prepared session by stem through /api/pipeline/run.
+        if api in ("/api/sessions/open", "/api/pipeline/run"):
+            observation = normalize_observation_mode(data.get("observation"))
+            result = _open_session(str(data.get("stem", "")))
+            return _prepared_job_payload(result, observation, "auto"), HTTPStatus.OK
+        path = _editable_manifest_path(str(data.get("manifest_path", "")))
+        return _save_annotation(api, path, data), HTTPStatus.OK
+    except (FileNotFoundError, NotADirectoryError):
+        return {"error": "Session or endpoint not found."}, HTTPStatus.NOT_FOUND
+    except (ValueError, TypeError) as exc:
+        return {"error": str(exc)}, HTTPStatus.BAD_REQUEST
+    except OSError:
+        log.exception("Could not read or save session")
+        return {"error": "Could not read or save the session."}, HTTPStatus.INTERNAL_SERVER_ERROR
+
+
 class AnnotationHandler(ByteRangeStaticFileMixin, SimpleHTTPRequestHandler):
     extensions_map = {**SimpleHTTPRequestHandler.extensions_map, ".mp4": "video/mp4"}
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, directory=str(REPO_ROOT), **kwargs)
 
-    def send_head(self):
-        path = Path(self.translate_path(self.path))
-        if path == path.resolve():
-            ui_files = (REPO_ROOT, REPO_ROOT / "index.html", REPO_ROOT / "prepared_sessions.js")
-            if path in ui_files or any(
-                _is_path_under(path, REPO_ROOT / name)
-                for name in ("conversation_annotation", "dependency_parsing")
-            ):
-                return super().send_head()
-            if path == SAMPLE_DATA / "index.json":
-                return super().send_head()
-            if path.parent.parent in (SAMPLE_DATA, SAVED_DATASETS) and SESSION_STEM.fullmatch(path.parent.name):
-                if path.name in {f"{path.parent.name}{suffix}" for suffix in REQUIRED_SUFFIXES if suffix != "_speech.json"}:
-                    return super().send_head()
-        self.send_error(HTTPStatus.NOT_FOUND)
-        return None
+    def translate_path(self, path):
+        # send_head resolves the request once before either static-file handler opens it.
+        return str(self.asset_path)
 
-    def list_directory(self, path):
-        self.send_error(HTTPStatus.NOT_FOUND)
-        return None
+    def send_head(self):
+        parsed = urlsplit(self.path)
+        relative = unquote(parsed.path).lstrip("/")
+        if relative in EDITOR_DIRS:
+            self.send_response(HTTPStatus.FOUND)
+            location = "/" + relative + "/"
+            if parsed.query:
+                location += "?" + parsed.query
+            self.send_header("Location", location)
+            self.end_headers()
+            return None
+        self.asset_path = public_file(relative)
+        if self.asset_path is None:
+            self.send_error(HTTPStatus.NOT_FOUND)
+            return None
+        return super().send_head()
 
     def _send_json(self, payload: dict, status: HTTPStatus = HTTPStatus.OK) -> None:
         body = json.dumps(payload).encode("utf-8")
@@ -1177,100 +1222,25 @@ class AnnotationHandler(ByteRangeStaticFileMixin, SimpleHTTPRequestHandler):
         self.wfile.write(body)
 
     def do_GET(self) -> None:  # noqa: N802
-        parsed = urlparse(self.path)
-        api = parsed.path.rstrip("/")
-        try:
-            if api == "/api/pipeline/health":
-                self._send_json({"ok": True, "mode": "prepared_only"})
-            elif api == "/api/sessions":
-                self._send_json({"sessions": _list_sessions()})
-            elif api == "/api/dependency/graph":
-                relative = parse_qs(parsed.query).get("manifest_path", [""])[0]
-                manifest, path = _read_dependency_graph_manifest(_editable_manifest_path(relative))
-                self._send_json({
-                    "ok": True, "manifest_path": _repo_asset_path(path), "manifest": manifest,
-                    "action_episodes": manifest.get("action_episodes") or [],
-                    "dependency_relations": manifest.get("dependency_relations") or [],
-                    "agent_holding_intervals": manifest.get("agent_holding_intervals"),
-                })
-            elif api == "/api/metrics/summary":
-                self._send_json(_metrics_summary())
-            elif api == "/api/metrics/compute-from-labeled":
-                self._send_json(_compute_metrics_labeled_vs_speech())
-            elif api == "/api" or api.startswith("/api/"):
-                self._send_json({"error": "Unknown endpoint."}, HTTPStatus.NOT_FOUND)
-            else:
-                super().do_GET()
-        except ValueError as exc:
-            self._send_json({"error": str(exc)}, HTTPStatus.BAD_REQUEST)
+        parsed = urlsplit(self.path)
+        if not parsed.path.startswith("/api/"):
+            super().do_GET()
+            return
+        manifest = parse_qs(parsed.query).get("manifest_path", [""])[0]
+        self._send_json(*handle_api(parsed.path.rstrip("/"), manifest_path=manifest))
 
     def do_POST(self) -> None:  # noqa: N802
-        api = urlparse(self.path).path.rstrip("/")
-        if api not in ("/api/pipeline/run", "/api/dependency/save", "/api/labels/update", "/api/speakers/update"):
-            self._send_json({"error": "Unknown endpoint."}, HTTPStatus.NOT_FOUND)
-            return
         length = self.headers.get("Content-Length", "0")
         if not length.isascii() or not length.isdecimal() or len(length) > 15:
             self._send_json({"error": "Invalid Content-Length."}, HTTPStatus.BAD_REQUEST)
             return
         if int(length) > MAX_UPLOAD_BYTES:
-            self._send_json({"error": "The upload exceeds the server size limit."}, HTTPStatus.REQUEST_ENTITY_TOO_LARGE)
+            self._send_json({"error": "The request exceeds the server size limit."}, HTTPStatus.REQUEST_ENTITY_TOO_LARGE)
             return
-        try:
-            raw = self.rfile.read(int(length))
-            content_type = self.headers.get("Content-Type", "")
-            if api == "/api/pipeline/run" and content_type.startswith("multipart/form-data"):
-                files, fields = _parse_multipart_form(raw, content_type)
-                observation = normalize_observation_mode(fields.get("observation"))
-                self._send_json(_prepared_job_payload(_import_session(files), observation, "auto"))
-                return
-            body = json.loads(raw)
-            if not isinstance(body, dict):
-                raise ValueError("Expected a JSON object.")
-            if api == "/api/pipeline/run":
-                observation = normalize_observation_mode(body.get("observation"))
-                result = _open_session(str(body.get("stem", "")))
-                self._send_json(_prepared_job_payload(result, observation, "auto"))
-            else:
-                path = _editable_manifest_path(str(body.get("manifest_path", "")))
-                self._send_json(self._save_annotation(api, path, body))
-        except FileExistsError as exc:
-            self._send_json({"error": str(exc)}, HTTPStatus.CONFLICT)
-        except (FileNotFoundError, NotADirectoryError):
-            self._send_json({"error": "Saved session not found."}, HTTPStatus.NOT_FOUND)
-        except (ValueError, TypeError) as exc:
-            self._send_json({"error": str(exc)}, HTTPStatus.BAD_REQUEST)
-        except OSError:
-            log.exception("Could not read or save session")
-            self._send_json({"error": "Could not read or save the session."}, HTTPStatus.INTERNAL_SERVER_ERROR)
-
-    @staticmethod
-    def _save_annotation(api: str, path: Path, body: dict) -> dict:
-        if api == "/api/dependency/save":
-            if "action_episodes" not in body or "dependency_relations" not in body:
-                raise ValueError("action_episodes and dependency_relations are required.")
-            manifest, path = _save_dependency_graph(
-                path, _list_field(body, "action_episodes"), _list_field(body, "dependency_relations"),
-                conversations=_list_field(body, "conversations") if "conversations" in body else None,
-            )
-            return {
-                "ok": True, "manifest_path": _repo_asset_path(path),
-                "action_episodes": manifest.get("action_episodes") or [],
-                "dependency_relations": manifest.get("dependency_relations") or [],
-            }
-        if api == "/api/speakers/update":
-            speakers = body.get("speakers")
-            if not isinstance(speakers, dict):
-                raise ValueError("speakers must be an object.")
-            path = _update_manifest_speakers(path, speakers)
-        else:
-            conversations = _list_field(body, "conversation_edits")
-            ops = _list_field(body, "conversation_ops")
-            if conversations or ops:
-                path = _apply_conversation_edits(path, conversations, conversation_ops=ops)
-            else:
-                path, _ = _apply_label_edits(path, _list_field(body, "edits"), sentence_edits=_list_field(body, "sentence_edits"))
-        return {"ok": True, "manifest_path": _repo_asset_path(path)}
+        api = urlsplit(self.path).path.rstrip("/")
+        self._send_json(*handle_api(
+            api, body=self.rfile.read(int(length)), content_type=self.headers.get_content_type()
+        ))
 
 
 def main() -> None:

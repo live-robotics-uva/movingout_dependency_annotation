@@ -1,107 +1,163 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Moving Out Web Visualization</title>
-    <style>
-      :root {
-        color-scheme: dark;
-        --bg: #0f1320;
-        --panel: #171c2d;
-        --text: #eff3ff;
-        --muted: #b7c0dd;
-        --accent: #4fc3f7;
-        --border: #2a3558;
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sessions · Moving Out Annotation</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --background: #0d1321;
+      --panel: #141d30;
+      --line: #28354c;
+      --accent: #72d1ff;
+      --subtle: #a3b4cf;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; background: var(--background); color: #edf3ff;
+      font: 15px/1.45 "Segoe UI", system-ui, sans-serif;
+    }
+    header { border-bottom: 1px solid var(--line); background: #111929; }
+    .brand, main { width: min(1120px, 92%); margin: auto; }
+    .brand { display: flex; align-items: center; gap: 12px; padding: 20px 0; font-weight: 600; }
+    .symbol {
+      position: relative; width: 27px; height: 24px;
+      background: linear-gradient(135deg, transparent 46%, #7c94b7 46% 54%, transparent 54%);
+    }
+    .symbol::before, .symbol::after {
+      content: ""; position: absolute; width: 11px; height: 11px; border-radius: 4px;
+    }
+    .symbol::before { bottom: 0; background: #ff8b84; }
+    .symbol::after { right: 0; background: var(--accent); }
+    .controls { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 42px 0 22px; }
+    h1 { margin: 0; font-size: 32px; line-height: 1.2; letter-spacing: -.025em; font-weight: 650; }
+    #count { color: var(--subtle); font-size: 19px; font-weight: 400; margin-left: 10px; letter-spacing: normal; }
+    input {
+      width: min(380px, 48%); background: var(--panel); border: 1px solid #394961;
+      color: inherit; border-radius: 9px; padding: 10px 14px; font: inherit;
+    }
+    input::placeholder { color: var(--subtle); }
+    a:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .catalog { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; margin-bottom: 48px; }
+    table { width: 100%; border-collapse: collapse; text-align: left; }
+    th, td { padding: 16px 22px; }
+    thead { background: #1a263c; color: #bbcae0; font-size: 13px; }
+    th { font-weight: 600; }
+    tbody tr { border-top: 1px solid var(--line); }
+    tbody tr[hidden] { display: none; }
+    tbody tr:hover, tbody tr:focus-within { background: #192840; }
+    a { color: inherit; text-decoration: none; }
+    td:first-child a { font-weight: 600; font-size: 16px; overflow-wrap: anywhere; }
+    td:first-child a:hover { color: var(--accent); text-decoration: underline; }
+    .details { display: block; margin-top: 4px; color: var(--subtle); font-size: 13px; }
+    .recorded { white-space: nowrap; color: #d2dced; font-variant-numeric: tabular-nums; font-size: 14px; }
+    th:last-child, td:last-child { text-align: right; }
+    .actions { display: flex; gap: 10px; justify-content: flex-end; }
+    .actions a {
+      color: #cfe2f7; border: 1px solid #3c506d; border-radius: 7px; font-size: 14px;
+      padding: 7px 12px; font-weight: 500; text-align: center; white-space: nowrap;
+    }
+    .actions a:first-child { color: var(--accent); background: #14324b; border-color: #265375; }
+    .actions a:hover { color: white; border-color: var(--accent); background: #234562; }
+    #message { margin: 0; padding: 28px 22px; color: var(--subtle); }
+    @media (max-width: 850px) {
+      th, td { padding: 14px; }
+      .actions { flex-direction: column; }
+    }
+    @media (max-width: 600px) {
+      .controls { align-items: stretch; flex-direction: column; margin: 26px 0 16px; }
+      input { width: 100%; }
+      table, tbody { display: block; }
+      thead { display: none; }
+      tbody tr { display: grid; grid-template-columns: 1fr auto; padding: 16px; gap: 14px; }
+      tbody tr:first-child { border: 0; }
+      td { padding: 0; }
+      td:last-child { grid-column: 1 / -1; }
+      .recorded { font-size: 13px; text-align: right; }
+      .actions { flex-direction: row; gap: 8px; flex-wrap: wrap; }
+      .actions a { flex: 1; font-size: 13px; padding: 7px 8px; }
+    }
+  </style>
+</head>
+<body>
+  <header><div class="brand"><span class="symbol" aria-hidden="true"></span>Moving Out Annotation</div></header>
+  <main>
+    <div class="controls">
+      <h1>Sessions<span id="count" aria-live="polite"></span></h1>
+      <input type="search" id="search" aria-label="Search sessions" placeholder="Search by map, seed or session ID" />
+    </div>
+    <div class="catalog">
+      <table aria-label="Prepared sessions">
+        <thead><tr><th>Map</th><th>Recorded</th><th>Annotate</th></tr></thead>
+        <tbody id="sessions"></tbody>
+      </table>
+      <p id="message" role="status">Loading sessions…</p>
+    </div>
+  </main>
+  <template id="session-row">
+    <tr>
+      <td><a class="map"></a><span class="details"></span></td>
+      <td class="recorded"><span class="date"></span><span class="details"></span></td>
+      <td>
+        <div class="actions">
+          <a class="dependency">Dependency Parsing</a>
+          <a class="conversation">Conversation Annotation</a>
+        </div>
+      </td>
+    </tr>
+  </template>
+  <script type="module">
+    import { initialReplay, listSessions, pageUrl } from "./prepared_sessions.js";
+
+    const message = document.querySelector("#message");
+    const search = document.querySelector("#search");
+    const body = document.querySelector("#sessions");
+    const template = document.querySelector("#session-row");
+
+    function addSession({ stem, label }) {
+      const row = template.content.firstElementChild.cloneNode(true);
+      const parts = /^(.+)_difficulty_(\d+)_seed_(\d+)_(\d{4})(\d\d)(\d\d)(\d\d)(\d\d)(\d\d)$/.exec(stem);
+      const map = row.querySelector(".map");
+      map.title = stem;
+      map.href = pageUrl("dependency_parsing", stem, initialReplay);
+      row.querySelector(".dependency").href = map.href;
+      row.querySelector(".conversation").href = pageUrl("conversation_annotation", stem, initialReplay);
+      if (parts) {
+        const [, name, difficulty, seed, year, month, day, hour, minute, second] = parts;
+        map.textContent = name.replaceAll("_", " ").replace(/\b\w/g, (c) => c.toUpperCase()).replace(/^Lz /, "LZ ");
+        row.querySelector(".details").textContent = "Difficulty " + difficulty + "  ·  Seed " + seed;
+        row.querySelector(".date").textContent = [year, month, day].join("-");
+        row.querySelector(".recorded .details").textContent = [hour, minute, second].join(":");
+      } else {
+        map.textContent = label || stem;
+        row.querySelector(".date").textContent = "—";
       }
-      * {
-        box-sizing: border-box;
+      row.dataset.search = (stem + " " + row.cells[0].textContent + " " + row.cells[1].textContent).toLowerCase();
+      body.append(row);
+    }
+
+    function filterSessions() {
+      const terms = search.value.trim().toLowerCase().split(/\s+/);
+      let visible = 0;
+      for (const row of body.rows) {
+        row.hidden = !terms.every((term) => row.dataset.search.includes(term));
+        if (!row.hidden) visible++;
       }
-      body {
-        margin: 0;
-        min-height: 100vh;
-        display: grid;
-        place-items: center;
-        font-family: "Segoe UI", Arial, sans-serif;
-        background: #0f1320;
-        color: var(--text);
-      }
-      main {
-        width: min(760px, calc(100vw - 32px));
-        display: grid;
-        gap: 14px;
-      }
-      h1 {
-        margin: 0 0 4px;
-        font-size: 1.35rem;
-      }
-      p {
-        margin: 0;
-        color: var(--muted);
-        line-height: 1.45;
-      }
-      nav {
-        display: grid;
-        gap: 10px;
-        margin-top: 8px;
-      }
-      a {
-        display: block;
-        padding: 14px 16px;
-        border: 1px solid var(--border);
-        border-radius: 8px;
-        background: var(--panel);
-        color: var(--text);
-        text-decoration: none;
-      }
-      a:hover {
-        border-color: var(--accent);
-      }
-      span {
-        display: block;
-        margin-top: 4px;
-        color: var(--muted);
-        font-size: 0.9rem;
-      }
-    </style>
-  </head>
-  <body>
-    <main>
-      <header>
-        <h1>Moving Out Web Visualization</h1>
-        <p>Select an annotation interface.</p>
-      </header>
-      <nav>
-        <a href="./conversation_annotation/">
-          Conversation Annotation
-          <span>Pipeline viewer and conversation episode editor.</span>
-        </a>
-        <a href="./dependency_parsing/">
-          Dependency Parsing
-          <span>Timeline graph for action and conversation dependencies.</span>
-        </a>
-      </nav>
-    </main>
-    <script>
-      (() => {
-        const params = new URLSearchParams(window.location.search);
-        if (params.get("server") === "1") sessionStorage.removeItem("WEB_VIZ_STATIC_MODE");
-        const requested = params.get("static") === "1" || window.location.hostname.endsWith("github.io");
-        if (requested) sessionStorage.setItem("WEB_VIZ_STATIC_MODE", "1");
-        const enabled = requested || sessionStorage.getItem("WEB_VIZ_STATIC_MODE") === "1";
-        window.WEB_VIZ_STATIC_CONFIG = {
-          enabled,
-          dataIndexUrl: "./sample_data/index.json",
-          allowEditing: true,
-          saveMode: "download",
-        };
-        if (!enabled) return;
-        document.querySelectorAll('a[href^="./conversation_annotation/"], a[href^="./dependency_parsing/"]').forEach((link) => {
-          const url = new URL(link.getAttribute("href"), window.location.href);
-          url.searchParams.set("static", "1");
-          link.href = url.pathname + url.search;
-        });
-      })();
-    </script>
-  </body>
+      document.querySelector("#count").textContent = visible === body.rows.length ? visible : visible + " / " + body.rows.length;
+      message.hidden = visible > 0;
+      message.textContent = body.rows.length ? "No sessions match this search." : "No prepared sessions are available.";
+    }
+
+    try {
+      const sessions = await listSessions();
+      sessions.forEach(addSession);
+      filterSessions();
+      search.addEventListener("input", filterSessions);
+    } catch (error) {
+      message.textContent = error.message;
+      search.disabled = true;
+    }
+  </script>
+</body>
 </html>
